@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>위코스테이 제주점 제안</title>
+<style>
+:root{
+  --ink:#1f2a2e; --ink2:#4a585d; --ink3:#6f7d82;
+  --bg:#ffffff; --panel:#f3f7f7; --line:#dbe4e5; --line2:#eaf0f0;
+  --sea:#0d4f5c; --sea2:#156b7a; --sea-tint:#e6f1f2;
+  --tang:#d9691e; --tang-tint:#fdf1e7; --memo:#fff8e6; --memo-line:#ecd9a0;
+  --maxw:880px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#e6ecee; --ink2:#b7c3c7; --ink3:#8d9a9e;
+    --bg:#12191c; --panel:#192327; --line:#2c3a3f; --line2:#223035;
+    --sea:#7fd0dc; --sea2:#a3dde6; --sea-tint:#16323a;
+    --tang:#f3a56b; --tang-tint:#3a2a1c; --memo:#2d2a1c; --memo-line:#5c5230;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;
+  font-size:16.5px;line-height:1.78;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+a{color:var(--sea2)}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
+nav.toc{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:28px 18px 40px 26px;
+  border-right:1px solid var(--line);background:var(--panel);font-size:13.5px;line-height:1.5}
+nav.toc .brand{font-weight:700;color:var(--sea);font-size:14.5px;margin:0 0 4px}
+nav.toc .brandsub{color:var(--ink3);font-size:12.5px;margin:0 0 18px}
+nav.toc ol,nav.toc ul{list-style:none;margin:0;padding:0}
+nav.toc>ol>li{margin:0 0 4px}
+nav.toc a{display:block;padding:6px 10px;border-radius:7px;color:var(--ink2);text-decoration:none}
+nav.toc a .t{display:block;font-weight:700;color:var(--ink)}
+nav.toc a .d{display:block;color:var(--ink3);font-size:12.5px;margin-top:1px}
+nav.toc ul{margin:0 0 6px 10px;display:none}
+nav.toc li.open>ul{display:block}
+nav.toc ul a{padding:4px 10px;font-size:12.8px}
+nav.toc a:hover{background:var(--line2)}
+nav.toc a.active{background:var(--sea-tint)}
+nav.toc a.active .t,nav.toc ul a.active{color:var(--sea)}
+.tools{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.tools button{font:inherit;font-size:13px;padding:7px 12px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;width:100%;text-align:left}
+.tools button:hover{border-color:var(--sea2)}
+.tools .hint{color:var(--ink3);font-size:12px;margin:8px 2px 0}
+main{padding:0 40px 120px;min-width:0}
+header.cover{max-width:var(--maxw);margin:0 auto;padding:64px 0 26px}
+header.cover .eyebrow{color:var(--tang);font-weight:700;font-size:14px;letter-spacing:.02em;margin:0 0 10px}
+header.cover h1{font-size:38px;line-height:1.28;margin:0 0 12px;letter-spacing:-.01em;color:var(--ink)}
+header.cover .sub{font-size:19px;color:var(--ink2);margin:0 0 26px;line-height:1.5}
+header.cover dl{display:flex;flex-wrap:wrap;gap:10px 34px;margin:0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+header.cover dl div{display:flex;gap:10px;font-size:14.5px}
+header.cover dt{color:var(--ink3)}
+header.cover dd{margin:0;font-weight:600}
+.status{max-width:var(--maxw);margin:14px auto 0;font-size:13.5px;color:var(--ink3)}
+article{max-width:var(--maxw);margin:0 auto}
+section.summary{background:var(--sea-tint);border-radius:14px;padding:34px 36px 26px;margin:34px 0 10px}
+section.summary h2{font-size:15px;color:var(--sea);margin:0 0 14px;border:0;padding:0;letter-spacing:.04em}
+section.summary .keylabel{font-size:12.5px;font-weight:700;color:var(--tang);margin:0 0 6px;letter-spacing:.06em;text-transform:uppercase}
+section.summary .keymsg{font-size:25px;line-height:1.5;font-weight:700;color:var(--ink);margin:0 0 22px;letter-spacing:-.01em}
+section.summary .table-wrap{background:var(--bg);border-radius:10px;border:1px solid var(--line)}
+section.summary table{font-size:14.5px}
+section.summary p{margin:14px 0}
+h2{font-size:27px;line-height:1.38;margin:76px 0 18px;padding-top:26px;border-top:2px solid var(--ink);letter-spacing:-.01em}
+h2.chapter .kicker{display:block;font-size:14.5px;font-weight:700;color:var(--tang);margin-bottom:8px;letter-spacing:.01em}
+h2.chapter .msg{display:block}
+h3{font-size:19.5px;line-height:1.45;margin:44px 0 12px;color:var(--sea)}
+p{margin:14px 0}
+ul,ol{padding-left:22px}
+li{margin:6px 0}
+strong{font-weight:700}
+a.src{font-size:.86em;color:var(--ink3);text-decoration:none;border-bottom:1px dotted var(--ink3);white-space:normal}
+a.src:hover{color:var(--sea2);border-bottom-color:var(--sea2)}
+a.chk,span.chk{display:inline-block;font-size:.74em;font-weight:700;line-height:1.5;padding:1px 7px;border-radius:999px;
+  background:var(--tang-tint);color:var(--tang);text-decoration:none;white-space:nowrap;vertical-align:1px;border:1px solid transparent}
+a.chk:hover{border-color:var(--tang)}
+p.caption{margin:30px 0 8px;font-size:15px}
+p.table-source{margin:8px 0 22px;font-size:13.5px;color:var(--ink3)}
+.table-wrap{overflow-x:auto;margin:10px 0 22px;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
+.table-wrap:focus-visible{outline:2px solid var(--sea2);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.6}
+th,td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line2)}
+th{background:var(--panel);font-weight:700;color:var(--ink2);font-size:13.5px;white-space:nowrap;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.table-wrap.wide table{min-width:1180px;font-size:13.6px}
+.table-wrap.wide td{min-width:112px}
+.table-wrap.wide td:first-child{min-width:44px}
+.table-wrap.wide table.cols-9 td:first-child{min-width:0}
+table.cols-9 td:nth-child(2){min-width:150px}
+table.cols-4 td:last-child a.url,table td a.url{font-size:13px;color:var(--ink3)}
+aside.memo{background:var(--memo);border:1px solid var(--memo-line);border-radius:10px;padding:12px 16px;margin:18px 0;font-size:14.5px;line-height:1.7;color:var(--ink2)}
+aside.memo p{margin:0}
+aside.memo p+p{margin-top:10px}
+aside.memo strong:first-child{color:var(--tang)}
+body.hide-memo aside.memo{display:none}
+footer{max-width:var(--maxw);margin:80px auto 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+.menu-btn{display:none}
+@media (max-width:1020px){
+  .layout{grid-template-columns:1fr}
+  nav.toc{position:fixed;inset:0 auto 0 0;width:min(86vw,320px);z-index:20;transform:translateX(-102%);transition:transform .2s}
+  body.nav-open nav.toc{box-shadow:0 0 40px rgba(0,0,0,.25)}
+  body.nav-open nav.toc{transform:none}
+  .menu-btn{display:inline-block;position:fixed;right:16px;bottom:16px;z-index:30;font:inherit;font-size:14px;font-weight:700;padding:11px 16px;border-radius:999px;border:0;background:var(--sea);color:var(--bg);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  main{padding:0 20px 110px}
+  header.cover{padding-top:40px}
+  header.cover h1{font-size:29px}
+  section.summary{padding:24px 20px 18px}
+  section.summary .keymsg{font-size:20.5px}
+  h2{font-size:22.5px;margin-top:56px}
+  h3{font-size:18px}
+  body{font-size:16px}
+}
+@media print{
+  nav.toc,.menu-btn,.tools{display:none!important}
+  .layout{display:block}
+  main{padding:0}
+  body{font-size:10.5pt;line-height:1.6}
+  h2{break-after:avoid;margin-top:28pt}
+  h3,p.caption{break-after:avoid}
+  .table-wrap{overflow:visible;border:0}
+  .table-wrap.wide table{min-width:0;font-size:7.5pt}
+  table{font-size:8.5pt}
+  th,td{padding:4pt 5pt}
+  tr{break-inside:avoid}
+  a.src{border:0;color:#555}
+  section.summary{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="목차">
+<p class="brand">위코스테이 제주점 제안</p>
+<p class="brandsub">기준일 2026년 12월 26일</p>
+<ol>
+<li><a href="#s1"><span class="t">요약</span></a>
+</li>
+<li><a href="#s2"><span class="t">1. 왜 제주인가</span><span class="d">제주에서 늘고 있는 수요는 위코스테이의 고객과 같은 유형입니다</span></a>
+<ul>
+<li><a href="#s2-1">1.1 내국인은 줄고 외국인은 늘고 있습니다</a></li>
+<li><a href="#s2-2">1.2 제주의 외국인은 개별여행으로 와서 평균 4.79일 머물고 대부분 호텔에 묵습니다</a></li>
+<li><a href="#s2-3">1.3 한계: 방문객 수가 곧 숙박 수요는 아니고, 서울과 제주를 잇는 통계는 없습니다</a></li>
+</ul>
+</li>
+<li><a href="#s3"><span class="t">2. 왜 지금인가</span><span class="d">객실은 남고 자산은 싸게 나와 있어, 수요를 가진 운영사가 필요한 시장입니다</span></a>
+<ul>
+<li><a href="#s3-1">2.1 객실은 8만 실에 가깝고 하루 수요는 3.2만 실로 추정됩니다</a></li>
+<li><a href="#s3-2">2.2 폐업, 경매, 매물이 같은 시기에 나타납니다</a></li>
+<li><a href="#s3-3">2.3 대형 체인은 책임임차에서 위탁운영으로 옮겨 가고 있습니다</a></li>
+<li><a href="#s3-4">2.4 생활숙박시설, 농어촌민박, 플랫폼의 규정이 바뀌고 있습니다</a></li>
+<li><a href="#s3-5">2.5 제주시 도심의 개발 계획은 수요 가정에 넣지 않았습니다</a></li>
+</ul>
+</li>
+<li><a href="#s4"><span class="t">3. 무엇이 결과를 갈랐나</span><span class="d">제주에 들어간 사업자의 기록은 채울 수요가 분명했는지와 고정 부담을 졌는지에서 갈렸습니다</span></a>
+<ul>
+<li><a href="#s4-1">3.1 살펴본 사례: 운영사 11곳, 체인·대형 브랜드 11곳, 분양형 호텔 7곳</a></li>
+<li><a href="#s4-2">3.2 높은 점유율과 실적 호전을 밝힌 곳은 어떤 수요에 기대는지가 분명했습니다</a></li>
+<li><a href="#s4-3">3.3 분쟁과 영업 종료가 보도된 곳에는 고정 부담이 있었습니다</a></li>
+<li><a href="#s4-4">3.4 책임이 나뉘었거나 제주 밖의 결정으로 향방이 정해진 사례가 있습니다</a></li>
+<li><a href="#s4-5">3.5 공개된 것이 적어 판단할 수 없는 사례가 더 많습니다</a></li>
+<li><a href="#s4-6">3.6 같은 권역 안에서도 결과가 갈렸습니다</a></li>
+<li><a href="#s4-7">3.7 이 관찰의 한계</a></li>
+</ul>
+</li>
+<li><a href="#s5"><span class="t">4. 위코스테이에게 맞는가</span><span class="d">수요, 프런트 없는 운영, 위탁 경험은 이미 있고, 서울 밖 운영과 현지 책임 체계는 새로 만들어야 합니다</span></a>
+<ul>
+<li><a href="#s5-1">4.1 위코스테이가 공개적으로 밝힌 현재</a></li>
+<li><a href="#s5-2">4.2 3장의 관찰에 대어 본 위코스테이</a></li>
+</ul>
+</li>
+<li><a href="#s6"><span class="t">5. 어떻게 할 것인가</span><span class="d">제주점은 서울 숙박에 제주 숙박을 더하는 상품입니다</span></a>
+<ul>
+<li><a href="#s6-1">5.1 중심 가설: 서울 숙박을 줄이지 않고 제주 숙박을 더할 수 있습니다</a></li>
+<li><a href="#s6-2">5.2 선택을 돕는 장치: 항공 시간에 맞춘 객실 운영, 짐 연결, 지역 숙소 연계, 로컬 브랜드, 문화 행사</a></li>
+<li><a href="#s6-3">5.3 규모는 검증 전 가정입니다</a></li>
+</ul>
+</li>
+<li><a href="#s7"><span class="t">6. 될지 어떻게 아는가</span><span class="d">세 단계로 확인하며, 첫 단계는 위코스테이의 예약 자료만으로 할 수 있습니다</span></a>
+</li>
+<li><a href="#s8"><span class="t">7. 요청</span><span class="d">1단계 진행을 승인해 주시고, 그 일을 맡을 사람으로 김민영을 검토해 주십시오</span></a>
+</li>
+<li><a href="#sA"><span class="t">부록 A. 확인 필요 항목</span></a>
+</li>
+<li><a href="#sB"><span class="t">부록 B. 출처 목록</span></a>
+</li>
+</ol>
+<div class="tools">
+<button id="memoToggle" type="button">작성 메모 숨기기</button>
+<p class="hint">작성 메모는 검토자에게 남긴 메모입니다. 전달본에서는 지웁니다.</p>
+</div>
+</nav>
+<main>
+<header class="cover">
+<p class="eyebrow">위코스테이 제주점 검토 자료</p>
+<h1>위코스테이 제주점 제안</h1>
+<p class="sub">서울 투숙객의 제주 일정을 받는 제주점과 그 검증 계획</p>
+<dl><div><dt>수신</dt><dd>위코스테이(㈜하우스사라) 대표</dd></div><div><dt>제안</dt><dd>김민영(제주 묵다여관·하와 대표)</dd></div><div><dt>기준일</dt><dd>2026년 12월 26일</dd></div></dl>
+</header>
+<p class="status">본문 초안 2판(검토용). 노란 상자의 작성 메모는 검토자에게 남기는 메모이며, 목차 아래 버튼으로 숨길 수 있습니다.<br>문장 끝의 링크는 그 문장의 출처입니다. '확인 필요' 표시는 출처 원문을 직접 확인하지 못한 내용이며 부록 A에 정리했습니다.</p>
+<article>
+<section class="summary" id="s1"><h2>요약</h2><p class="keylabel">Key Message</p><p class="keymsg">위코스테이는 서울에 묵는 외국인 투숙객의 제주 일정을 받는 방식으로 제주점을 열 수 있고, 그 수요가 충분한지는 지점을 열기 전에 확인할 수 있습니다.</p>
+
+<p>이 주장을 받치는 근거와 계획은 여섯 가지입니다.</p>
+<div class="table-wrap" tabindex="0"><table class="cols-3">
+<thead>
+<tr>
+<th>#</th>
+<th>메시지</th>
+<th>핵심 수치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>제주에서 늘고 있는 수요는 위코스테이의 고객과 같은 유형입니다</td>
+<td>2026년 외국인 방문객 약 255만 5,200명(전년 같은 기간보다 15.7% 증가), 개별여행 91.9%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>객실은 남고 자산은 싸게 나와 있어, 수요를 가진 운영사가 필요한 시장입니다</td>
+<td>객실 79,284실, 하루 평균 수요 3.2만 실(한국은행 제주본부 추정)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>제주에 들어간 사업자의 기록은 채울 수요가 분명했는지와 고정 부담을 졌는지에서 갈렸습니다</td>
+<td>드림타워 호텔 객실 이용률 2023년 58% → 2025년 78.5%. 분양형 호텔은 확정수익 약정 뒤 분쟁</td>
+</tr>
+<tr>
+<td>4</td>
+<td>위코스테이는 수요, 프런트 없는 운영, 위탁 경험을 이미 갖고 있고, 서울 밖 운영과 현지 책임 체계는 새로 만들어야 합니다</td>
+<td>약 1,000실, 투숙객의 70% 이상이 외국인</td>
+</tr>
+<tr>
+<td>5</td>
+<td>제주점은 서울 숙박에 제주 숙박을 더하는 상품입니다</td>
+<td>방한 외국인의 제주 방문율 9.9%(2024년)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>성공 가능성은 세 단계로 확인하며, 첫 단계는 위코스테이의 예약 자료만으로 할 수 있습니다</td>
+<td>1단계에 필요한 것은 예약 자료(국적, 일행 규모, 숙박일수, 서울 투숙 전후 일정)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>요청</strong>: 1단계(예약 자료 분석)의 진행을 승인해 주시고, 그 일을 맡을 사람으로 김민영을 검토해 주십시오. 지점을 여는 결정은 이 문서의 요청이 아닙니다.</p>
+<p><strong>확인한 것과 확인하지 못한 것</strong>: 시장 수치와 사례는 출처 원문과 대조한 것을 썼습니다. 서울 투숙객이 제주로 가는 비율은 공개 자료에 없어 위코스테이의 자료로만 확인됩니다. 3번은 공개된 사례를 나란히 놓고 본 관찰이며 인과를 증명한 것은 아닙니다. 제주시 도심의 100실 안팎 시설의 실적과 위탁 계약 조건도 공개 자료로는 확인하지 못했습니다.</p>
+</section><h2 class="chapter" id="s2"><span class="kicker">1. 왜 제주인가</span><span class="msg">제주에서 늘고 있는 수요는 위코스테이의 고객과 같은 유형입니다</span></h2>
+<p>제주 방문객 가운데 늘고 있는 쪽은 외국인이고, 그 대부분은 개별여행으로 와서 호텔에 묵습니다. 위코스테이의 투숙객도 70% 이상이 외국인입니다 (<a class="src" href="https://www.sukbakmagazine.com/news/articleView.html?idxno=70000" rel="noopener noreferrer" target="_blank">숙박매거진 2026-11-17</a>). 다만 제주에 오는 외국인과 위코스테이의 서울 투숙객이 얼마나 겹치는지는 공개 자료로 확인되지 않습니다. 그 한계는 1.3에 적었습니다.</p>
+<h3 id="s2-1">1.1 내국인은 줄고 외국인은 늘고 있습니다</h3>
+<p>2025년 제주 방문객은 1,386만 1,748명이었습니다. 내국인은 1,161만 9,551명으로 전년보다 2.0% 줄었고, 외국인은 224만 2,187명으로 17.7% 늘어 전체의 16.2%를 차지했습니다 (<a class="src" href="https://news.nate.com/view/20260131n02069" rel="noopener noreferrer" target="_blank">연합뉴스(네이트) 2026-01-31</a>). 외국인은 코로나19 이전인 2019년의 172만 6,132명을 넘어섰습니다 (<a class="src" href="https://www.jejunews.com/news/articleView.html?idxno=2202332" rel="noopener noreferrer" target="_blank">제주일보</a>).</p>
+<p>2026년에도 같은 방향입니다. 12월 24일까지 누계는 약 1,354만 5,300명으로 전년 같은 기간보다 0.1% 적고, 외국인은 약 255만 5,200명으로 15.7% 많습니다 (<a class="src" href="https://www.khan.co.kr/article/202612251137001/" rel="noopener noreferrer" target="_blank">경향신문 2026-12-25</a>). 12월 22일 기준 내국인 누계는 1,092만 7,823명으로 3.1% 줄었습니다 (<a class="src" href="https://www.jejusori.net/news/articleView.html?idxno=509565" rel="noopener noreferrer" target="_blank">제주의소리</a>). 내국인은 5월부터 매달 전년보다 적었습니다.</p>
+<p class="caption"><strong>표 1-1. 2026년 내국인 방문객의 전년 같은 달 대비 증감률</strong></p>
+<div class="table-wrap wide" tabindex="0"><table class="cols-6">
+<thead>
+<tr>
+<th>5월</th>
+<th>6월</th>
+<th>7월</th>
+<th>8월</th>
+<th>9월</th>
+<th>10월(잠정)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-7.1%</td>
+<td>-10.2%</td>
+<td>-5.5%</td>
+<td>-2.3%</td>
+<td>-9.7%</td>
+<td>-11.9%</td>
+</tr>
+</tbody>
+</table></div>
+<p class="table-source">출처: <a class="src" href="https://www.khan.co.kr/article/202611161607001/" rel="noopener noreferrer" target="_blank">경향신문 2026-11-16</a></p>
+<p>한국은행 제주본부는 2026년 11월부터 2027년 3월까지 월평균으로 내국인 -11.5%, 외국인 +47.1%, 전체 -3.4%를 전망했습니다. 같은 기간 국제선 항공편은 32.6%, 크루즈 기항은 70.5% 늘 것으로 봤습니다 (<a class="src" href="https://www.headlinejeju.co.kr/news/articleView.html?idxno=601993" rel="noopener noreferrer" target="_blank">헤드라인제주</a>).</p>
+<h3 id="s2-2">1.2 제주의 외국인은 개별여행으로 와서 평균 4.79일 머물고 대부분 호텔에 묵습니다</h3>
+<p>외국인 수요의 구성은 다음과 같습니다.</p>
+<div class="table-wrap" tabindex="0"><table class="cols-3">
+<thead>
+<tr>
+<th>항목</th>
+<th>수치</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>국적(2025년)</td>
+<td>중국 158만 8,107명(70.2%), 대만 23만 3,590명(10.4%)</td>
+<td><a class="src" href="https://news.nate.com/view/20260131n02069" rel="noopener noreferrer" target="_blank">연합뉴스(네이트) 2026-01-31</a></td>
+</tr>
+<tr>
+<td>중국인 비중(1~9월)</td>
+<td>2025년 73.8% → 2026년 67.9%</td>
+<td><a class="src" href="https://www.fnnews.com/news/202612011056006419" rel="noopener noreferrer" target="_blank">파이낸셜뉴스 2026-12-01</a></td>
+</tr>
+<tr>
+<td>국제선 운항(2026년 1~9월)</td>
+<td>1만 8,023편, 전년보다 24.3% 증가</td>
+<td><a class="src" href="https://www.fnnews.com/news/202612011056006419" rel="noopener noreferrer" target="_blank">파이낸셜뉴스 2026-12-01</a></td>
+</tr>
+<tr>
+<td>직항 취항지(2026년 2월)</td>
+<td>20곳 가운데 16곳이 중화권</td>
+<td><a class="src" href="https://www.mt.co.kr/industry/2026/02/12/2026021114204047351" rel="noopener noreferrer" target="_blank">머니투데이 2026-02-12</a></td>
+</tr>
+<tr>
+<td>무사증 입국(2025년)</td>
+<td>외국인의 38%인 85만 명</td>
+<td><a class="src" href="https://www.jejunews.com/news/articleView.html?idxno=2228899" rel="noopener noreferrer" target="_blank">제주일보</a></td>
+</tr>
+<tr>
+<td>크루즈(2025년)</td>
+<td>321회 입항, 75만 6,031명</td>
+<td><a class="src" href="https://www.khan.co.kr/article/202601201559001" rel="noopener noreferrer" target="_blank">경향신문 2026-01-20</a></td>
+</tr>
+<tr>
+<td>크루즈 방문객의 체류</td>
+<td>평균 5.11시간, 1인당 122.1달러 지출</td>
+<td><a class="src" href="https://www.segye.com/newsView/20260402521522" rel="noopener noreferrer" target="_blank">세계일보 2026-04-02</a></td>
+</tr>
+<tr>
+<td>개별여행 비중</td>
+<td>2024년 90.1%, 2025년 91.9%</td>
+<td><a class="src" href="https://www.segye.com/newsView/20250401511536" rel="noopener noreferrer" target="_blank">세계일보 2025-04-01</a>, <a class="src" href="https://www.segye.com/newsView/20260402521522" rel="noopener noreferrer" target="_blank">세계일보 2026-04-02</a></td>
+</tr>
+<tr>
+<td>평균 체류(2025년)</td>
+<td>4.79일</td>
+<td><a class="src" href="https://www.segye.com/newsView/20260402521522" rel="noopener noreferrer" target="_blank">세계일보 2026-04-02</a></td>
+</tr>
+<tr>
+<td>1인당 지출(2025년)</td>
+<td>919.28달러, 전년보다 42.02달러 감소</td>
+<td><a class="src" href="https://www.khan.co.kr/article/202604011607001/" rel="noopener noreferrer" target="_blank">경향신문 2026-04-01</a></td>
+</tr>
+<tr>
+<td>숙박 유형(2023년 조사)</td>
+<td>외국인의 81.3%가 호텔, 5.5%가 콘도·리조트, 4.6%가 게스트하우스·호스텔</td>
+<td><a class="src" href="https://www.sukbakmagazine.com/news/articleView.html?idxno=60166" rel="noopener noreferrer" target="_blank">숙박매거진</a></td>
+</tr>
+<tr>
+<td>카드 소비(2026년 1~9월)</td>
+<td>5,201억 원, 전년보다 38.7% 증가. 비중 25.4%</td>
+<td><a class="src" href="https://www.fnnews.com/news/202612071021016386" rel="noopener noreferrer" target="_blank">파이낸셜뉴스 2026-12-07</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s2-3">1.3 한계: 방문객 수가 곧 숙박 수요는 아니고, 서울과 제주를 잇는 통계는 없습니다</h3>
+<p>외국인 통계를 읽을 때는 두 가지를 함께 봐야 합니다. 크루즈 방문객은 평균 5.11시간 머뭅니다. 무사증 입국자는 제주 밖으로 이동할 수 없습니다 (<a class="src" href="https://www.jejunews.com/news/articleView.html?idxno=2226724" rel="noopener noreferrer" target="_blank">제주일보</a>). 방문객 수가 곧 숙박 수요의 크기는 아닙니다.</p>
+<p>국적 구성도 봐야 합니다. 제주의 외국인은 2025년 기준 70.2%가 중국인이고 직항 취항지 20곳 가운데 16곳이 중화권입니다(1.2의 표). 위코스테이 투숙객의 국적 구성은 공개돼 있지 않아, 두 집단이 얼마나 겹치는지는 알 수 없습니다.</p>
+<p>서울과 제주의 연결에 관한 공개 수치는 적습니다. 방한 외국인 가운데 제주를 찾은 비율은 2024년 9.9%였고 2025년에는 1분기 8.9%, 2분기 9.0%, 3분기 10.5%였습니다. 서울은 2024년 78.4%였습니다 (<a class="src" href="https://www.hankyung.com/article/2025122165467" rel="noopener noreferrer" target="_blank">한국경제 2025-12-21</a>). 제주항공이 밝힌 외국인 탑승 비율은 2026년 5월 12일부터 6월 말까지 인천~제주 약 30.6%, 김포~제주 10%였고 (<a class="src" href="https://www.hankyung.com/article/202606293398g" rel="noopener noreferrer" target="_blank">한국경제 2026-06-29</a>), 부산~제주는 15%였습니다 (<a class="src" href="https://www.mt.co.kr/estate/2026/06/26/2026062615291558932" rel="noopener noreferrer" target="_blank">머니투데이 2026-06-26</a>). 인천~제주 직항은 약 10년 만에 다시 열려 주 2회 운항했습니다 (<a class="src" href="https://www.mt.co.kr/estate/2026/06/26/2026062615291558932" rel="noopener noreferrer" target="_blank">머니투데이 2026-06-26</a>). 김포~제주 노선의 2025년 이용객은 1,523만 6,287명입니다 (<a class="src" href="https://www.jejunews.com/news/articleView.html?idxno=2223054" rel="noopener noreferrer" target="_blank">제주일보</a>). 서울에 머문 외국인이 같은 여행에서 제주로 얼마나 넘어가는지를 직접 보여 주는 통계는 찾지 못했습니다.</p>
+<p>제주공항은 오전 6시부터 밤 11시까지만 운항합니다 (<a class="src" href="https://www.segye.com/newsView/20260714517971" rel="noopener noreferrer" target="_blank">세계일보 2026-07-14</a>). 이 시간대는 5장의 객실 운영 구상과 관련이 있습니다.</p>
+<h2 class="chapter" id="s3"><span class="kicker">2. 왜 지금인가</span><span class="msg">객실은 남고 자산은 싸게 나와 있어, 수요를 가진 운영사가 필요한 시장입니다</span></h2>
+<p>제주의 객실은 수요보다 많고, 폐업과 경매와 매물이 같은 시기에 나타나고 있습니다. 호텔업계의 계약은 운영사가 고정 임차료를 지는 방식에서 수수료를 받는 위탁 방식으로 옮겨 가고 있습니다. 객실을 채울 수요를 가진 운영사에게는 자산을 구할 여지가 있는 시기입니다. 다만 제주에서 운영사에게 실제로 어떤 계약 조건이 제시되는지는 공개 자료로 확인하지 못했습니다.</p>
+<h3 id="s3-1">2.1 객실은 8만 실에 가깝고 하루 수요는 3.2만 실로 추정됩니다</h3>
+<p>제주의 숙박업체는 2019년 1월 5,194곳·71,807실에서 2026년 10월 말 8,003곳·79,284실이 됐습니다. 업체는 54.1% 늘었고 객실은 10.4% 늘었습니다 (<a class="src" href="https://www.jejusori.net/news/articleView.html?idxno=508839" rel="noopener noreferrer" target="_blank">제주의소리</a>). 업체 수 증가의 대부분은 농어촌민박과 생활숙박업입니다.</p>
+<p class="caption"><strong>표 2-1. 유형별 숙박업체와 객실(2019년 1월 → 2026년 10월 말)</strong></p>
+<div class="table-wrap" tabindex="0"><table class="cols-3">
+<thead>
+<tr>
+<th>유형</th>
+<th>업체 수</th>
+<th>객실 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>농어촌민박</td>
+<td>3,879곳 → 6,456곳</td>
+<td>11,823실 → 15,729실</td>
+</tr>
+<tr>
+<td>생활숙박업</td>
+<td>132곳 → 387곳</td>
+<td>5,460실 → 8,353실</td>
+</tr>
+<tr>
+<td>일반숙박업</td>
+<td>652곳 → 620곳</td>
+<td>20,674실 → 20,548실</td>
+</tr>
+<tr>
+<td>관광호텔</td>
+<td>126곳 → 114곳</td>
+<td>—</td>
+</tr>
+<tr>
+<td>가족호텔</td>
+<td>61곳 → 57곳</td>
+<td>—</td>
+</tr>
+<tr>
+<td>유스호스텔</td>
+<td>19곳 → 13곳</td>
+<td>842실 → 588실</td>
+</tr>
+</tbody>
+</table></div>
+<p class="table-source">출처: <a class="src" href="https://www.jejusori.net/news/articleView.html?idxno=508839" rel="noopener noreferrer" target="_blank">제주의소리</a>. 전체 업체 가운데 농어촌민박의 비중은 74.7%에서 80.7%로 높아졌습니다.</p>
+<p>한국은행 제주본부는 2026년 1월 보고서에서 2025년 9월 말 기준 숙박업체를 7,802곳·79,169실로 집계했습니다 (<a class="src" href="https://www.seoul.co.kr/news/economy/2026/01/27/20260127500096" rel="noopener noreferrer" target="_blank">서울신문 2026-01-27</a>). 같은 보고서에 따르면 하루 평균 객실 수요는 2022년 3.8만 실에서 2025년 3.2만 실로 줄었고 (<a class="src" href="https://www.mediajeju.com/news/articleView.html?idxno=362549" rel="noopener noreferrer" target="_blank">미디어제주</a>), 초과공급은 2020년 4.8만 실, 2022년 4만 실, 2025년 4.7만 실로 추정됩니다 (<a class="src" href="https://www.headlinejeju.co.kr/news/articleView.html?idxno=585541" rel="noopener noreferrer" target="_blank">헤드라인제주</a>). 객실 비중은 관광숙박업 41.9%, 일반숙박업 26.1%, 농어촌민박 19.5%, 생활숙박업 10.4%입니다 (<a class="src" href="https://www.sukbakmagazine.com/news/articleView.html?idxno=67312" rel="noopener noreferrer" target="_blank">숙박매거진</a>). 온라인 여행사를 통한 거래 비중은 79.9%, 연 매출 5,000만 원 미만 업체는 63.9%로 보도됐습니다 (<a class="src" href="https://www.seoul.co.kr/news/economy/2026/01/27/20260127500096" rel="noopener noreferrer" target="_blank">서울신문 2026-01-27</a>).</p>
+<p>가동률과 객실단가는 민간 데이터 회사 로빈의 추정이 있습니다. 2024년 제주 숙박업소 전체(6,917개 업소·59,535실, 농어촌민박 포함)의 객실가동률은 58.3%, 평균 객실단가는 103,175원, 객실당 매출은 60,178원이었습니다. 관광호텔만 보면 평균 객실단가 146,856원, 객실당 매출 100,276원입니다 (<a class="src" href="https://lobin.co/insight/report/2024-jeju/" rel="noopener noreferrer" target="_blank">로빈 2025-04-15</a>). 추정치이고, 부가세 포함 여부와 제주시·서귀포시 같은 권역별 수치는 공개돼 있지 않습니다.</p>
+<p>제주도 관광교류국장은 2026년 5월 "객실 수가 이미 8만 실 이상으로 공급 과잉 상태"라고 말했습니다. 제주도는 같은 이유로 내국인 공유숙박을 허용하지 않는다는 방침입니다 (<a class="src" href="https://www.seoul.co.kr/news/society/2026/05/03/20260503500049" rel="noopener noreferrer" target="_blank">서울신문 2026-05-03</a>).</p>
+<aside class="memo">
+<p><strong>작성 메모</strong>: 한국은행 제주본부의 과잉 추정은 두 가지가 보도에 섞여 있습니다. 위 4.7만 실과 별개로 "3만 2천여 실 과잉"(2018년 기준 적정 객실 4만 6,000실과의 차이)을 인용한 기사가 있습니다. 3.2만이라는 숫자가 "하루 수요"와 "과잉 규모" 양쪽에 쓰이므로 인용할 때 구분이 필요합니다. 로빈의 가동률·객단가는 추가 대조에서 원문과 일치하는 것을 확인해 본문에 넣었습니다. 농어촌민박까지 포함한 전체 평균이어서 도심 호텔의 기준으로 쓰기에는 범위가 넓습니다.</p>
+</aside>
+<h3 id="s3-2">2.2 폐업, 경매, 매물이 같은 시기에 나타납니다</h3>
+<p>한국은행 제주본부가 집계한 숙박업 폐업률은 2024년 7.4%, 2025년 6.9%입니다. 농어촌민박은 2023~2025년 평균 8.2%였고 그 밖의 업종은 2.5%였습니다 (<a class="src" href="https://www.seoul.co.kr/news/economy/2026/01/27/20260127500096" rel="noopener noreferrer" target="_blank">서울신문 2026-01-27</a>).</p>
+<p>경매 시장에서는 낮은 낙찰가가 보도됐습니다. 2025년 2월 서귀포시 서귀동의 3성급 호텔이 감정가 86억 2,600만 원의 63.8%인 55억 원에 팔렸고, 제주공항 인근 생활숙박시설의 15개 물건은 감정가의 27~33%에 낙찰됐습니다 (<a class="src" href="https://www.hankyung.com/article/2025032324571" rel="noopener noreferrer" target="_blank">한국경제 2025-03-23</a>).</p>
+<p>생활숙박시설은 준공된 15,043실 가운데 2025년 6월 기준 7,491실(49.8%)이 숙박업 신고를 했고, 4,564실은 용도를 바꿨으며, 2,988실(19.9%)은 신고하지 않은 상태였습니다 (<a class="src" href="https://www.sukbakmagazine.com/news/articleView.html?idxno=65341" rel="noopener noreferrer" target="_blank">숙박매거진</a>).</p>
+<p>매물도 나와 있습니다. 2024년 9월부터 2025년 2월 사이 제주의 중·소형 호텔 약 20곳이 매물로 나왔습니다. 기사에 실린 금액은 연동 110실 150억 원, 도두1동 125실 180억 원, 이도2동 43실 70억 원, 하귀2리 116실 270억 원입니다 (<a class="src" href="https://www.jejunews.com/news/articleView.html?idxno=2216823" rel="noopener noreferrer" target="_blank">제주일보</a>). 큰 거래로는 2026년 12월 연동의 메종글래드 제주(513실)를 2,200억 원에 넘기는 결정이 보도됐습니다 (<a class="src" href="https://www.fnnews.com/news/202612140802544789" rel="noopener noreferrer" target="_blank">파이낸셜뉴스 2026-12-14</a>).</p>
+<h3 id="s3-3">2.3 대형 체인은 책임임차에서 위탁운영으로 옮겨 가고 있습니다</h3>
+<p>호텔업계의 계약 관행도 바뀌고 있습니다. 호텔신라·롯데호텔·조선호텔 3사가 2026년 국내외에 새로 연 호텔 6곳은 모두 위탁운영 방식이고, 위탁운영 수수료는 통상 매출의 5~7%로 소개됐습니다 (<a class="src" href="https://www.hankyung.com/article/2026122386911" rel="noopener noreferrer" target="_blank">한국경제 2026-12-24</a>).</p>
+<p>대형 체인의 제주 사례에서는 운영사가 고정 임차료를 지는 구조에서 수수료를 받는 구조로 옮겨 가는 흐름이 보입니다.</p>
+<div class="table-wrap" tabindex="0"><table class="cols-4">
+<thead>
+<tr>
+<th>시점</th>
+<th>사례</th>
+<th>구조</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2015년</td>
+<td>신라스테이 제주</td>
+<td>펀드 소유, 호텔신라 20년 책임임차</td>
+<td><a class="src" href="https://www.fnnews.com/news/202303210749079492" rel="noopener noreferrer" target="_blank">파이낸셜뉴스 2023-03-21</a></td>
+</tr>
+<tr>
+<td>2024년</td>
+<td>신라스테이 플러스 이호테우</td>
+<td>자산운용사 소유, 호텔신라 위탁운영</td>
+<td><a class="src" href="https://news.mtn.co.kr/news-detail/2024040412230293822" rel="noopener noreferrer" target="_blank">MTN 2024-04-04</a></td>
+</tr>
+<tr>
+<td>2026년 3월</td>
+<td>그랜드 조선 제주</td>
+<td>임차운영에서 위탁운영으로 전환</td>
+<td><a class="src" href="https://www.hankyung.com/article/2026122386911" rel="noopener noreferrer" target="_blank">한국경제 2026-12-24</a>, <a class="src" href="https://www.bloter.net/news/articleView.html?idxno=680265" rel="noopener noreferrer" target="_blank">블로터 2026-12-02</a></td>
+</tr>
+<tr>
+<td>2026년</td>
+<td>호텔신라·롯데호텔·조선호텔 3사의 신규 호텔 6곳(국내외)</td>
+<td>모두 위탁운영. 조선호텔앤리조트는 위탁운영 자회사를 설립</td>
+<td><a class="src" href="https://www.hankyung.com/article/2026122386911" rel="noopener noreferrer" target="_blank">한국경제 2026-12-24</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>제주의 위탁운영 계약에서 수수료율, 최소보장 여부, 비용 부담이 어떻게 정해지는지를 밝힌 공개 자료는 찾지 못했습니다.</p>
+<h3 id="s3-4">2.4 생활숙박시설, 농어촌민박, 플랫폼의 규정이 바뀌고 있습니다</h3>
+<p>후보 자산의 유형과 판매 채널을 정할 때 확인해야 할 제도 변화입니다.</p>
+<div class="table-wrap" tabindex="0"><table class="cols-3">
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>생활숙박시설</td>
+<td>2025년 9월 말까지 숙박업 신고나 용도변경을 신청하면 이행강제금 절차를 2027년 말까지 미룹니다</td>
+<td><a class="src" href="https://www.hankyung.com/article/2025080800891" rel="noopener noreferrer" target="_blank">한국경제 2025-08-08</a></td>
+</tr>
+<tr>
+<td>건물 일부의 숙박업</td>
+<td>30실 이상이 기준이며 조례로 완화할 수 있습니다. 제주도는 20실로 낮추는 조례안을 입법예고했습니다</td>
+<td><a class="src" href="https://www.sukbakmagazine.com/news/articleView.html?idxno=66342" rel="noopener noreferrer" target="_blank">숙박매거진</a></td>
+</tr>
+<tr>
+<td>농어촌민박</td>
+<td>신고제가 등록제로 바뀌고 2027년 10월 28일 시행됩니다</td>
+<td><a class="src" href="https://www.jejunews.com/news/articleView.html?idxno=2228671" rel="noopener noreferrer" target="_blank">제주일보</a></td>
+</tr>
+<tr>
+<td>숙박 중개 플랫폼</td>
+<td>2026년 11월 12일부터 영업신고 여부를 확인해야 하며 위반하면 과태료 500만 원입니다</td>
+<td><a class="src" href="https://www.jejunews.com/news/articleView.html?idxno=2228696" rel="noopener noreferrer" target="_blank">제주일보</a></td>
+</tr>
+<tr>
+<td>내국인 공유숙박</td>
+<td>정부는 제도화 방침, 제주도는 불허 방침입니다</td>
+<td><a class="src" href="https://www.seoul.co.kr/news/society/2026/05/03/20260503500049" rel="noopener noreferrer" target="_blank">서울신문 2026-05-03</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s3-5">2.5 제주시 도심의 개발 계획은 수요 가정에 넣지 않았습니다</h3>
+<p>탑동과 제주시 도심에는 여러 개발 계획이 있습니다. 모두 선정, 공사, 목표 단계여서 이 문서의 수요 가정에는 넣지 않았습니다.</p>
+<div class="table-wrap" tabindex="0"><table class="cols-4">
+<thead>
+<tr>
+<th>계획</th>
+<th>확인된 내용</th>
+<th>확정되지 않은 것</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>탑동 도시재생혁신지구</td>
+<td>2026년 12월 7일 국가시범지구 선정. 삼도이동 13,578㎡, 총사업비 약 2,515억 원(국비 250억 원), 지하 1층~지상 최고 15층, 연면적 약 44,000㎡</td>
+<td>사업기간이 국토부 2027~2032년, 제주도 2028~2032년으로 다릅니다. 세부 시설과 사업비는 후속 절차에서 정해집니다. 보도에 숙박시설 언급은 없습니다. 도의회에서 지방재정 부담이 지적됐습니다</td>
+<td><a class="src" href="https://www.fnnews.com/news/202612071604155102" rel="noopener noreferrer" target="_blank">파이낸셜뉴스 2026-12-07</a>, <a class="src" href="https://www.jejusori.net/news/articleView.html?idxno=509038" rel="noopener noreferrer" target="_blank">제주의소리</a>, <a class="src" href="https://www.jejusori.net/news/articleView.html?idxno=509312" rel="noopener noreferrer" target="_blank">제주의소리</a></td>
+</tr>
+<tr>
+<td>제주음악당</td>
+<td>1,200석 콘서트홀과 300석 소공연장, 사업비 760억 원. 2026년 9월 말 공정률 47.76%. 2027년 10월 준공, 2028년 하반기 개관 목표. 위치는 오등봉공원(제주아트센터 옆)</td>
+<td>운영 주체가 정해지지 않았습니다. 교통과 주차 문제가 지적됐습니다</td>
+<td><a class="src" href="https://www.mediajeju.com/news/articleView.html?idxno=367060" rel="noopener noreferrer" target="_blank">미디어제주</a>, <a class="src" href="https://www.jejusori.net/news/articleView.html?idxno=507745" rel="noopener noreferrer" target="_blank">제주의소리</a></td>
+</tr>
+<tr>
+<td>수소트램</td>
+<td>제주항~동문시장~제주공항~연동사거리~노형오거리~1100로 12.91km, 총사업비 5,293억 원 추산, 2028년 착공·2030년 운행 목표</td>
+<td>경제성 지표(B/C)는 0.79로 보도됐습니다</td>
+<td><a class="src" href="https://www.jejunews.com/news/articleView.html?idxno=2218716" rel="noopener noreferrer" target="_blank">제주일보</a></td>
+</tr>
+<tr>
+<td>제주신항</td>
+<td>기본계획 변경 고시. 2035년까지 3조 8,278억 원, 크루즈 부두 4선석</td>
+<td>—</td>
+<td><a class="src" href="https://www.mediajeju.com/news/articleView.html?idxno=357471" rel="noopener noreferrer" target="_blank">미디어제주</a></td>
+</tr>
+<tr>
+<td>제2공항</td>
+<td>2024년 9월 기본계획 고시</td>
+<td>환경영향평가서 초안의 2026년 내 제출이 무산됐습니다</td>
+<td><a class="src" href="https://www.headlinejeju.co.kr/news/articleView.html?idxno=603594" rel="noopener noreferrer" target="_blank">헤드라인제주</a>, <a class="src" href="https://www.fnnews.com/news/202612211459163103" rel="noopener noreferrer" target="_blank">파이낸셜뉴스 2026-12-21</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>이 계획들은 선정·공사·목표 단계입니다. 개관이나 운행이 확정된 것은 없습니다.</p>
+<h2 class="chapter" id="s4"><span class="kicker">3. 무엇이 결과를 갈랐나</span><span class="msg">제주에 들어간 사업자의 기록은 채울 수요가 분명했는지와 고정 부담을 졌는지에서 갈렸습니다</span></h2>
+<p>제주에 들어간 숙박 사업자의 공개 기록을 모으면 두 가지가 보입니다. 높은 점유율이나 실적 호전을 밝힌 곳은 어떤 수요에 기대는지가 분명했습니다. 분쟁과 영업 종료가 보도된 곳에는 약정 수익이나 임차료 같은 고정 부담이 있었고, 책임이 여러 주체로 나뉘어 있었습니다.</p>
+<p>이것은 공개된 사례를 나란히 놓고 본 관찰이며 인과를 증명한 것은 아닙니다. 실적을 공개하지 않은 사례가 더 많고(3.5), 같은 권역 안에서도 결과가 갈렸습니다(3.6). 한계는 3.7에 모았습니다.</p>
+<h3 id="s4-1">3.1 살펴본 사례: 운영사 11곳, 체인·대형 브랜드 11곳, 분양형 호텔 7곳</h3>
+<p>사례는 세 유형으로 나눠 표에 모았습니다. 운영사·스타트업·중소 브랜드, 호텔 체인과 대형 브랜드, 분양형 호텔입니다. 사례마다 진입 시기, 입지, 규모, 자산·계약 구조, 공개된 성과, 현재 상태를 적었습니다. 출처가 밝히지 않은 사유는 채우지 않았습니다. 3.2부터는 같은 사례를 유형이 아니라 관찰별로 다시 묶었습니다.</p>
+<p class="caption"><strong>표 3-1. 운영사·스타트업·중소 브랜드의 제주 진입 사례</strong></p>
+<div class="table-wrap wide" tabindex="0"><table class="cols-9">
+<thead>
+<tr>
+<th>#</th>
+<th>사례</th>
+<th>진입</th>
+<th>입지</th>
+<th>규모</th>
+<th>자산·계약 구조</th>
+<th>공개된 성과</th>
+<th>현재 상태</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MGRV 맹그로브 제주시티</td>
+<td>2024년 11월</td>
+<td>제주시 탑동</td>
+<td>90실, 204명 수용</td>
+<td>옛 관광호텔을 매입해 직영</td>
+<td>평균 객실점유율 82%(회사 발표)</td>
+<td>운영 중</td>
+<td><a class="src" href="https://www.segye.com/newsView/20241203514375" rel="noopener noreferrer" target="_blank">세계일보 2024-12-03</a>, <a class="src" href="https://www.fnnews.com/news/202509230940554582" rel="noopener noreferrer" target="_blank">파이낸셜뉴스 2025-09-23</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>핸디즈 어반스테이 제주공항</td>
+<td>미확인</td>
+<td>제주시 연동(연동6길 5)</td>
+<td>64실 <a class="chk" href="#sA">확인 필요 A-1</a></td>
+<td>회사는 '레지던스 호텔 운영사'로 소개됩니다. 이 지점의 계약 구조는 출처에 없습니다</td>
+<td>제주 지점 수치 없음</td>
+<td>공식 사이트에서 예약 접수 중(2026년 12월)</td>
+<td><a class="src" href="https://urbanstay.co.kr/place/jeju-airport" rel="noopener noreferrer" target="_blank">어반스테이 공식</a>, <a class="src" href="https://view.asiae.co.kr/article/2026032609230113583" rel="noopener noreferrer" target="_blank">아시아경제 2026-03-26</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>더본코리아 호텔더본 제주</td>
+<td>2017년</td>
+<td>서귀포시 색달로</td>
+<td>4성급 139실</td>
+<td>직영</td>
+<td>2023~2025년 평균 투숙률 95% 수준, 투숙객의 약 99%가 내국인(회사 공시)</td>
+<td>운영 중</td>
+<td><a class="src" href="https://www.theborn.co.kr/wp-content/uploads/2026/03/%EB%8D%94%EB%B3%B8%EC%BD%94%EB%A6%AC%EC%95%84_%EC%A0%9C32%EA%B8%B0-%EC%A0%95%EA%B8%B0-%EC%A3%BC%EC%A3%BC%EC%B4%9D%ED%9A%8C%EC%86%8C%EC%A7%91%EA%B3%B5%EA%B3%A0_20260310-2.pdf" rel="noopener noreferrer" target="_blank">더본코리아 주주총회소집공고 2026-03-10</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>야놀자 헤이 서귀포</td>
+<td>2019년 3월</td>
+<td>서귀포시</td>
+<td>개관 당시 139실. 30여 년 된 호텔 건물을 리모델링</td>
+<td>공개되지 않음</td>
+<td>없음</td>
+<td>운영 중</td>
+<td><a class="src" href="https://zdnet.co.kr/view/?no=20190318085620" rel="noopener noreferrer" target="_blank">ZDNet 2019-03-18</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>모두투어 스타즈호텔 제주로베로</td>
+<td>2012년 인수</td>
+<td>제주시 원도심(관덕로)</td>
+<td>미확인</td>
+<td>부동산 직접 소유, 호텔 자회사 운영</td>
+<td>지점 수치 없음</td>
+<td>2022년 12월 31일 영업 종료</td>
+<td><a class="src" href="https://www.mt.co.kr/culture/2023/01/19/2023011808530343214" rel="noopener noreferrer" target="_blank">머니투데이 2023-01-19</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td>플레이스 캠프 제주</td>
+<td>2017년 3월</td>
+<td>성산읍</td>
+<td>230여 실로 개관, 현재 169실·177실 표기</td>
+<td>최초 구조 미확인. 2023년 11월 휘닉스중앙제주가 호텔 사업부문을 160억 원에 양수한다고 공시</td>
+<td>양도 직전 연도(2022년) 호텔부문 매출 약 61억 원</td>
+<td>영업 중</td>
+<td><a class="src" href="http://www.fi.co.kr/main/view.asp?idx=66360" rel="noopener noreferrer" target="_blank">패션인사이트</a>, <a class="src" href="https://www.shinailbo.co.kr/news/articleView.html?idxno=1782681" rel="noopener noreferrer" target="_blank">신아일보</a>, <a class="src" href="https://kr.trip.com/hotels/seogwipo-hotel-detail-8361667/playce-camp-jeju/" rel="noopener noreferrer" target="_blank">트립닷컴</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td>언맷피플 코사이어티 빌리지 제주</td>
+<td>2021년</td>
+<td>구좌읍 송당리</td>
+<td>부지 면적은 출처마다 다릅니다 <a class="chk" href="#sA">확인 필요 A-5</a></td>
+<td>건물 소유 법인이 언맷피플에 위탁</td>
+<td>소유 법인의 2022년 매출 8억 6,784만 원, 영업손실 5억 2,799만 원(감사보고서 인용 보도)</td>
+<td>2023년 위탁 계약 종료. 2024년부터 소유 법인이 직접 운영</td>
+<td><a class="src" href="https://m.ilyo.co.kr/?ac=article_view&amp;entry_id=469963" rel="noopener noreferrer" target="_blank">일요신문 2024-04-03</a>, <a class="src" href="https://news.nate.com/view/20220402n03233" rel="noopener noreferrer" target="_blank">네이트뉴스 2022-04-02</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td>스테이폴리오(지랩)</td>
+<td>2016년 12월 보도 기준 운영 중</td>
+<td>제주 등</td>
+<td>제주 '눈먼고래'를 포함해 7곳</td>
+<td>직접 운영</td>
+<td>없음</td>
+<td>미확인</td>
+<td><a class="src" href="https://www.venturesquare.net/740763" rel="noopener noreferrer" target="_blank">벤처스퀘어 2016-12-26</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td>호텔 스카이파크 제주 1호점</td>
+<td>2018년</td>
+<td>제주시 삼무로</td>
+<td>144실</td>
+<td>공개되지 않음</td>
+<td>없음</td>
+<td>예약 사이트에 등재</td>
+<td><a class="src" href="https://kr.trip.com/hotels/jeju-hotel-detail-1371704/hotel-skypark-jeju-1/" rel="noopener noreferrer" target="_blank">트립닷컴</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td>케니스테이 제주 모슬포</td>
+<td>미확인</td>
+<td>서귀포시 모슬포</td>
+<td>190실</td>
+<td>공개되지 않음</td>
+<td>없음</td>
+<td>예약 사이트에 등재</td>
+<td><a class="src" href="https://kr.trip.com/hotels/seogwipo-hotel-detail-76185863/kenny-stay-jeju-mosulpo/" rel="noopener noreferrer" target="_blank">트립닷컴</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td>빌라모자이크</td>
+<td>2026년 6월 계획 보도</td>
+<td>미확인</td>
+<td>별장 6채</td>
+<td>회원권형</td>
+<td>없음</td>
+<td>순차 개장 예정으로 보도</td>
+<td><a class="src" href="https://www.seoul.co.kr/news/economy/2026/06/02/20260602500151" rel="noopener noreferrer" target="_blank">서울신문 2026-06-02</a></td>
+</tr>
+<tr>
+<td>비교</td>
+<td>다자요(제주 출발)</td>
+<td>—</td>
+<td>제주 농어촌</td>
+<td>직영 11채</td>
+<td>10년 이상 방치된 빈집을 고쳐 직영</td>
+<td>없음</td>
+<td>운영 중</td>
+<td><a class="src" href="https://www.fnnews.com/news/202611291813484378" rel="noopener noreferrer" target="_blank">파이낸셜뉴스 2026-11-29</a></td>
+</tr>
+</tbody>
+</table></div>
+<aside class="memo">
+<p><strong>작성 메모</strong>: 5번 사례(모두투어 스타즈호텔 제주로베로)는 남기기로 정했습니다. 다른 사례와 같은 무게로 표의 한 줄만 두었고, 3.2~3.6의 서술과 권역 표에서는 다루지 않았습니다. 객실 수(113실)와 인수가는 출처 원문을 확보하지 못해 적지 않았습니다.</p>
+</aside>
+<p>표 3-1에서 지점 단위의 점유율이나 투숙률을 밝힌 곳은 맹그로브 제주시티와 호텔더본 제주 두 곳입니다. 나머지는 공개하지 않았습니다.</p>
+<p class="caption"><strong>표 3-2. 체인·대형 브랜드의 제주 사례</strong></p>
+<div class="table-wrap wide" tabindex="0"><table class="cols-7">
+<thead>
+<tr>
+<th>사례</th>
+<th>위치</th>
+<th>규모</th>
+<th>소유·계약 구조</th>
+<th>공개된 성과</th>
+<th>현재 상태</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>신라스테이 제주(호텔신라)</td>
+<td>제주시 연동, 2015년 3월</td>
+<td>—</td>
+<td>자산운용사 펀드 소유, 호텔신라가 20년 책임임차</td>
+<td>지점 수치 없음</td>
+<td>영업 중. 건물 매각 절차는 중단되고 펀드 만기가 연장됐습니다</td>
+<td><a class="src" href="https://www.fnnews.com/news/202303210749079492" rel="noopener noreferrer" target="_blank">파이낸셜뉴스 2023-03-21</a>, <a class="src" href="https://www.fnnews.com/news/202311280427219788" rel="noopener noreferrer" target="_blank">파이낸셜뉴스 2023-11-28</a></td>
+</tr>
+<tr>
+<td>신라스테이 플러스 이호테우(호텔신라)</td>
+<td>제주시 이호테우 해변, 2024년 5월</td>
+<td>211실 <a class="chk" href="#sA">확인 필요 A-6</a></td>
+<td>자산운용사 소유. 호텔신라는 브랜드를 빌려주고 운영을 맡는 위탁운영</td>
+<td>없음</td>
+<td>영업 중</td>
+<td><a class="src" href="https://news.mtn.co.kr/news-detail/2024040412230293822" rel="noopener noreferrer" target="_blank">MTN 2024-04-04</a></td>
+</tr>
+<tr>
+<td>롯데시티호텔 제주(호텔롯데)</td>
+<td>제주시 연동, 2014년 2월 25일</td>
+<td>262실, 22층. 약 1,600억 원 투자</td>
+<td>공개되지 않음</td>
+<td>없음</td>
+<td>영업 중</td>
+<td><a class="src" href="https://www.jejunews.com/news/articleView.html?idxno=1648886" rel="noopener noreferrer" target="_blank">제주일보</a>, <a class="src" href="https://www.seoul.co.kr/news/economy/2014/02/11/20140211800068" rel="noopener noreferrer" target="_blank">서울신문 2014-02-11</a></td>
+</tr>
+<tr>
+<td>메종글래드 제주(DL그룹)</td>
+<td>제주시 연동. 1981년 제주그랜드호텔로 개관</td>
+<td>513실, 5성급. 건물 안에 카지노</td>
+<td>대기업 소유</td>
+<td>없음</td>
+<td>2026년 12월 2,200억 원에 양도 결정. 인수 펀드에 파라다이스가 500억 원 출자</td>
+<td><a class="src" href="https://www.fnnews.com/news/202612140802544789" rel="noopener noreferrer" target="_blank">파이낸셜뉴스 2026-12-14</a>, <a class="src" href="https://www.jejusori.net/news/articleView.html?idxno=502667" rel="noopener noreferrer" target="_blank">제주의소리</a></td>
+</tr>
+<tr>
+<td>쉐라톤 제주(한국교직원공제회)</td>
+<td>제주시 탑동. 옛 라마다프라자</td>
+<td>402실</td>
+<td>공제회 자회사가 소유·운영, 브랜드는 프랜차이즈 계약</td>
+<td>재개관 뒤 실적 없음</td>
+<td>2024년 12월 말 영업 중단, 리모델링 뒤 2026년 9월 14일 재개관</td>
+<td><a class="src" href="https://www.seoul.co.kr/news/economy/2026/08/18/20260818500012" rel="noopener noreferrer" target="_blank">서울신문 2026-08-18</a>, <a class="src" href="https://www.headlinejeju.co.kr/news/articleView.html?idxno=532803" rel="noopener noreferrer" target="_blank">헤드라인제주</a>, <a class="src" href="https://www.jejusori.net/news/articleView.html?idxno=503989" rel="noopener noreferrer" target="_blank">제주의소리</a></td>
+</tr>
+<tr>
+<td>드림타워·그랜드 하얏트 제주(롯데관광개발)</td>
+<td>제주시 노형동</td>
+<td>호텔 750실 + 레지던스 850실</td>
+<td>레지던스 850실은 분양, 수분양자에게 20년간 분양가의 5~6% 확정수익 약정. 카지노 보유</td>
+<td>2026년 6월 객실 이용률 90%, 외국인 투숙 비중 78.2%</td>
+<td>영업 중</td>
+<td><a class="src" href="https://www.fnnews.com/news/202001262019291553" rel="noopener noreferrer" target="_blank">파이낸셜뉴스 2020-01-26</a>, <a class="src" href="https://www.seoul.co.kr/news/economy/2026/07/01/20260701500268" rel="noopener noreferrer" target="_blank">서울신문 2026-07-01</a></td>
+</tr>
+<tr>
+<td>제주 베스트웨스턴호텔</td>
+<td>신제주</td>
+<td>—</td>
+<td>공개되지 않음</td>
+<td>객실점유율 2019년 하반기 평균 87% → 2020년 61% → 2023년 평균 78%</td>
+<td>—</td>
+<td><a class="src" href="https://www.fnnews.com/news/202311280427219788" rel="noopener noreferrer" target="_blank">파이낸셜뉴스 2023-11-28</a></td>
+</tr>
+<tr>
+<td>그랜드 조선 제주(조선호텔앤리조트)</td>
+<td>중문관광단지. 옛 켄싱턴 제주 호텔</td>
+<td>—</td>
+<td>임차운영에서 위탁운영으로 전환(2026년 3월)</td>
+<td>지점 수치 없음</td>
+<td>영업 중</td>
+<td><a class="src" href="https://www.hankyung.com/article/2026122386911" rel="noopener noreferrer" target="_blank">한국경제 2026-12-24</a>, <a class="src" href="https://www.bloter.net/news/articleView.html?idxno=680265" rel="noopener noreferrer" target="_blank">블로터 2026-12-02</a>, <a class="src" href="https://news.mtn.co.kr/article/2026121110343132416" rel="noopener noreferrer" target="_blank">MTN 2026-12-11</a>, <a class="src" href="https://www.jejunews.com/news/articleView.html?idxno=2132453" rel="noopener noreferrer" target="_blank">제주일보</a></td>
+</tr>
+<tr>
+<td>제주칼호텔(한진 칼호텔네트워크)</td>
+<td>제주시 원도심 이도1동</td>
+<td>—</td>
+<td>대기업 소유·직영</td>
+<td>—</td>
+<td>2022년 4월 30일 영업 종료. 950억 원 매각이 잔금 미납으로 2023년 7월 무산. 4년 6개월째 빈 건물</td>
+<td><a class="src" href="https://www.fnnews.com/news/202611130927320215" rel="noopener noreferrer" target="_blank">파이낸셜뉴스 2026-11-13</a>, <a class="src" href="https://www.jejusori.net/news/articleView.html?idxno=417736" rel="noopener noreferrer" target="_blank">제주의소리</a></td>
+</tr>
+<tr>
+<td>연동의 노후 관광호텔들</td>
+<td>제주시 연동</td>
+<td>제주시 집계 7곳</td>
+<td>—</td>
+<td>—</td>
+<td>폐업·철거 뒤 아파트 신축이 진행되거나 추진 중</td>
+<td><a class="src" href="http://www.jejusori.net/news/articleView.html?idxno=405908" rel="noopener noreferrer" target="_blank">제주의소리</a>, <a class="src" href="https://www.jejunews.com/news/articleView.html?idxno=2194823" rel="noopener noreferrer" target="_blank">제주일보</a></td>
+</tr>
+<tr>
+<td>옛 하얏트 리젠시 제주 → 파르나스 호텔 제주</td>
+<td>중문관광단지</td>
+<td>222실 → 307실 <a class="chk" href="#sA">확인 필요 A-8</a></td>
+<td>2019년 9월 하얏트와의 위탁경영·브랜드 계약 종료. 자산운용사에 매각된 뒤 리뉴얼을 위해 2020년 4월 30일 영업 종료. 2022년 7월 새 브랜드로 개관 <a class="chk" href="#sA">확인 필요 A-8</a></td>
+<td>없음</td>
+<td>영업 중</td>
+<td><a class="src" href="https://www.mediapen.com/news/view/518234" rel="noopener noreferrer" target="_blank">미디어펜</a>, <a class="src" href="https://seoulpi.io/article/00435208084098723840" rel="noopener noreferrer" target="_blank">SPI</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>분양형 호텔은 객실을 개인에게 나눠 팔고 운영사가 수익을 배분하는 구조입니다. 2018년 12월 기준 제주의 분양형 호텔은 56곳(제주시 30곳, 서귀포시 26곳)이었고, 제주시에서는 이 가운데 6곳에서 소송이 진행됐습니다 (<a class="src" href="http://www.jejunews.com/news/articleView.html?idxno=2143371" rel="noopener noreferrer" target="_blank">제주일보</a>). 2025년 11월 보도는 분양형으로 운영되는 일반숙박업 56곳(9,388실)과 생활숙박업 73곳(6,386실)을 합쳐 129곳·1만 5,774실로 적었습니다 (<a class="src" href="https://www.jejusori.net/news/articleView.html?idxno=440997" rel="noopener noreferrer" target="_blank">제주의소리</a>). 전국의 분양형 호텔은 약 250~300개로 추산됩니다 (<a class="src" href="https://www.mt.co.kr/estate/2025/08/25/2025082417474934625" rel="noopener noreferrer" target="_blank">머니투데이 2025-08-25</a>).</p>
+<p class="caption"><strong>표 3-3. 분양형 호텔 사례</strong></p>
+<div class="table-wrap" tabindex="0"><table class="cols-5">
+<thead>
+<tr>
+<th>사례</th>
+<th>위치·규모</th>
+<th>분양 당시 약정·구조</th>
+<th>경과</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>성산마리나 호텔</td>
+<td>성산읍. 215실 가운데 위탁 150실</td>
+<td>분양 뒤 위탁운영</td>
+<td>운영사가 세 차례 바뀌었습니다. 누적 미정산이 20억 원대로 추산됩니다. 관리단은 월매출을 1억~2억 원으로 추산하고, 운영사는 보수비와 상계했다고 주장합니다. 법원은 6개월분 지급을 명령했습니다</td>
+<td><a class="src" href="https://www.mt.co.kr/estate/2025/08/25/2025082414501743768" rel="noopener noreferrer" target="_blank">머니투데이 2025-08-25</a></td>
+</tr>
+<tr>
+<td>골든튤립 제주 성산</td>
+<td>성산읍. 252실</td>
+<td>분양형</td>
+<td>운영 초기에 수익금을 지급한 뒤 공과금 약 5억 원을 체납했고 2025년 1월 영업이 중단됐습니다</td>
+<td><a class="src" href="https://www.mt.co.kr/estate/2025/08/25/2025082417474934625" rel="noopener noreferrer" target="_blank">머니투데이 2025-08-25</a></td>
+</tr>
+<tr>
+<td>더 베스트 제주 성산</td>
+<td>성산읍</td>
+<td>분양형</td>
+<td>운영사와 분양자의 갈등으로 한때 영업이 중단됐습니다. 이 과정에서 수분양자가 시설보수비 약 20억 원을 더 부담했습니다. 운영법인이 3개로 나뉘어 운영 중입니다</td>
+<td><a class="src" href="https://www.mt.co.kr/estate/2025/08/25/2025082417474934625" rel="noopener noreferrer" target="_blank">머니투데이 2025-08-25</a></td>
+</tr>
+<tr>
+<td>코업시티호텔 하버뷰</td>
+<td>2016년 개관</td>
+<td>분양형</td>
+<td>운영사와 갈등 끝에 2022년 수분양자 중심의 직영으로 바뀌어 영업을 이어가고 있습니다</td>
+<td><a class="src" href="https://www.mt.co.kr/estate/2025/08/25/2025082417474934625" rel="noopener noreferrer" target="_blank">머니투데이 2025-08-25</a></td>
+</tr>
+<tr>
+<td>하워드존슨 제주호텔</td>
+<td>제주시 연동</td>
+<td>분양형</td>
+<td>2017년 3월 운영 개시. "가동률 90%대"는 분양 홍보 성격의 기사에 나온 수치입니다</td>
+<td><a class="src" href="https://www.khan.co.kr/article/201708251142018" rel="noopener noreferrer" target="_blank">경향신문 2017-08-25</a></td>
+</tr>
+<tr>
+<td>데이즈호텔 제주 서귀포 계열</td>
+<td>서귀포</td>
+<td>2014년 연 16% 확정수익(대출이자 5% 포함) 홍보</td>
+<td>이후 지급 실적은 확인되지 않았습니다</td>
+<td><a class="src" href="https://www.khan.co.kr/article/201410091225018" rel="noopener noreferrer" target="_blank">경향신문 2014-10-09</a></td>
+</tr>
+<tr>
+<td>라마다 제주 함덕</td>
+<td>조천읍 함덕리. 311실</td>
+<td>실투자금 대비 연 11% 확정수익</td>
+<td>확정수익금 지급이 끊겨 투자자들이 2016년 소송을 냈고, 운영사는 2018년 파산했습니다 <a class="chk" href="#sA">확인 필요 A-11</a></td>
+<td><a class="src" href="https://www.kyongbuk.co.kr/news/articleView.html?idxno=1036539" rel="noopener noreferrer" target="_blank">경북일보</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s4-2">3.2 높은 점유율과 실적 호전을 밝힌 곳은 어떤 수요에 기대는지가 분명했습니다</h3>
+<p>점유율이나 실적 호전을 숫자로 밝힌 사례는 채울 수요의 원천이 뚜렷했습니다. 드림타워는 외국인과 카지노 고객, 맹그로브 제주시티는 개인 여행자와 기업 고객, 호텔더본 제주는 내국인입니다.</p>
+<div class="table-wrap" tabindex="0"><table class="cols-3">
+<thead>
+<tr>
+<th>사례</th>
+<th>기댄 수요</th>
+<th>공개된 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>드림타워</td>
+<td>외국인과 카지노 고객</td>
+<td>2026년 6월 외국인 투숙 비중 78.2%, 카지노 고객 객실 52.1%, 이용률 90%</td>
+</tr>
+<tr>
+<td>호텔더본 제주</td>
+<td>내국인(투숙객의 약 99%)</td>
+<td>평균 투숙률 95% 수준(회사 공시)</td>
+</tr>
+<tr>
+<td>맹그로브 제주시티</td>
+<td>개인 여행자와 기업 고객(약 10%), 4박 이상 체류(29%)</td>
+<td>평균 점유율 82%(회사 발표)</td>
+</tr>
+<tr>
+<td>빌라모자이크</td>
+<td>기존 회원</td>
+<td>개장 뒤 실적 없음</td>
+</tr>
+<tr>
+<td>메종글래드 제주의 인수자</td>
+<td>외국인 관광객 증가(보도된 인수 배경)</td>
+<td>2026년 12월 인수 결정</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>드림타워</strong>는 호텔 750실과 레지던스 850실을 합쳐 1,600실 규모입니다 (<a class="src" href="https://www.fnnews.com/news/202001262019291553" rel="noopener noreferrer" target="_blank">파이낸셜뉴스 2020-01-26</a>). 운영사인 롯데관광개발의 영업손실은 2021년 1,312억 원, 2022년 잠정 1,187억 원이었습니다(회사 전체 실적) (<a class="src" href="https://www.jejusori.net/news/articleView.html?idxno=412041" rel="noopener noreferrer" target="_blank">제주의소리</a>). 이후 흑자로 돌아서 2025년 영업이익은 1,433억 원(2024년 390억 원)이었습니다. 호텔 부문(그랜드 하얏트 제주)의 객실 이용률은 2023년 58%, 2024년 63.7%, 2025년 78.5%였습니다 (<a class="src" href="https://dealsite.co.kr/articles/158770/068030" rel="noopener noreferrer" target="_blank">딜사이트 2026-03-19</a>). 2026년 6월에는 객실 이용률 90%, 외국인 투숙 비중 78.2%였고, 카지노 고객이 쓴 객실이 하루 평균 833실로 전체의 52.1%였습니다 (<a class="src" href="https://www.seoul.co.kr/news/economy/2026/07/01/20260701500268" rel="noopener noreferrer" target="_blank">서울신문 2026-07-01</a>). 반등은 카지노와 외국인 수요와 함께 나타났습니다. 카지노가 없는 시설에 같은 추이를 적용할 근거는 이 자료에 없습니다.</p>
+<p><strong>맹그로브 제주시티</strong>는 서울의 코리빙 운영사가 호텔을 사서 직접 운영하는 사례입니다. 대상 건물은 1985년 문을 연 탑동의 옛 제주서울관광호텔입니다. 이 호텔은 원도심 쇠락으로 경영난을 겪다 팔린 것으로 보도됐습니다 (<a class="src" href="http://www.jejusori.net/news/articleView.html?idxno=430580" rel="noopener noreferrer" target="_blank">제주의소리</a>). 리모델링 뒤 규모는 지하 1층~지상 7층, 90객실, 204명 수용이고 업무용 좌석 약 100석을 갖췄습니다 (<a class="src" href="https://www.segye.com/newsView/20241203514375" rel="noopener noreferrer" target="_blank">세계일보 2024-12-03</a>). 제주의소리는 2인실 1박 요금을 약 8만 원으로, 운영 방식을 비대면 예약으로 적었습니다. 회사는 탑동을 고른 이유로 접근성과 편의성을 들었습니다 (<a class="src" href="https://www.jejusori.net/news/articleView.html?idxno=432302" rel="noopener noreferrer" target="_blank">제주의소리</a>).</p>
+<p>회사가 발표한 운영 지표는 다음과 같습니다 (<a class="src" href="https://www.fnnews.com/news/202509230940554582" rel="noopener noreferrer" target="_blank">파이낸셜뉴스 2025-09-23</a>).</p>
+<div class="table-wrap" tabindex="0"><table class="cols-2">
+<thead>
+<tr>
+<th>지표</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>개장 이후 평균 객실점유율</td>
+<td>82%</td>
+</tr>
+<tr>
+<td>2025년 4월 이후 월평균</td>
+<td>약 90%</td>
+</tr>
+<tr>
+<td>주중 / 주말</td>
+<td>82.3% / 82.1%</td>
+</tr>
+<tr>
+<td>4박 이상 체류 비중</td>
+<td>29%</td>
+</tr>
+<tr>
+<td>기업 고객 비중</td>
+<td>약 10%</td>
+</tr>
+</tbody>
+</table></div>
+<p>주중과 주말의 점유율이 거의 같다는 점이 눈에 띕니다. 다만 이 수치는 회사 발표이고, 매입가·객단가·매출은 공개되지 않았습니다. 운영 기간도 2년 남짓입니다.</p>
+<p><strong>호텔더본 제주</strong>는 외식 기업이 서귀포에 연 139실 호텔입니다. 회사 공시는 2023~2025년 평균 투숙률을 95% 수준으로, 투숙객의 약 99%를 내국인으로 적었습니다 (<a class="src" href="https://www.theborn.co.kr/wp-content/uploads/2026/03/%EB%8D%94%EB%B3%B8%EC%BD%94%EB%A6%AC%EC%95%84_%EC%A0%9C32%EA%B8%B0-%EC%A0%95%EA%B8%B0-%EC%A3%BC%EC%A3%BC%EC%B4%9D%ED%9A%8C%EC%86%8C%EC%A7%91%EA%B3%B5%EA%B3%A0_20260310-2.pdf" rel="noopener noreferrer" target="_blank">더본코리아 주주총회소집공고 2026-03-10</a>). 호텔 부문의 매출과 이익은 이 공시에 없습니다. 내국인이 줄어든 시기에 내국인 중심으로 높은 투숙률을 유지한 사례이지만, 요금 수준과 이익을 함께 봐야 뜻이 정해지는 수치입니다.</p>
+<p><strong>빌라모자이크</strong>는 회원권형 독채 별장 운영사입니다. 회원 대상 희망 지역 조사에서 제주의 선호도가 가장 높았다는 것을 진입 이유로 들었고, 제주 별장에는 이동과 접객을 잇는 서비스를 도입한다고 밝혔습니다 (<a class="src" href="https://www.seoul.co.kr/news/economy/2026/06/02/20260602500151" rel="noopener noreferrer" target="_blank">서울신문 2026-06-02</a>). 기존 고객에게 먼저 묻고 제주로 온 사례입니다. 개장 뒤의 실적은 아직 없습니다.</p>
+<p><strong>메종글래드 제주</strong>는 대기업이 가지고 있던 연동의 5성급 호텔이 카지노 운영사가 참여한 펀드로 넘어간 사례입니다. DL그룹은 2025년 2월 글래드 호텔들의 우선협상대상자를 정했으나 거래가 무산됐고, 다른 자산운용사와의 협상도 결렬된 뒤 제주만 따로 팔았습니다 (<a class="src" href="https://www.jejusori.net/news/articleView.html?idxno=502667" rel="noopener noreferrer" target="_blank">제주의소리</a>). 매각 보도는 인수 배경으로 외국인 관광객 증가와 시장 회복을 들었습니다 (<a class="src" href="https://www.fnnews.com/news/202612140802544789" rel="noopener noreferrer" target="_blank">파이낸셜뉴스 2026-12-14</a>).</p>
+<p>공개된 사례에서 기존 고객을 제주로 데려오는 방식을 택한 곳은 빌라모자이크뿐이고, 결과는 아직 없습니다. 5장의 구상은 이 방식에 가깝습니다. 앞선 사례의 결과가 없으므로 6장의 검증이 필요합니다.</p>
+<h3 id="s4-3">3.3 분쟁과 영업 종료가 보도된 곳에는 고정 부담이 있었습니다</h3>
+<p>분쟁과 영업 종료가 보도된 사례에서는 영업 실적과 관계없이 나가야 하는 돈이 먼저 정해져 있었습니다. 분양형 호텔의 확정수익 약정, 책임임차의 임차료, 자산을 직접 가진 경우의 유지 비용입니다.</p>
+<p><strong>분양형 호텔의 확정수익 약정.</strong> 분양형 호텔은 운영사가 수익을 약정하고 소유주는 다수의 개인입니다. 표 3-3의 분쟁은 대부분 이 약정이 지켜지지 않으면서 시작됐습니다.</p>
+<p>한국은행 제주본부는 2015년에 이미 위험을 계산한 바 있습니다. 2015년 6월 14일 기준 분양이 승인된 제주의 분양형 호텔은 34곳·9,200실이었습니다. 한국은행 제주본부는 가동률이 65%이면 실투자액 대비 수익률이 5.1%로, 시행사들이 제시한 10~12%보다 낮아진다고 추정했습니다 (<a class="src" href="https://www.hankookilbo.com/news/article/201506151681142410" rel="noopener noreferrer" target="_blank">한국일보 2015-06-15</a>). 같은 계산에서 가동률이 50%로 떨어지면 수익률은 -0.3%입니다 (<a class="src" href="https://www.etoday.co.kr/news/view/1372854" rel="noopener noreferrer" target="_blank">이투데이 2016-08-18</a>).</p>
+<p>대조되는 구조로 드림타워 레지던스 850실이 있습니다. 한 사업자가 20년간 분양가의 5~6% 확정수익을 약정하고 한 운영사가 전체를 운영합니다 (<a class="src" href="https://www.fnnews.com/news/202001262019291553" rel="noopener noreferrer" target="_blank">파이낸셜뉴스 2020-01-26</a>). 다만 이 약정이 실제로 어떻게 지급돼 왔는지는 확인하지 못했습니다.</p>
+<p>영업 중단과 분쟁 보도는 성산·함덕 등 공항에서 먼 관광지에 몰려 있습니다. 그러나 제주시 도심의 분양형 호텔은 보도 자체가 적어서, 이것을 입지의 차이라고 말할 근거는 되지 못합니다.</p>
+<p><strong>책임임차의 임차료.</strong> 호텔신라는 같은 도시에 두 번, 서로 다른 구조로 들어갔습니다. 2015년 연동 지점은 자산운용사가 2014년 5월 토지를 125억 원에 사서 지은 건물을 20년 책임임차했습니다 (<a class="src" href="https://www.fnnews.com/news/202303210749079492" rel="noopener noreferrer" target="_blank">파이낸셜뉴스 2023-03-21</a>). 2024년 이호테우 지점은 자산운용사가 소유하고 호텔신라가 운영을 위탁받는 방식입니다 (<a class="src" href="https://news.mtn.co.kr/news-detail/2024040412230293822" rel="noopener noreferrer" target="_blank">MTN 2024-04-04</a>). 연동 지점의 건물은 2020년 한 차례 거래된 뒤 2023년 다시 매물로 나왔으나 매각 절차가 중단됐습니다 (<a class="src" href="https://www.fnnews.com/news/202311280427219788" rel="noopener noreferrer" target="_blank">파이낸셜뉴스 2023-11-28</a>). 영업은 이어졌지만 건물은 팔리지 않은 사례입니다. 그랜드 조선 제주는 2026년 3월 임차운영에서 위탁운영으로 바뀌었습니다(2.3).</p>
+<p><strong>자산을 직접 가진 경우.</strong> 제주칼호텔은 원도심의 대형 자산이 어떻게 멈춰 있는지를 보여 줍니다. 회사가 든 영업 종료 사유는 경영적자 누적과 코로나19에 따른 관광 수요 감소입니다. 2022년 기준 건물·토지 평가액은 약 687억 원, 민간 매각가는 950억 원이었습니다. 매수자가 잔금을 내지 못해 거래가 무산됐고, 공공기관(JDC)의 매입도 2025년 포기됐습니다. 유지관리에는 매달 약 5,000만 원이 든다고 보도됐습니다 (<a class="src" href="https://www.fnnews.com/news/202611130927320215" rel="noopener noreferrer" target="_blank">파이낸셜뉴스 2026-11-13</a>). 공공기관의 부지 활용 검토는 "부적합"으로 끝났습니다 (<a class="src" href="https://www.jejusori.net/news/articleView.html?idxno=504298" rel="noopener noreferrer" target="_blank">제주의소리</a>).</p>
+<p><strong>연동의 노후 관광호텔들</strong>은 다른 길을 갔습니다. 코로나19 이후의 경영난과 건물 노후화가 겹치면서 폐업하고 아파트로 바뀌었습니다 (<a class="src" href="http://www.jejusori.net/news/articleView.html?idxno=405908" rel="noopener noreferrer" target="_blank">제주의소리</a>). 제주시는 "개·보수해 운영하기보다 아파트 분양이 수익 모델"이 됐다고 설명했습니다 (<a class="src" href="https://www.jejunews.com/news/articleView.html?idxno=2194823" rel="noopener noreferrer" target="_blank">제주일보</a>).</p>
+<p>자산과 계약 구조별로 다시 놓으면 다음과 같습니다.</p>
+<div class="table-wrap" tabindex="0"><table class="cols-3">
+<thead>
+<tr>
+<th>구조</th>
+<th>사례</th>
+<th>공개된 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>매입해 직영</td>
+<td>맹그로브 제주시티</td>
+<td>운영 중. 매입가 비공개</td>
+</tr>
+<tr>
+<td>직접 소유·직영</td>
+<td>제주칼호텔</td>
+<td>영업 종료, 매각 무산</td>
+</tr>
+<tr>
+<td>책임임차</td>
+<td>신라스테이 제주, 그랜드 조선 제주</td>
+<td>신라스테이는 영업 중이고 건물 매각은 중단. 그랜드 조선은 위탁으로 전환</td>
+</tr>
+<tr>
+<td>위탁운영</td>
+<td>언맷피플, 신라스테이 플러스 이호테우</td>
+<td>언맷피플은 2023년 계약이 끝났고 이후 소유 법인이 직접 운영. 이호테우는 영업 중</td>
+</tr>
+<tr>
+<td>계약 구조가 공개되지 않음</td>
+<td>핸디즈 어반스테이 제주공항, 헤이 서귀포, 호텔 스카이파크, 케니스테이</td>
+<td>예약을 받고 있습니다</td>
+</tr>
+<tr>
+<td>소유주 직접 운영 + 브랜드 프랜차이즈</td>
+<td>쉐라톤 제주</td>
+<td>2026년 9월 재개관</td>
+</tr>
+<tr>
+<td>분양 + 수익 약정</td>
+<td>표 3-3의 분양형 호텔, 드림타워 레지던스</td>
+<td>다수 분쟁. 드림타워는 지급 이력 미확인</td>
+</tr>
+</tbody>
+</table></div>
+<p>고정 부담이 없는 구조가 결과를 보장한 것은 아닙니다. 위탁운영에서도 계약이 끝난 사례가 있습니다(언맷피플, 3.5).</p>
+<h3 id="s4-4">3.4 책임이 나뉘었거나 제주 밖의 결정으로 향방이 정해진 사례가 있습니다</h3>
+<p>책임이 어디에 놓였는지로 사례를 다시 보면, 분양형 호텔은 소유와 브랜드와 운영이 서로 다른 주체에게 나뉘어 있었고, 대형 호텔 두 곳의 향방은 본사나 그룹 차원의 결정으로 정해졌습니다.</p>
+<div class="table-wrap" tabindex="0"><table class="cols-3">
+<thead>
+<tr>
+<th>사례</th>
+<th>책임이 놓인 곳</th>
+<th>공개된 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분양형 호텔</td>
+<td>소유(다수 개인), 브랜드(해외 명칭), 운영(위탁사)이 나뉨</td>
+<td>운영 주체 복수 신고, 운영사 교체, 소송</td>
+</tr>
+<tr>
+<td>드림타워</td>
+<td>한 운영사가 전체 운영</td>
+<td>영업 중</td>
+</tr>
+<tr>
+<td>쉐라톤 제주</td>
+<td>소유주의 자회사가 운영, 브랜드만 계약</td>
+<td>재개관</td>
+</tr>
+<tr>
+<td>메종글래드 제주</td>
+<td>그룹이 호텔 여러 곳의 매각을 추진하다 제주만 분리 매각</td>
+<td>소유주 변경</td>
+</tr>
+<tr>
+<td>제주칼호텔</td>
+<td>본사가 영업 종료와 매각을 결정</td>
+<td>빈 건물</td>
+</tr>
+</tbody>
+</table></div>
+<p>분쟁이 보도된 사례에는 공통된 구조가 있습니다. 소유는 다수의 개인, 간판은 해외 브랜드, 운영은 따로 세운 위탁사로 나뉘어 있습니다. 한 건물에 운영 주체가 둘 이상 영업신고를 한 호텔이 제주시 2곳, 서귀포시 4곳이었습니다 (<a class="src" href="http://www.jejunews.com/news/articleView.html?idxno=2143371" rel="noopener noreferrer" target="_blank">제주일보</a>). 투자자가 기댈 수단은 사실상 민사소송뿐이라는 연합회 관계자의 말도 있습니다 (<a class="src" href="http://www.jejunews.com/news/articleView.html?idxno=2139957" rel="noopener noreferrer" target="_blank">제주일보</a>).</p>
+<p>메종글래드 제주와 제주칼호텔에서는 제주 지점의 향방이 본사나 그룹 차원의 결정으로 정해졌습니다. 반대로 현지에 권한을 둔 책임자가 있었는지, 그것이 결과에 영향을 줬는지를 밝힌 출처는 없습니다.</p>
+<p>책임이 한곳에 모인 쪽의 사례도 있습니다. 쉐라톤 제주는 탑동의 최근 변화입니다. 소유주인 한국교직원공제회는 2023년 12월 28일 쉐라톤 프랜차이즈 계약 조인식을 열었습니다 (<a class="src" href="https://www.headlinejeju.co.kr/news/articleView.html?idxno=532803" rel="noopener noreferrer" target="_blank">헤드라인제주</a>). 당초 리모델링 계획은 사업비 757억 원, 2026년 3월까지 약 15개월이었습니다 (<a class="src" href="https://www.jejusori.net/news/articleView.html?idxno=430908" rel="noopener noreferrer" target="_blank">제주의소리</a>). 실제로는 2026년 6월 15일 재개관 예정이 사용승인 지연으로 미뤄졌고 (<a class="src" href="https://www.jejusori.net/news/articleView.html?idxno=503989" rel="noopener noreferrer" target="_blank">제주의소리</a>), 9월 14일 402실로 문을 열었습니다 (<a class="src" href="https://www.seoul.co.kr/news/economy/2026/08/18/20260818500012" rel="noopener noreferrer" target="_blank">서울신문 2026-08-18</a>). 재개관 뒤의 실적은 아직 보도되지 않았습니다.</p>
+<p><strong>중문의 두 건물</strong>은 운영 브랜드가 여러 번 바뀌었습니다. 옛 켄싱턴 제주 호텔이 그랜드 조선 제주로 바뀔 때 고용 승계는 이뤄지지 않았습니다 (<a class="src" href="https://www.jejunews.com/news/articleView.html?idxno=2132453" rel="noopener noreferrer" target="_blank">제주일보</a>). 옛 하얏트 리젠시 제주는 2019년 9월 브랜드 계약을 끝내고 독자 브랜드로 바꿨다가, 자산운용사에 팔린 뒤 리뉴얼을 위해 2020년 4월 30일 영업을 끝냈습니다 (<a class="src" href="https://www.mediapen.com/news/view/518234" rel="noopener noreferrer" target="_blank">미디어펜</a>). 이후 파르나스 호텔 제주로 다시 열렸습니다 <a class="chk" href="#sA">확인 필요 A-8</a>.</p>
+<p>운영사가 바뀌면 현장 인력이 이어지지 않을 수 있습니다. 성산마리나 호텔은 운영사가 세 차례 바뀌었습니다 (<a class="src" href="https://www.mt.co.kr/estate/2025/08/25/2025082414501743768" rel="noopener noreferrer" target="_blank">머니투데이 2025-08-25</a>).</p>
+<h3 id="s4-5">3.5 공개된 것이 적어 판단할 수 없는 사례가 더 많습니다</h3>
+<p>나머지 사례는 운영 사실만 확인되고 계약 구조나 실적이 공개되지 않아, 3.2~3.4의 어느 쪽으로도 묶을 수 없습니다.</p>
+<p><strong>핸디즈</strong>는 '레지던스 호텔 운영사'로 소개되는 회사로, 제주시 연동에 어반스테이 제주공항을 두고 있습니다 (<a class="src" href="https://urbanstay.co.kr/place/jeju-airport" rel="noopener noreferrer" target="_blank">어반스테이 공식</a>, <a class="src" href="https://view.asiae.co.kr/article/2026032609230113583" rel="noopener noreferrer" target="_blank">아시아경제 2026-03-26</a>). 생활숙박시설을 운영한다는 점에서 위코스테이와 사업 영역이 가깝습니다. 다만 제주 지점의 객실 수 <a class="chk" href="#sA">확인 필요 A-1</a>, 계약 구조, 점유율·객단가·매출은 공개되지 않았습니다.</p>
+<p><strong>언맷피플</strong>은 구좌읍 중산간의 시설을 위탁받아 운영했습니다. 부지의 절반은 일반 고객용, 절반은 기업 고객용이었습니다 (<a class="src" href="https://news.nate.com/view/20220402n03233" rel="noopener noreferrer" target="_blank">네이트뉴스 2022-04-02</a>). 위탁 계약은 2023년에 끝났고 2024년부터는 건물을 가진 법인이 직접 운영합니다. 종료 사유는 공개되지 않았습니다 (<a class="src" href="https://m.ilyo.co.kr/?ac=article_view&amp;entry_id=469963" rel="noopener noreferrer" target="_blank">일요신문 2024-04-03</a>).</p>
+<p><strong>플레이스 캠프 제주</strong>는 성산에서 문을 연 뒤 6년 만에 호텔 사업부문이 다른 회사로 넘어갔습니다 (<a class="src" href="https://www.shinailbo.co.kr/news/articleView.html?idxno=1782681" rel="noopener noreferrer" target="_blank">신아일보</a>). 양도한 이유가 출처에 없어서, 이 거래가 성과에 따른 매각인지 부진에 따른 정리인지는 판단할 수 없습니다.</p>
+<p>헤이 서귀포, 호텔 스카이파크, 케니스테이, 스테이폴리오는 운영 사실만 확인되고 계약 구조와 실적은 공개되지 않았습니다(표 3-1).</p>
+<p>운영 방식에 대한 공개 기록은 더 얇습니다. 확인되는 사실은 다음 정도입니다.</p>
+<ul>
+<li>맹그로브 제주시티는 비대면 예약으로 운영한다고 보도됐습니다 (<a class="src" href="https://www.jejusori.net/news/articleView.html?idxno=432302" rel="noopener noreferrer" target="_blank">제주의소리</a>).</li>
+<li>빌라모자이크는 제주 별장에 이동·접객 연계 서비스를 붙인다고 밝혔습니다 (<a class="src" href="https://www.seoul.co.kr/news/economy/2026/06/02/20260602500151" rel="noopener noreferrer" target="_blank">서울신문 2026-06-02</a>).</li>
+<li>호텔·콘도업 외국인력 시범사업에서 2024년 신청 인원은 209명, 고용허가가 나온 인원은 83명이었습니다(전국 기준) (<a class="src" href="https://www.sukbakmagazine.com/news/articleView.html?idxno=70417" rel="noopener noreferrer" target="_blank">숙박매거진</a>).</li>
+</ul>
+<p>무인 운영을 하는 사업자가 제주에서 청소, 시설 관리, 야간 대응을 어떻게 조직했는지를 밝힌 공개 자료는 찾지 못했습니다.</p>
+<p>숙박 운영과는 성격이 다르지만 대형 개발의 기록도 짧게 적어 둡니다. 헬스케어타운은 2017년부터 공사가 멈췄다가 2026년 10월 28일 JDC가 1,480억 원에 자산을 되사는 계약을 맺었습니다 (<a class="src" href="https://www.fnnews.com/news/202611021639280689" rel="noopener noreferrer" target="_blank">파이낸셜뉴스 2026-11-02</a>). 이호유원지는 2022년 사업 승인이 취소됐고 감정가 1,108억 원의 부지가 19차례 유찰돼 110억 원까지 내려갔습니다 (<a class="src" href="https://www.jejunews.com/news/articleView.html?idxno=2229492" rel="noopener noreferrer" target="_blank">제주일보</a>). 백통신원 리조트는 실제 투자액이 계획의 44.5%에 그쳐 외국인투자지역 지정이 해제됐습니다 (<a class="src" href="http://www.jejusori.net/news/articleView.html?idxno=305431" rel="noopener noreferrer" target="_blank">제주의소리</a>). 이 사례들은 운영 실적이 아니라 투자 이행 여부로 결과가 갈렸으므로 운영 사업자의 사례와 같은 줄에 놓고 비교하기는 어렵습니다.</p>
+<h3 id="s4-6">3.6 같은 권역 안에서도 결과가 갈렸습니다</h3>
+<p>같은 사례를 제주시 도심의 두 권역으로 다시 묶으면, 같은 시기에 서로 반대 방향의 기록이 겹칩니다.</p>
+<p class="caption"><strong>표 3-4. 제주시 도심 두 권역에서 겹치는 기록</strong></p>
+<div class="table-wrap" tabindex="0"><table class="cols-3">
+<thead>
+<tr>
+<th>권역</th>
+<th>문을 닫았거나 팔리지 않는 쪽</th>
+<th>다시 투자됐거나 새로 들어온 쪽</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>원도심·탑동</td>
+<td>제주칼호텔: 2022년 4월 영업 종료, 매각 무산, 4년 6개월째 빈 건물. 옛 제주서울관광호텔: 원도심 쇠락에 따른 경영난으로 매각</td>
+<td>맹그로브 제주시티: 위 관광호텔을 사서 2024년 11월 개장, 평균 점유율 82% 발표. 쉐라톤 제주: 옛 라마다프라자를 고쳐 2026년 9월 402실로 재개관. 탑동 도시재생혁신지구: 2026년 12월 국가시범지구 선정</td>
+</tr>
+<tr>
+<td>신제주(연동·노형)·공항 인근</td>
+<td>연동의 노후 관광호텔 7곳: 폐업 뒤 아파트로 전환. 연동 110실 호텔 등 중·소형 호텔 매물. 신라스테이 제주: 건물 매각 절차 중단. 공항 인근 생활숙박시설 15개 물건: 감정가의 27~33%에 낙찰</td>
+<td>드림타워: 2026년 6월 객실 이용률 90%. 메종글래드 제주: 2026년 12월 2,200억 원에 양도 결정. 제주 베스트웨스턴호텔: 점유율 2020년 61%에서 2023년 평균 78%로 회복. 롯데시티호텔 제주: 2014년 개관 뒤 영업 지속</td>
+</tr>
+</tbody>
+</table></div>
+<p>출처는 표 3-1, 표 3-2와 2.2에 적은 것과 같습니다.</p>
+<p>원도심·탑동에서는 한 호텔이 경영난으로 팔린 자리에 다른 운영사가 들어와 높은 점유율을 발표했고, 같은 시기 가까운 곳의 큰 호텔은 여전히 비어 있습니다. 신제주에서는 오래된 관광호텔이 아파트로 바뀌는 동안 카지노를 가진 대형 시설의 이용률이 올랐습니다.</p>
+<p>이 대비에서 "원도심이 살아났다"거나 "원도심은 위험하다"는 결론은 나오지 않습니다. 상품 유형, 자산을 산 가격, 시점(코로나19 전후), 운영 기간이 사례마다 다르기 때문입니다. 확인할 수 있는 것은 같은 권역 안에서도 결과가 갈렸다는 사실까지입니다. 그리고 그 사이에 놓이는 제주시 도심의 100실 안팎 시설은 지점별 실적이 거의 공개되지 않았습니다. 공개된 것은 맹그로브 제주시티(90실)의 회사 발표와 베스트웨스턴호텔의 점유율 정도입니다.</p>
+<aside class="memo">
+<p><strong>작성 메모</strong>: 표 3-1의 5번 사례는 이 표에 넣지 않았습니다. 넣는다면 원도심 행 왼쪽 칸에 한 줄(2022년 말 영업 종료)이 됩니다.</p>
+</aside>
+<p>입지별로 사례를 놓으면 다음과 같습니다.</p>
+<div class="table-wrap" tabindex="0"><table class="cols-3">
+<thead>
+<tr>
+<th>입지</th>
+<th>사례</th>
+<th>공개된 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>원도심·탑동</td>
+<td>맹그로브 제주시티, 쉐라톤 제주, 제주칼호텔</td>
+<td>표 3-4와 같이 엇갈립니다</td>
+</tr>
+<tr>
+<td>신제주(연동·노형)</td>
+<td>드림타워, 메종글래드, 롯데시티, 신라스테이, 어반스테이 제주공항</td>
+<td>대형 시설의 호전과 중·소형 호텔의 매물이 함께 나타납니다</td>
+</tr>
+<tr>
+<td>서귀포 시내·중문</td>
+<td>호텔더본, 헤이 서귀포, 그랜드 조선, 파르나스</td>
+<td>중문의 두 건물은 운영 브랜드가 바뀌었습니다</td>
+</tr>
+<tr>
+<td>동부(성산·함덕·구좌)</td>
+<td>플레이스 캠프, 분양형 호텔 다수, 코사이어티 빌리지</td>
+<td>영업 중단과 분쟁 보도가 몰려 있으나 도심 사례의 보도가 적어 비교가 어렵습니다</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s4-7">3.7 이 관찰의 한계</h3>
+<ul>
+<li>채울 수요가 분명했던 사례와 고정 부담을 진 사례를 나눈 것은 공개 기록을 나란히 놓고 본 관찰입니다. 한쪽이 결과의 원인이라는 증명은 아닙니다.</li>
+<li>사례는 언론과 공시가 다룬 곳에 한정됩니다. 실적을 밝힌 곳은 대체로 수치가 좋은 곳입니다.</li>
+<li>지점 단위의 점유율·객단가·매출은 거의 공개되지 않았습니다. 그래서 진입 사업자의 평균 성과를 추정할 수 없습니다.</li>
+<li>영업을 끝낸 사례의 사유는 출처가 적은 대로만 옮겼습니다. 출처가 사유를 밝히지 않은 사례가 여럿입니다.</li>
+<li>2024년 이후 진입한 사례는 운영 기간이 2년 이하입니다.</li>
+<li>일부 사례는 출처 원문을 직접 확인하지 못했고 <span class="chk">확인 필요</span>로 표시했습니다.</li>
+<li>운영사·스타트업 표본(표 3-1)에서는 처음부터 위탁운영이거나 자산을 직접 가진 사례가 대부분이고, 임차로 확인된 사례는 없습니다. 영업을 끝낸 사례의 구조는 서로 다릅니다. 자산을 직접 소유한 사례도 있고 위탁운영 사례도 있습니다. 이 표본만으로 어느 구조가 결과를 갈랐다고 말할 근거는 없습니다.</li>
+<li>드림타워의 호전은 카지노와 함께 나타났습니다. 카지노가 없는 시설에 같은 추이를 적용할 근거는 없습니다.</li>
+<li>위탁운영에서도 계약이 끝난 사례가 있습니다(언맷피플). 종료 사유는 공개되지 않았습니다.</li>
+</ul>
+<h2 class="chapter" id="s5"><span class="kicker">4. 위코스테이에게 맞는가</span><span class="msg">수요, 프런트 없는 운영, 위탁 경험은 이미 있고, 서울 밖 운영과 현지 책임 체계는 새로 만들어야 합니다</span></h2>
+<p>3장의 관찰을 위코스테이에 대어 보면, 채울 수요와 프런트 없는 운영, 소유주에게서 맡아 운영한 경험은 공개된 사실로 확인됩니다. 본사에서 떨어진 지점을 어떻게 운영하고 현지에서 누가 책임지는지는 공개된 것이 없어, 제주점을 검토하면서 새로 정해야 할 항목입니다.</p>
+<p>이 장은 회사가 공개적으로 밝힌 내용만 옮겼습니다. 저희가 틀리게 읽은 부분이 있으면 바로잡아 주시기 바랍니다.</p>
+<h3 id="s5-1">4.1 위코스테이가 공개적으로 밝힌 현재</h3>
+<p>위코스테이는 2024년 12월 말 기준 서울 중심의 6개 지점에서 829실을 운영한다고 밝혔습니다 (<a class="src" href="https://www.housesarah.com/" rel="noopener noreferrer" target="_blank">하우스사라 공식 사이트</a>). 2025년 6월에는 약 1,000실, 연 매출 약 260억 원으로 소개됐습니다 (<a class="src" href="https://www.mt.co.kr/stock/2025/06/24/2025062416215650617" rel="noopener noreferrer" target="_blank">머니투데이 2025-06-24</a>). 2024년에는 인사동점(70실)을, 2025년 6월 1일에는 청량리점(48실)을 열었습니다 (<a class="src" href="https://www.housesarah.com/blank" rel="noopener noreferrer" target="_blank">하우스사라 NEWS</a>).</p>
+<p>운영사 하우스사라는 2021년 보도에서 "생활형 숙박시설 위탁운영사"로 소개됐습니다 (<a class="src" href="https://www.etnews.com/20210819000116" rel="noopener noreferrer" target="_blank">전자신문 2021-08-19</a>). 객실은 3인·4인·6인용이 있고 주방과 세탁기를 갖췄으며 (<a class="src" href="https://www.wecostay.com/en/blog/weco-stay-family-guide" rel="noopener noreferrer" target="_blank">위코스테이 가족 가이드</a>), 프런트 없이 체크인하는 방식과 7박·30박 이상의 중장기 상품을 내세웁니다 (<a class="src" href="https://www.wecostay.com/en" rel="noopener noreferrer" target="_blank">위코스테이 공식 사이트</a>). 일부 지점 400여 객실의 청소는 2023년 12월 협약으로 전문 업체가 맡고 있습니다 (<a class="src" href="https://www.venturesquare.net/907142/" rel="noopener noreferrer" target="_blank">벤처스퀘어</a>).</p>
+<p>투숙객 가운데 외국인의 비중은 70% 이상이라고 회사가 밝혔습니다 (<a class="src" href="https://www.sukbakmagazine.com/news/articleView.html?idxno=70000" rel="noopener noreferrer" target="_blank">숙박매거진 2026-11-17</a>).</p>
+<p>앞으로의 방향으로 공개된 것은 세 가지입니다. 첫째, 에너지 관리 시스템의 적용 목표를 2028년 1,500객실, 2030년 2,000객실 이상으로 제시했습니다 (<a class="src" href="https://www.sukbakmagazine.com/news/articleView.html?idxno=70000" rel="noopener noreferrer" target="_blank">숙박매거진 2026-11-17</a>). 둘째, 2025년 6월 금융자문 협약을 맺으면서 "숙박을 넘어 코리빙 및 임대주택 중심 주거 특화 운영사로 전략적 전환을 가속할 계획"이라고 소개됐습니다 (<a class="src" href="https://www.mt.co.kr/stock/2025/06/24/2025062416215650617" rel="noopener noreferrer" target="_blank">머니투데이 2025-06-24</a>). 셋째, 2027년 상반기 도쿄 우에노 지점 개점을 준비하고 있습니다 (<a class="src" href="https://www.sukbakmagazine.com/news/articleView.html?idxno=70000" rel="noopener noreferrer" target="_blank">숙박매거진 2026-11-17</a>). 2026년에는 녹색자산유동화증권 지원사업으로 30억 원 규모의 녹색금융을 확보했습니다 (<a class="src" href="https://news.nate.com/view/20260619n17235" rel="noopener noreferrer" target="_blank">매일경제(네이트) 2026-06-19</a>).</p>
+<h3 id="s5-2">4.2 3장의 관찰에 대어 본 위코스테이</h3>
+<p class="caption"><strong>표 4-1. 3장의 관찰로 본 위코스테이</strong></p>
+<div class="table-wrap" tabindex="0"><table class="cols-3">
+<thead>
+<tr>
+<th>3장에서 본 조건</th>
+<th>위코스테이가 이미 가진 것(공개 정보 기준)</th>
+<th>저희가 알지 못하며 내부 자료로만 확인되는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>채울 수요의 원천이 분명한가(3.2)</td>
+<td>외국인 비중 70% 이상의 서울 투숙객. 3~6인 객실과 중장기 상품</td>
+<td>투숙객의 국적 구성, 일행 규모, 평균 숙박일수. 서울 투숙 전후로 제주를 찾는 고객의 비율. 예약 채널별 비중</td>
+</tr>
+<tr>
+<td>고정 부담을 지지 않는 구조인가(3.3)</td>
+<td>소유주에게서 맡아 운영해 온 경험. 약 1,000실 규모</td>
+<td>지점별 계약 형태와 수수료·보장 조건. 새 지점에 대해 회사가 받아들일 수 있는 조건의 범위</td>
+</tr>
+<tr>
+<td>책임이 한곳에 모여 있는가(3.4)</td>
+<td>서울 중구에 본사를 둔 운영 조직</td>
+<td>본사에서 떨어진 지점의 책임자 권한 범위와 보고 체계</td>
+</tr>
+<tr>
+<td>본사에서 먼 지점을 어떻게 운영하는가(3.5)</td>
+<td>프런트 없는 체크인, 청소 외부 위탁, 에너지 관리 시스템</td>
+<td>지점당 인력 구성과 비용 구조. 본사에서 먼 지점의 청소·시설·야간 대응 방식</td>
+</tr>
+<tr>
+<td>어디에 자리를 잡는가(3.6)</td>
+<td>서울 도심의 지점망</td>
+<td>지점을 고를 때 쓰는 기준. 서울 밖 입지에 대한 회사의 판단 기준</td>
+</tr>
+</tbody>
+</table></div>
+<p>오른쪽 칸은 저희가 추측으로 채우지 않았습니다. 6장의 검증은 이 칸을 채우는 일에서 시작합니다.</p>
+<h2 class="chapter" id="s6"><span class="kicker">5. 어떻게 할 것인가</span><span class="msg">제주점은 서울 숙박에 제주 숙박을 더하는 상품입니다</span></h2>
+<p>제주점의 구상은 한 문장으로 줄일 수 있습니다. 서울에 묵는 투숙객의 여행에 제주 숙박을 더합니다. 나머지 구상은 그 선택을 쉽게 만드는 장치입니다.</p>
+<p>이 장은 사실이 아니라 저희의 가설입니다. 가설마다 무엇으로 확인할지를 함께 적었습니다. 확인되지 않으면 버리거나 고칠 구상입니다.</p>
+<h3 id="s6-1">5.1 중심 가설: 서울 숙박을 줄이지 않고 제주 숙박을 더할 수 있습니다</h3>
+<p class="caption"><strong>표 5-1. 중심 가설과 검증 방법</strong></p>
+<div class="table-wrap" tabindex="0"><table class="cols-4">
+<thead>
+<tr>
+<th>#</th>
+<th>가설</th>
+<th>관련된 사실(1~3장)</th>
+<th>검증 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>가설 1</td>
+<td>서울 숙박을 줄이지 않고 제주 숙박을 더할 수 있습니다. 위코스테이의 서울 투숙객 가운데 일부는 같은 여행에서 제주를 찾으며, 그 숙박을 위코스테이가 받을 수 있습니다</td>
+<td>방한 외국인의 제주 방문율 2024년 9.9%. 제주항공 김포~제주 노선의 외국인 탑승 비율 10%(2026년 5~6월). 서울 투숙객의 제주 연계 통계는 없음</td>
+<td>위코스테이 예약 자료에서 서울 투숙 전후 일정, 국적, 일행 규모를 봅니다. 서울 투숙객에게 제주 일정 여부를 묻는 짧은 조사를 합니다. 제주 객실을 서울 예약에 붙여 파는 소규모 판매 실험을 합니다</td>
+</tr>
+</tbody>
+</table></div>
+<p>이 가설이 나머지 구상의 전제입니다. 서울 투숙객이 제주로 얼마나 가는지는 공개 자료로는 알 수 없고, 위코스테이의 예약 자료로만 확인됩니다.</p>
+<h3 id="s6-2">5.2 선택을 돕는 장치: 항공 시간에 맞춘 객실 운영, 짐 연결, 지역 숙소 연계, 로컬 브랜드, 문화 행사</h3>
+<p>아래 다섯 가지는 중심 가설이 확인된 뒤에 뜻을 갖는 구상입니다.</p>
+<p class="caption"><strong>표 5-2. 중심 가설을 돕는 장치와 검증 방법</strong></p>
+<div class="table-wrap" tabindex="0"><table class="cols-4">
+<thead>
+<tr>
+<th>#</th>
+<th>가설</th>
+<th>관련된 사실(1~3장)</th>
+<th>검증 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>가설 2</td>
+<td>객실 운영을 항공 시간에 맞추면 선택받을 이유가 됩니다. 이른 도착, 늦은 도착, 늦은 출발에 맞춰 입실·퇴실 시간을 달리 팝니다</td>
+<td>제주공항은 오전 6시~밤 11시 운항</td>
+<td>시간대별 도착·출발 편수를 조사합니다. 조기 입실과 늦은 퇴실이 청소 동선과 객실 회전에 주는 부담을 계산합니다. 유료 선택 상품으로 수요를 시험합니다</td>
+</tr>
+<tr>
+<td>가설 3</td>
+<td>짐을 이어 주면 일정이 편해집니다. 공항, 도심 숙소, 지역 숙소, 다시 공항으로 짐을 옮겨 줍니다</td>
+<td>—</td>
+<td>제주의 짐 배송 사업자의 운영 구간·요금·당일 배송 가능 여부를 조사합니다. 소수 예약에 붙여 실제 이용률을 봅니다</td>
+</tr>
+<tr>
+<td>가설 4</td>
+<td>제주시 도심의 거점과 지역의 작은 숙소를 한 여정으로 묶을 수 있습니다. 도착과 출발은 도심 거점에서, 가운데 일정은 지역 숙소에서 보냅니다</td>
+<td>외국인 평균 체류 4.79일. 외국인의 81.3%가 호텔 숙박(2023년 조사). 농어촌민박 6,456곳</td>
+<td>외국인 투숙객의 권역별 숙박 분포를 조사합니다. 지역 숙소 몇 곳과 묶음 상품을 만들어 판매를 시험합니다</td>
+</tr>
+<tr>
+<td>가설 5</td>
+<td>제주의 로컬 브랜드가 객실과 공용 공간에 들어가면 숙소의 인상이 달라집니다</td>
+<td>—</td>
+<td>참여할 브랜드의 의사와 조건을 확인합니다. 객실 한 층이나 공용 공간에 먼저 적용해 투숙객 반응과 판매를 봅니다</td>
+</tr>
+<tr>
+<td>가설 6</td>
+<td>문화 행사가 주중과 비수기의 수요를 만듭니다. 공연 관객, 출연진과 스태프의 숙박이 생깁니다</td>
+<td>제주음악당 2028년 하반기 개관 목표, 운영 주체 미정. 탑동 혁신지구는 선정 단계</td>
+<td>일정이 확정된 행사만 셈에 넣습니다. 음악당의 운영 주체와 공연 일정이 정해질 때까지 매출 가정에는 0으로 둡니다</td>
+</tr>
+</tbody>
+</table></div>
+<p>가설 2에는 이미 걸리는 사실이 하나 있습니다. 공항 운항이 밤 11시에 끝나므로 자정 무렵 도착을 겨냥한 상품은 지연편을 빼면 대상이 없습니다. 시간대는 실제 운항표에 맞춰 다시 짜야 합니다.</p>
+<h3 id="s6-3">5.3 규모는 검증 전 가정입니다</h3>
+<p>아래 숫자는 저희가 규모를 가늠하려고 둔 가정입니다. 근거가 확인된 숫자가 아닙니다.</p>
+<div class="table-wrap" tabindex="0"><table class="cols-3">
+<thead>
+<tr>
+<th>가정</th>
+<th>값</th>
+<th>지금 말할 수 있는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>객실 수</td>
+<td>100실</td>
+<td>후보 자산이 정해지지 않았습니다. 참고로 맹그로브 제주시티가 90실, 매물로 나온 연동 호텔이 110실입니다</td>
+</tr>
+<tr>
+<td>연간 가동률</td>
+<td>60%</td>
+<td>2024년 제주 숙박업소 전체의 추정 가동률이 58.3%입니다(2.1). 제주시 도심 100실 안팎 시설의 가동률은 공개된 것이 거의 없습니다</td>
+</tr>
+<tr>
+<td>객단가</td>
+<td>10만 원(부가세 제외)</td>
+<td>2024년 제주 숙박업소 전체의 추정 평균 객실단가가 103,175원, 관광호텔이 146,856원입니다(2.1). 부가세 포함 여부는 밝혀져 있지 않습니다. 보도된 맹그로브 제주시티 2인실 요금은 약 8만 원입니다</td>
+</tr>
+<tr>
+<td>연간 객실박과 객실 매출</td>
+<td>21,900 객실박, 21.9억 원</td>
+<td>위 세 값을 곱한 산술입니다</td>
+</tr>
+<tr>
+<td>서울 연계 수요</td>
+<td>정하지 않았습니다</td>
+<td>서울 투숙객 가운데 제주로 가는 비율은 위코스테이의 예약 자료로 확인할 항목입니다</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="memo">
+<p><strong>작성 메모</strong>: 기존 슬라이드의 5.7%(서울 투숙 팀 가운데 제주 3박을 더하는 비율)와 10,950 객실박은 뺐습니다. 분모로 쓴 "연 116,000명 투숙"의 출처를 확인하지 못했기 때문입니다. 가동률 60%와 객단가 10만 원 옆의 제주 전체 추정 평균(58.3%, 103,175원)은 농어촌민박까지 포함한 값이라, 가정이 타당하다는 근거로 쓰지는 않았습니다.</p>
+</aside>
+<h2 class="chapter" id="s7"><span class="kicker">6. 될지 어떻게 아는가</span><span class="msg">세 단계로 확인하며, 첫 단계는 위코스테이의 예약 자료만으로 할 수 있습니다</span></h2>
+<p>제주점의 성공 가능성은 지점을 열기 전에 세 단계로 나눠 확인할 수 있습니다. 첫 단계는 위코스테이가 이미 가진 예약 자료를 보는 일이어서, 자산 계약이나 투자 없이 할 수 있습니다.</p>
+<p class="caption"><strong>표 6-1. 검증의 순서</strong></p>
+<div class="table-wrap" tabindex="0"><table class="cols-4">
+<thead>
+<tr>
+<th>단계</th>
+<th>하는 일</th>
+<th>필요한 것</th>
+<th>판단하는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>위코스테이 예약 자료 분석</td>
+<td>국적, 일행 규모, 숙박일수, 서울 투숙 전후 일정 자료</td>
+<td>서울 투숙객 가운데 제주로 가는 비율. 제주로 가는 고객이 실제로 있는가</td>
+</tr>
+<tr>
+<td>2</td>
+<td>서울 → 제주 연계 판매의 소규모 실험</td>
+<td>제주의 기존 객실 소수, 서울 예약 고객 대상 안내</td>
+<td>서울 숙박이 줄지 않으면서 제주 숙박이 더해지는가</td>
+</tr>
+<tr>
+<td>3</td>
+<td>서비스와 입지 조사</td>
+<td>시간대별 항공편, 짐 배송 사업자, 후보 자산의 조건(임대·위탁 조건, 인허가, 객실 수)</td>
+<td>가설 2~4가 비용 안에서 성립하는가. 어떤 자산과 계약 구조가 가능한가</td>
+</tr>
+</tbody>
+</table></div>
+<p>각 단계의 결과가 다음 단계로 갈지를 정합니다. 1단계에서 제주로 가는 고객이 거의 확인되지 않으면 2단계로 가지 않습니다.</p>
+<p>단계별 기간과 다음 단계로 넘어가는 기준은 이 문서에서 정하지 않았습니다. 위코스테이의 자료 사정과 판단 기준에 맞춰 대표님과 함께 정할 항목입니다.</p>
+<aside class="memo">
+<p><strong>작성 메모</strong>: 기존 슬라이드의 첫 관문 명칭은 쓰지 않고 "위코스테이 예약 자료 분석"으로 바꿨습니다. 단계별 기간(기존 90일)과 통과 기준은 사용자가 정해 주셔야 합니다. 정해지면 표에 열을 더합니다. 2단계의 "제주의 기존 객실"을 어디로 할지도 비워 두었습니다.</p>
+</aside>
+<h2 class="chapter" id="s8"><span class="kicker">7. 요청</span><span class="msg">1단계 진행을 승인해 주시고, 그 일을 맡을 사람으로 김민영을 검토해 주십시오</span></h2>
+<p>요청드리는 것은 두 가지입니다.</p>
+<p>첫째, 6장의 1단계(위코스테이 예약 자료 분석)를 진행하도록 승인해 주십시오. 이 단계는 지점을 여는 결정이 아닙니다. 서울 투숙객 가운데 제주로 가는 고객이 실제로 있는지를 회사가 이미 가진 자료로 확인하는 일입니다. 결과를 보고드린 뒤 2단계로 갈지는 대표님이 정하시면 됩니다.</p>
+<p>둘째, 이 검증을 맡을 사람으로 김민영을 검토해 주십시오. 김민영은 하와(HAWA)의 대표입니다. 하와는 숙박시설 묵다여관의 리셉션에서 출발했고, 판포포구에 있습니다 (<a class="src" href="https://www.venturesquare.net/1111102" rel="noopener noreferrer" target="_blank">벤처스퀘어 2026-09-06</a>). 하와는 숙박과 식음에 더해 사우나, 로컬 리테일, 4년째 준비 중인 추리 콘텐츠 '루아'를 묶는 체류형 관광을 구상하고 있습니다 (<a class="src" href="https://www.venturesquare.net/1111102" rel="noopener noreferrer" target="_blank">벤처스퀘어 2026-09-06</a>). 이 문서의 시장 조사와 검증 계획은 김민영이 제주에서 숙소를 운영하며 갖게 된 질문에서 출발했습니다.</p>
+<p>김민영이 위코스테이에 합류해 1단계부터 맡고, 단계마다 결과를 보고드린 뒤 다음 단계의 진행 여부를 대표님이 정하시는 방식을 제안드립니다. 묵다여관과 하와는 운영을 위탁해 위코스테이 업무와 겹치지 않게 하겠습니다.</p>
+<aside class="memo">
+<p><strong>작성 메모</strong>: 이 장은 "합류하는 인재" 접근으로 썼습니다. 김민영 대표에 대한 평가는 넣지 않았고, 쓴 사실은 벤처스퀘어 기사로 확인된 것뿐입니다. 대표가 "우리 직원이 예약 자료를 보면 되지 않느냐"고 물을 때의 답은 김민영 대표 본인의 말이 필요해 비워 두었습니다. 제주점이 진행되지 않을 때의 역할, 입사 조건(직무, 근무지), 뒤 단계의 역할은 적지 않았습니다. "이 문서의 조사와 계획이 김민영의 질문에서 출발했다"는 문장은 본인 확인이 필요합니다.</p>
+</aside>
+<h2 id="sA">부록 A. 확인 필요 항목</h2>
+<p>본문에서 <span class="chk">확인 필요</span>로 표시한 항목입니다. 출처 원문을 직접 확보하지 못한 내용만 남겼습니다. 번호는 처음 붙인 것을 그대로 두어 중간이 비어 있습니다.</p>
+<div class="table-wrap" tabindex="0"><table class="cols-4">
+<thead>
+<tr>
+<th>번호</th>
+<th>본문 위치</th>
+<th>확인되지 않은 내용</th>
+<th>지금까지 확인된 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A-1</td>
+<td>표 3-1, 3.5</td>
+<td>핸디즈 어반스테이 제주공항의 객실 수(64실), 이 지점의 계약 구조, 제주 진입 시점</td>
+<td>주소(연동6길 5)와 예약 접수 중인 사실은 공식 사이트에서 확인했습니다</td>
+</tr>
+<tr>
+<td>A-5</td>
+<td>표 3-1</td>
+<td>코사이어티 빌리지 제주의 개장 월(7월)과 부지 면적. 약 6,000평으로 적은 출처와 약 3,000평(9,907㎡)으로 적은 출처가 있습니다</td>
+<td>2021년 개장, 언맷피플 위탁, 2023년 계약 종료, 2024년부터 소유 법인 직접 운영은 일요신문 원문에서 확인했습니다</td>
+</tr>
+<tr>
+<td>A-6</td>
+<td>표 3-2</td>
+<td>신라스테이 플러스 이호테우의 객실 수(211실)</td>
+<td>2024년 5월 16일 개장 예정 보도, 자산운용사 소유, 호텔신라 위탁운영은 MTN 원문에서 확인했습니다</td>
+</tr>
+<tr>
+<td>A-8</td>
+<td>표 3-2, 3.4</td>
+<td>옛 하얏트 리젠시 제주가 2022년 7월 파르나스 호텔 제주로 개관한 사실과 객실 수 변화(222실 → 307실)</td>
+<td>2019년 9월 하얏트와 계약 종료, 자산운용사 매각, 2020년 4월 30일 영업 종료는 미디어펜 원문에서 확인했습니다</td>
+</tr>
+<tr>
+<td>A-11</td>
+<td>표 3-3</td>
+<td>라마다 제주 함덕: 311실, 연 11% 확정수익, 2016년 소송, 2018년 운영사 파산</td>
+<td>확인된 것이 없습니다. 인용한 기사 원문을 확보하지 못했습니다</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="memo">
+<p><strong>작성 메모</strong>: 처음 13건 가운데 7건(A-2 호텔더본 제주, A-3 헤이 서귀포, A-4 플레이스 캠프 제주, A-7 그랜드 조선 제주, A-9 드림타워 영업이익, A-10 한국은행 2015년 분석, A-12 전자신문 2021년 보도)은 추가 대조에서 원문과 맞는 것을 확인해 표시를 지웠습니다. A-10은 원문 수치(34곳·9,200실)로 본문을 고쳤습니다. A-7은 2026년 3월이 맞고, 2025년 11월에 전환한 곳은 서울 명동과 판교의 다른 두 호텔입니다. A-13(묵다여관의 객실 수와 평점)은 본문에서 해당 내용을 빼면서 목록에서도 뺐습니다.</p>
+<p><strong>작성 메모</strong>: 아래는 <span class="chk">확인 필요</span>로 표시하지는 않았지만 전달 전에 한 번 더 볼 만한 곳입니다. (1) 1.2의 2025년 국적별 수치는 보고서가 처음 인용한 기사가 아니라 연합뉴스(네이트) 2026-01-31 원문에서 확인했습니다. (2) 2.2의 호텔 매물 금액은 원문 표현이 "매각금액"이며 호가입니다. (3) 표 3-1의 8~10번은 예약 사이트와 2016년 기사에 근거한 존재 확인 수준입니다. (4) 4.1의 "일부 지점 400여 객실 청소 위탁"은 2023년 12월 기사 기준이며 현재도 같은지는 확인하지 않았습니다. (5) 3.2의 메종글래드 매각은 2026년 12월 9일 공시로 보도됐으나, 공시일을 적은 기사는 보고서의 출처 목록에 없어 본문에는 "2026년 12월"로만 적었습니다.</p>
+</aside>
+<h2 id="sB">부록 B. 출처 목록</h2>
+<p>본문에 단 링크를 처음 나온 순서대로 모았습니다.</p>
+<div class="table-wrap" tabindex="0"><table class="cols-4">
+<thead>
+<tr>
+<th>번호</th>
+<th>출처</th>
+<th>다룬 내용</th>
+<th>주소</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>숙박매거진 2026-11-17</td>
+<td>외국인 비중, 객실 목표, 도쿄 지점 계획</td>
+<td><a class="url" href="https://www.sukbakmagazine.com/news/articleView.html?idxno=70000" rel="noopener noreferrer" target="_blank" title="https://www.sukbakmagazine.com/news/articleView.html?idxno=70000">sukbakmagazine.com</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>연합뉴스(네이트) 2026-01-31</td>
+<td>2025년 방문객 확정치, 국적별 외국인</td>
+<td><a class="url" href="https://news.nate.com/view/20260131n02069" rel="noopener noreferrer" target="_blank" title="https://news.nate.com/view/20260131n02069">news.nate.com</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>제주일보</td>
+<td>2019년 외국인 방문객</td>
+<td><a class="url" href="https://www.jejunews.com/news/articleView.html?idxno=2202332" rel="noopener noreferrer" target="_blank" title="https://www.jejunews.com/news/articleView.html?idxno=2202332">jejunews.com</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>경향신문 2026-12-25</td>
+<td>2026년 12월 24일 누계</td>
+<td><a class="url" href="https://www.khan.co.kr/article/202612251137001/" rel="noopener noreferrer" target="_blank" title="https://www.khan.co.kr/article/202612251137001/">khan.co.kr</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>제주의소리</td>
+<td>2026년 12월 22일 누계, 내국인 감소</td>
+<td><a class="url" href="https://www.jejusori.net/news/articleView.html?idxno=509565" rel="noopener noreferrer" target="_blank" title="https://www.jejusori.net/news/articleView.html?idxno=509565">jejusori.net</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td>경향신문 2026-11-16</td>
+<td>2026년 내국인 월별 증감률</td>
+<td><a class="url" href="https://www.khan.co.kr/article/202611161607001/" rel="noopener noreferrer" target="_blank" title="https://www.khan.co.kr/article/202611161607001/">khan.co.kr</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td>헤드라인제주</td>
+<td>한국은행 제주본부의 2026년 11월~2027년 3월 전망</td>
+<td><a class="url" href="https://www.headlinejeju.co.kr/news/articleView.html?idxno=601993" rel="noopener noreferrer" target="_blank" title="https://www.headlinejeju.co.kr/news/articleView.html?idxno=601993">headlinejeju.co.kr</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td>파이낸셜뉴스 2026-12-01</td>
+<td>중국인 비중, 국제선 운항 편수</td>
+<td><a class="url" href="https://www.fnnews.com/news/202612011056006419" rel="noopener noreferrer" target="_blank" title="https://www.fnnews.com/news/202612011056006419">fnnews.com</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td>머니투데이 2026-02-12</td>
+<td>직항 취항지 구성</td>
+<td><a class="url" href="https://www.mt.co.kr/industry/2026/02/12/2026021114204047351" rel="noopener noreferrer" target="_blank" title="https://www.mt.co.kr/industry/2026/02/12/2026021114204047351">mt.co.kr</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td>제주일보</td>
+<td>무사증 입국 규모</td>
+<td><a class="url" href="https://www.jejunews.com/news/articleView.html?idxno=2228899" rel="noopener noreferrer" target="_blank" title="https://www.jejunews.com/news/articleView.html?idxno=2228899">jejunews.com</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td>경향신문 2026-01-20</td>
+<td>2025년 크루즈 입항</td>
+<td><a class="url" href="https://www.khan.co.kr/article/202601201559001" rel="noopener noreferrer" target="_blank" title="https://www.khan.co.kr/article/202601201559001">khan.co.kr</a></td>
+</tr>
+<tr>
+<td>12</td>
+<td>세계일보 2026-04-02</td>
+<td>2025년 외국인 실태조사(개별여행 비중, 체류일수), 크루즈 방문객 체류</td>
+<td><a class="url" href="https://www.segye.com/newsView/20260402521522" rel="noopener noreferrer" target="_blank" title="https://www.segye.com/newsView/20260402521522">segye.com</a></td>
+</tr>
+<tr>
+<td>13</td>
+<td>세계일보 2025-04-01</td>
+<td>2024년 외국인 개별여행 비중</td>
+<td><a class="url" href="https://www.segye.com/newsView/20250401511536" rel="noopener noreferrer" target="_blank" title="https://www.segye.com/newsView/20250401511536">segye.com</a></td>
+</tr>
+<tr>
+<td>14</td>
+<td>경향신문 2026-04-01</td>
+<td>2025년 외국인 1인당 지출</td>
+<td><a class="url" href="https://www.khan.co.kr/article/202604011607001/" rel="noopener noreferrer" target="_blank" title="https://www.khan.co.kr/article/202604011607001/">khan.co.kr</a></td>
+</tr>
+<tr>
+<td>15</td>
+<td>숙박매거진</td>
+<td>2023년 숙박 유형 조사</td>
+<td><a class="url" href="https://www.sukbakmagazine.com/news/articleView.html?idxno=60166" rel="noopener noreferrer" target="_blank" title="https://www.sukbakmagazine.com/news/articleView.html?idxno=60166">sukbakmagazine.com</a></td>
+</tr>
+<tr>
+<td>16</td>
+<td>파이낸셜뉴스 2026-12-07</td>
+<td>2026년 1~9월 외국인 카드 소비</td>
+<td><a class="url" href="https://www.fnnews.com/news/202612071021016386" rel="noopener noreferrer" target="_blank" title="https://www.fnnews.com/news/202612071021016386">fnnews.com</a></td>
+</tr>
+<tr>
+<td>17</td>
+<td>제주일보</td>
+<td>무사증 입국자의 이동 제한</td>
+<td><a class="url" href="https://www.jejunews.com/news/articleView.html?idxno=2226724" rel="noopener noreferrer" target="_blank" title="https://www.jejunews.com/news/articleView.html?idxno=2226724">jejunews.com</a></td>
+</tr>
+<tr>
+<td>18</td>
+<td>한국경제 2025-12-21</td>
+<td>방한 외국인의 시도별 방문율</td>
+<td><a class="url" href="https://www.hankyung.com/article/2025122165467" rel="noopener noreferrer" target="_blank" title="https://www.hankyung.com/article/2025122165467">hankyung.com</a></td>
+</tr>
+<tr>
+<td>19</td>
+<td>한국경제 2026-06-29</td>
+<td>제주항공 인천~제주·김포~제주 외국인 탑승 비율</td>
+<td><a class="url" href="https://www.hankyung.com/article/202606293398g" rel="noopener noreferrer" target="_blank" title="https://www.hankyung.com/article/202606293398g">hankyung.com</a></td>
+</tr>
+<tr>
+<td>20</td>
+<td>머니투데이 2026-06-26</td>
+<td>부산~제주 외국인 탑승 비율, 인천~제주 직항 재개</td>
+<td><a class="url" href="https://www.mt.co.kr/estate/2026/06/26/2026062615291558932" rel="noopener noreferrer" target="_blank" title="https://www.mt.co.kr/estate/2026/06/26/2026062615291558932">mt.co.kr</a></td>
+</tr>
+<tr>
+<td>21</td>
+<td>제주일보</td>
+<td>김포~제주 노선 2025년 이용객</td>
+<td><a class="url" href="https://www.jejunews.com/news/articleView.html?idxno=2223054" rel="noopener noreferrer" target="_blank" title="https://www.jejunews.com/news/articleView.html?idxno=2223054">jejunews.com</a></td>
+</tr>
+<tr>
+<td>22</td>
+<td>세계일보 2026-07-14</td>
+<td>제주공항 운항 시간</td>
+<td><a class="url" href="https://www.segye.com/newsView/20260714517971" rel="noopener noreferrer" target="_blank" title="https://www.segye.com/newsView/20260714517971">segye.com</a></td>
+</tr>
+<tr>
+<td>23</td>
+<td>제주의소리</td>
+<td>2019~2026년 유형별 숙박업체·객실 수</td>
+<td><a class="url" href="https://www.jejusori.net/news/articleView.html?idxno=508839" rel="noopener noreferrer" target="_blank" title="https://www.jejusori.net/news/articleView.html?idxno=508839">jejusori.net</a></td>
+</tr>
+<tr>
+<td>24</td>
+<td>서울신문 2026-01-27</td>
+<td>한국은행 제주본부 숙박업 보고서(업체·객실 수, 폐업률, 거래 구조)</td>
+<td><a class="url" href="https://www.seoul.co.kr/news/economy/2026/01/27/20260127500096" rel="noopener noreferrer" target="_blank" title="https://www.seoul.co.kr/news/economy/2026/01/27/20260127500096">seoul.co.kr</a></td>
+</tr>
+<tr>
+<td>25</td>
+<td>미디어제주</td>
+<td>한국은행 제주본부 보고서(하루 평균 객실 수요)</td>
+<td><a class="url" href="https://www.mediajeju.com/news/articleView.html?idxno=362549" rel="noopener noreferrer" target="_blank" title="https://www.mediajeju.com/news/articleView.html?idxno=362549">mediajeju.com</a></td>
+</tr>
+<tr>
+<td>26</td>
+<td>헤드라인제주</td>
+<td>한국은행 제주본부 보고서(초과공급 추정)</td>
+<td><a class="url" href="https://www.headlinejeju.co.kr/news/articleView.html?idxno=585541" rel="noopener noreferrer" target="_blank" title="https://www.headlinejeju.co.kr/news/articleView.html?idxno=585541">headlinejeju.co.kr</a></td>
+</tr>
+<tr>
+<td>27</td>
+<td>숙박매거진</td>
+<td>한국은행 제주본부 보고서(유형별 객실 비중)</td>
+<td><a class="url" href="https://www.sukbakmagazine.com/news/articleView.html?idxno=67312" rel="noopener noreferrer" target="_blank" title="https://www.sukbakmagazine.com/news/articleView.html?idxno=67312">sukbakmagazine.com</a></td>
+</tr>
+<tr>
+<td>28</td>
+<td>로빈 2025-04-15</td>
+<td>2024년 제주 숙박업소 가동률·객실단가 추정</td>
+<td><a class="url" href="https://lobin.co/insight/report/2024-jeju/" rel="noopener noreferrer" target="_blank" title="https://lobin.co/insight/report/2024-jeju/">lobin.co</a></td>
+</tr>
+<tr>
+<td>29</td>
+<td>서울신문 2026-05-03</td>
+<td>제주도의 공급 과잉 진단, 내국인 공유숙박 방침</td>
+<td><a class="url" href="https://www.seoul.co.kr/news/society/2026/05/03/20260503500049" rel="noopener noreferrer" target="_blank" title="https://www.seoul.co.kr/news/society/2026/05/03/20260503500049">seoul.co.kr</a></td>
+</tr>
+<tr>
+<td>30</td>
+<td>한국경제 2025-03-23</td>
+<td>호텔·생활숙박시설 경매 낙찰 사례</td>
+<td><a class="url" href="https://www.hankyung.com/article/2025032324571" rel="noopener noreferrer" target="_blank" title="https://www.hankyung.com/article/2025032324571">hankyung.com</a></td>
+</tr>
+<tr>
+<td>31</td>
+<td>숙박매거진</td>
+<td>제주 생활숙박시설의 신고·용도변경 현황</td>
+<td><a class="url" href="https://www.sukbakmagazine.com/news/articleView.html?idxno=65341" rel="noopener noreferrer" target="_blank" title="https://www.sukbakmagazine.com/news/articleView.html?idxno=65341">sukbakmagazine.com</a></td>
+</tr>
+<tr>
+<td>32</td>
+<td>제주일보</td>
+<td>중·소형 호텔 매물</td>
+<td><a class="url" href="https://www.jejunews.com/news/articleView.html?idxno=2216823" rel="noopener noreferrer" target="_blank" title="https://www.jejunews.com/news/articleView.html?idxno=2216823">jejunews.com</a></td>
+</tr>
+<tr>
+<td>33</td>
+<td>파이낸셜뉴스 2026-12-14</td>
+<td>메종글래드 제주 양도 결정과 인수 배경</td>
+<td><a class="url" href="https://www.fnnews.com/news/202612140802544789" rel="noopener noreferrer" target="_blank" title="https://www.fnnews.com/news/202612140802544789">fnnews.com</a></td>
+</tr>
+<tr>
+<td>34</td>
+<td>한국경제 2026-12-24</td>
+<td>호텔 3사의 위탁운영 전환, 그랜드 조선 제주의 전환, 수수료 수준</td>
+<td><a class="url" href="https://www.hankyung.com/article/2026122386911" rel="noopener noreferrer" target="_blank" title="https://www.hankyung.com/article/2026122386911">hankyung.com</a></td>
+</tr>
+<tr>
+<td>35</td>
+<td>파이낸셜뉴스 2023-03-21</td>
+<td>신라스테이 제주의 소유·임차 구조</td>
+<td><a class="url" href="https://www.fnnews.com/news/202303210749079492" rel="noopener noreferrer" target="_blank" title="https://www.fnnews.com/news/202303210749079492">fnnews.com</a></td>
+</tr>
+<tr>
+<td>36</td>
+<td>MTN 2024-04-04</td>
+<td>신라스테이 플러스 이호테우 개관</td>
+<td><a class="url" href="https://news.mtn.co.kr/news-detail/2024040412230293822" rel="noopener noreferrer" target="_blank" title="https://news.mtn.co.kr/news-detail/2024040412230293822">news.mtn.co.kr</a></td>
+</tr>
+<tr>
+<td>37</td>
+<td>블로터 2026-12-02</td>
+<td>그랜드 조선 제주의 위탁운영 전환</td>
+<td><a class="url" href="https://www.bloter.net/news/articleView.html?idxno=680265" rel="noopener noreferrer" target="_blank" title="https://www.bloter.net/news/articleView.html?idxno=680265">bloter.net</a></td>
+</tr>
+<tr>
+<td>38</td>
+<td>한국경제 2025-08-08</td>
+<td>생활숙박시설 이행강제금 유예</td>
+<td><a class="url" href="https://www.hankyung.com/article/2025080800891" rel="noopener noreferrer" target="_blank" title="https://www.hankyung.com/article/2025080800891">hankyung.com</a></td>
+</tr>
+<tr>
+<td>39</td>
+<td>숙박매거진</td>
+<td>건물 일부 숙박업 객실 기준과 제주도 조례안</td>
+<td><a class="url" href="https://www.sukbakmagazine.com/news/articleView.html?idxno=66342" rel="noopener noreferrer" target="_blank" title="https://www.sukbakmagazine.com/news/articleView.html?idxno=66342">sukbakmagazine.com</a></td>
+</tr>
+<tr>
+<td>40</td>
+<td>제주일보</td>
+<td>농어촌민박 등록제 시행일</td>
+<td><a class="url" href="https://www.jejunews.com/news/articleView.html?idxno=2228671" rel="noopener noreferrer" target="_blank" title="https://www.jejunews.com/news/articleView.html?idxno=2228671">jejunews.com</a></td>
+</tr>
+<tr>
+<td>41</td>
+<td>제주일보</td>
+<td>숙박 중개 플랫폼의 영업신고 확인 의무</td>
+<td><a class="url" href="https://www.jejunews.com/news/articleView.html?idxno=2228696" rel="noopener noreferrer" target="_blank" title="https://www.jejunews.com/news/articleView.html?idxno=2228696">jejunews.com</a></td>
+</tr>
+<tr>
+<td>42</td>
+<td>파이낸셜뉴스 2026-12-07</td>
+<td>탑동 도시재생혁신지구 국가시범지구 선정</td>
+<td><a class="url" href="https://www.fnnews.com/news/202612071604155102" rel="noopener noreferrer" target="_blank" title="https://www.fnnews.com/news/202612071604155102">fnnews.com</a></td>
+</tr>
+<tr>
+<td>43</td>
+<td>제주의소리</td>
+<td>탑동 혁신지구 선정과 후속 절차</td>
+<td><a class="url" href="https://www.jejusori.net/news/articleView.html?idxno=509038" rel="noopener noreferrer" target="_blank" title="https://www.jejusori.net/news/articleView.html?idxno=509038">jejusori.net</a></td>
+</tr>
+<tr>
+<td>44</td>
+<td>제주의소리</td>
+<td>탑동 혁신지구의 지방재정 부담 지적</td>
+<td><a class="url" href="https://www.jejusori.net/news/articleView.html?idxno=509312" rel="noopener noreferrer" target="_blank" title="https://www.jejusori.net/news/articleView.html?idxno=509312">jejusori.net</a></td>
+</tr>
+<tr>
+<td>45</td>
+<td>미디어제주</td>
+<td>제주음악당 규모·사업비·공정률</td>
+<td><a class="url" href="https://www.mediajeju.com/news/articleView.html?idxno=367060" rel="noopener noreferrer" target="_blank" title="https://www.mediajeju.com/news/articleView.html?idxno=367060">mediajeju.com</a></td>
+</tr>
+<tr>
+<td>46</td>
+<td>제주의소리</td>
+<td>제주음악당 준공·개관 목표, 운영 주체</td>
+<td><a class="url" href="https://www.jejusori.net/news/articleView.html?idxno=507745" rel="noopener noreferrer" target="_blank" title="https://www.jejusori.net/news/articleView.html?idxno=507745">jejusori.net</a></td>
+</tr>
+<tr>
+<td>47</td>
+<td>제주일보</td>
+<td>수소트램 노선·사업비·일정</td>
+<td><a class="url" href="https://www.jejunews.com/news/articleView.html?idxno=2218716" rel="noopener noreferrer" target="_blank" title="https://www.jejunews.com/news/articleView.html?idxno=2218716">jejunews.com</a></td>
+</tr>
+<tr>
+<td>48</td>
+<td>미디어제주</td>
+<td>제주신항 기본계획 변경 고시</td>
+<td><a class="url" href="https://www.mediajeju.com/news/articleView.html?idxno=357471" rel="noopener noreferrer" target="_blank" title="https://www.mediajeju.com/news/articleView.html?idxno=357471">mediajeju.com</a></td>
+</tr>
+<tr>
+<td>49</td>
+<td>헤드라인제주</td>
+<td>제2공항 환경영향평가서 초안 일정</td>
+<td><a class="url" href="https://www.headlinejeju.co.kr/news/articleView.html?idxno=603594" rel="noopener noreferrer" target="_blank" title="https://www.headlinejeju.co.kr/news/articleView.html?idxno=603594">headlinejeju.co.kr</a></td>
+</tr>
+<tr>
+<td>50</td>
+<td>파이낸셜뉴스 2026-12-21</td>
+<td>제2공항 기본계획 고시, 초안 제출 지연</td>
+<td><a class="url" href="https://www.fnnews.com/news/202612211459163103" rel="noopener noreferrer" target="_blank" title="https://www.fnnews.com/news/202612211459163103">fnnews.com</a></td>
+</tr>
+<tr>
+<td>51</td>
+<td>세계일보 2024-12-03</td>
+<td>맹그로브 제주시티 규모</td>
+<td><a class="url" href="https://www.segye.com/newsView/20241203514375" rel="noopener noreferrer" target="_blank" title="https://www.segye.com/newsView/20241203514375">segye.com</a></td>
+</tr>
+<tr>
+<td>52</td>
+<td>파이낸셜뉴스 2025-09-23</td>
+<td>맹그로브 제주시티 운영 지표(회사 발표)</td>
+<td><a class="url" href="https://www.fnnews.com/news/202509230940554582" rel="noopener noreferrer" target="_blank" title="https://www.fnnews.com/news/202509230940554582">fnnews.com</a></td>
+</tr>
+<tr>
+<td>53</td>
+<td>어반스테이 공식</td>
+<td>어반스테이 제주공항 지점 정보</td>
+<td><a class="url" href="https://urbanstay.co.kr/place/jeju-airport" rel="noopener noreferrer" target="_blank" title="https://urbanstay.co.kr/place/jeju-airport">urbanstay.co.kr</a></td>
+</tr>
+<tr>
+<td>54</td>
+<td>아시아경제 2026-03-26</td>
+<td>핸디즈 회사 소개와 전사 실적</td>
+<td><a class="url" href="https://view.asiae.co.kr/article/2026032609230113583" rel="noopener noreferrer" target="_blank" title="https://view.asiae.co.kr/article/2026032609230113583">view.asiae.co.kr</a></td>
+</tr>
+<tr>
+<td>55</td>
+<td>더본코리아 주주총회소집공고 2026-03-10</td>
+<td>호텔더본 제주 투숙률(회사 공시)</td>
+<td><a class="url" href="https://www.theborn.co.kr/wp-content/uploads/2026/03/%EB%8D%94%EB%B3%B8%EC%BD%94%EB%A6%AC%EC%95%84_%EC%A0%9C32%EA%B8%B0-%EC%A0%95%EA%B8%B0-%EC%A3%BC%EC%A3%BC%EC%B4%9D%ED%9A%8C%EC%86%8C%EC%A7%91%EA%B3%B5%EA%B3%A0_20260310-2.pdf" rel="noopener noreferrer" target="_blank" title="https://www.theborn.co.kr/wp-content/uploads/2026/03/%EB%8D%94%EB%B3%B8%EC%BD%94%EB%A6%AC%EC%95%84_%EC%A0%9C32%EA%B8%B0-%EC%A0%95%EA%B8%B0-%EC%A3%BC%EC%A3%BC%EC%B4%9D%ED%9A%8C%EC%86%8C%EC%A7%91%EA%B3%B5%EA%B3%A0_20260310-2.pdf">theborn.co.kr</a></td>
+</tr>
+<tr>
+<td>56</td>
+<td>ZDNet 2019-03-18</td>
+<td>헤이 서귀포 개관</td>
+<td><a class="url" href="https://zdnet.co.kr/view/?no=20190318085620" rel="noopener noreferrer" target="_blank" title="https://zdnet.co.kr/view/?no=20190318085620">zdnet.co.kr</a></td>
+</tr>
+<tr>
+<td>57</td>
+<td>머니투데이 2023-01-19</td>
+<td>모두투어 호텔 사업 정리</td>
+<td><a class="url" href="https://www.mt.co.kr/culture/2023/01/19/2023011808530343214" rel="noopener noreferrer" target="_blank" title="https://www.mt.co.kr/culture/2023/01/19/2023011808530343214">mt.co.kr</a></td>
+</tr>
+<tr>
+<td>58</td>
+<td>패션인사이트</td>
+<td>플레이스 캠프 제주 개관</td>
+<td><a class="url" href="http://www.fi.co.kr/main/view.asp?idx=66360" rel="noopener noreferrer" target="_blank" title="http://www.fi.co.kr/main/view.asp?idx=66360">fi.co.kr</a></td>
+</tr>
+<tr>
+<td>59</td>
+<td>신아일보</td>
+<td>플레이스 캠프 호텔 사업부문 양도</td>
+<td><a class="url" href="https://www.shinailbo.co.kr/news/articleView.html?idxno=1782681" rel="noopener noreferrer" target="_blank" title="https://www.shinailbo.co.kr/news/articleView.html?idxno=1782681">shinailbo.co.kr</a></td>
+</tr>
+<tr>
+<td>60</td>
+<td>트립닷컴</td>
+<td>플레이스 캠프 제주 객실 수 표기</td>
+<td><a class="url" href="https://kr.trip.com/hotels/seogwipo-hotel-detail-8361667/playce-camp-jeju/" rel="noopener noreferrer" target="_blank" title="https://kr.trip.com/hotels/seogwipo-hotel-detail-8361667/playce-camp-jeju/">kr.trip.com</a></td>
+</tr>
+<tr>
+<td>61</td>
+<td>일요신문 2024-04-03</td>
+<td>코사이어티 빌리지 제주의 위탁 계약 종료</td>
+<td><a class="url" href="https://m.ilyo.co.kr/?ac=article_view&amp;entry_id=469963" rel="noopener noreferrer" target="_blank" title="https://m.ilyo.co.kr/?ac=article_view&amp;entry_id=469963">m.ilyo.co.kr</a></td>
+</tr>
+<tr>
+<td>62</td>
+<td>네이트뉴스 2022-04-02</td>
+<td>코사이어티 빌리지 제주의 부지 구성</td>
+<td><a class="url" href="https://news.nate.com/view/20220402n03233" rel="noopener noreferrer" target="_blank" title="https://news.nate.com/view/20220402n03233">news.nate.com</a></td>
+</tr>
+<tr>
+<td>63</td>
+<td>벤처스퀘어 2016-12-26</td>
+<td>스테이폴리오 직접 운영 스테이 수(2016년)</td>
+<td><a class="url" href="https://www.venturesquare.net/740763" rel="noopener noreferrer" target="_blank" title="https://www.venturesquare.net/740763">venturesquare.net</a></td>
+</tr>
+<tr>
+<td>64</td>
+<td>트립닷컴</td>
+<td>호텔 스카이파크 제주 1호점 정보</td>
+<td><a class="url" href="https://kr.trip.com/hotels/jeju-hotel-detail-1371704/hotel-skypark-jeju-1/" rel="noopener noreferrer" target="_blank" title="https://kr.trip.com/hotels/jeju-hotel-detail-1371704/hotel-skypark-jeju-1/">kr.trip.com</a></td>
+</tr>
+<tr>
+<td>65</td>
+<td>트립닷컴</td>
+<td>케니스테이 제주 모슬포 정보</td>
+<td><a class="url" href="https://kr.trip.com/hotels/seogwipo-hotel-detail-76185863/kenny-stay-jeju-mosulpo/" rel="noopener noreferrer" target="_blank" title="https://kr.trip.com/hotels/seogwipo-hotel-detail-76185863/kenny-stay-jeju-mosulpo/">kr.trip.com</a></td>
+</tr>
+<tr>
+<td>66</td>
+<td>서울신문 2026-06-02</td>
+<td>빌라모자이크 제주 별장 계획</td>
+<td><a class="url" href="https://www.seoul.co.kr/news/economy/2026/06/02/20260602500151" rel="noopener noreferrer" target="_blank" title="https://www.seoul.co.kr/news/economy/2026/06/02/20260602500151">seoul.co.kr</a></td>
+</tr>
+<tr>
+<td>67</td>
+<td>파이낸셜뉴스 2026-11-29</td>
+<td>다자요 직영 숙소</td>
+<td><a class="url" href="https://www.fnnews.com/news/202611291813484378" rel="noopener noreferrer" target="_blank" title="https://www.fnnews.com/news/202611291813484378">fnnews.com</a></td>
+</tr>
+<tr>
+<td>68</td>
+<td>파이낸셜뉴스 2023-11-28</td>
+<td>신라스테이 제주 매각 중단, 베스트웨스턴호텔 점유율</td>
+<td><a class="url" href="https://www.fnnews.com/news/202311280427219788" rel="noopener noreferrer" target="_blank" title="https://www.fnnews.com/news/202311280427219788">fnnews.com</a></td>
+</tr>
+<tr>
+<td>69</td>
+<td>제주일보</td>
+<td>롯데시티호텔 제주 개관일</td>
+<td><a class="url" href="https://www.jejunews.com/news/articleView.html?idxno=1648886" rel="noopener noreferrer" target="_blank" title="https://www.jejunews.com/news/articleView.html?idxno=1648886">jejunews.com</a></td>
+</tr>
+<tr>
+<td>70</td>
+<td>서울신문 2014-02-11</td>
+<td>롯데시티호텔 제주 규모·투자액</td>
+<td><a class="url" href="https://www.seoul.co.kr/news/economy/2014/02/11/20140211800068" rel="noopener noreferrer" target="_blank" title="https://www.seoul.co.kr/news/economy/2014/02/11/20140211800068">seoul.co.kr</a></td>
+</tr>
+<tr>
+<td>71</td>
+<td>제주의소리</td>
+<td>글래드 호텔 매각 협상 경과</td>
+<td><a class="url" href="https://www.jejusori.net/news/articleView.html?idxno=502667" rel="noopener noreferrer" target="_blank" title="https://www.jejusori.net/news/articleView.html?idxno=502667">jejusori.net</a></td>
+</tr>
+<tr>
+<td>72</td>
+<td>서울신문 2026-08-18</td>
+<td>쉐라톤 제주 재개관</td>
+<td><a class="url" href="https://www.seoul.co.kr/news/economy/2026/08/18/20260818500012" rel="noopener noreferrer" target="_blank" title="https://www.seoul.co.kr/news/economy/2026/08/18/20260818500012">seoul.co.kr</a></td>
+</tr>
+<tr>
+<td>73</td>
+<td>헤드라인제주</td>
+<td>쉐라톤 프랜차이즈 계약, 소유·운영 주체</td>
+<td><a class="url" href="https://www.headlinejeju.co.kr/news/articleView.html?idxno=532803" rel="noopener noreferrer" target="_blank" title="https://www.headlinejeju.co.kr/news/articleView.html?idxno=532803">headlinejeju.co.kr</a></td>
+</tr>
+<tr>
+<td>74</td>
+<td>제주의소리</td>
+<td>쉐라톤 제주 재개관 연기</td>
+<td><a class="url" href="https://www.jejusori.net/news/articleView.html?idxno=503989" rel="noopener noreferrer" target="_blank" title="https://www.jejusori.net/news/articleView.html?idxno=503989">jejusori.net</a></td>
+</tr>
+<tr>
+<td>75</td>
+<td>파이낸셜뉴스 2020-01-26</td>
+<td>드림타워 규모와 레지던스 확정수익 약정</td>
+<td><a class="url" href="https://www.fnnews.com/news/202001262019291553" rel="noopener noreferrer" target="_blank" title="https://www.fnnews.com/news/202001262019291553">fnnews.com</a></td>
+</tr>
+<tr>
+<td>76</td>
+<td>서울신문 2026-07-01</td>
+<td>드림타워 2026년 6월 운영 지표</td>
+<td><a class="url" href="https://www.seoul.co.kr/news/economy/2026/07/01/20260701500268" rel="noopener noreferrer" target="_blank" title="https://www.seoul.co.kr/news/economy/2026/07/01/20260701500268">seoul.co.kr</a></td>
+</tr>
+<tr>
+<td>77</td>
+<td>MTN 2026-12-11</td>
+<td>그랜드 조선 제주의 위탁운영 전환 시점</td>
+<td><a class="url" href="https://news.mtn.co.kr/article/2026121110343132416" rel="noopener noreferrer" target="_blank" title="https://news.mtn.co.kr/article/2026121110343132416">news.mtn.co.kr</a></td>
+</tr>
+<tr>
+<td>78</td>
+<td>제주일보</td>
+<td>켄싱턴 제주 호텔 운영 종료와 고용</td>
+<td><a class="url" href="https://www.jejunews.com/news/articleView.html?idxno=2132453" rel="noopener noreferrer" target="_blank" title="https://www.jejunews.com/news/articleView.html?idxno=2132453">jejunews.com</a></td>
+</tr>
+<tr>
+<td>79</td>
+<td>파이낸셜뉴스 2026-11-13</td>
+<td>제주칼호텔 영업 종료·매각 무산·현재 상태</td>
+<td><a class="url" href="https://www.fnnews.com/news/202611130927320215" rel="noopener noreferrer" target="_blank" title="https://www.fnnews.com/news/202611130927320215">fnnews.com</a></td>
+</tr>
+<tr>
+<td>80</td>
+<td>제주의소리</td>
+<td>제주칼호텔 매각 공시 무효</td>
+<td><a class="url" href="https://www.jejusori.net/news/articleView.html?idxno=417736" rel="noopener noreferrer" target="_blank" title="https://www.jejusori.net/news/articleView.html?idxno=417736">jejusori.net</a></td>
+</tr>
+<tr>
+<td>81</td>
+<td>제주의소리</td>
+<td>연동 노후 관광호텔의 폐업과 전환</td>
+<td><a class="url" href="http://www.jejusori.net/news/articleView.html?idxno=405908" rel="noopener noreferrer" target="_blank" title="http://www.jejusori.net/news/articleView.html?idxno=405908">jejusori.net</a></td>
+</tr>
+<tr>
+<td>82</td>
+<td>제주일보</td>
+<td>제주시의 관광호텔 아파트 전환 집계</td>
+<td><a class="url" href="https://www.jejunews.com/news/articleView.html?idxno=2194823" rel="noopener noreferrer" target="_blank" title="https://www.jejunews.com/news/articleView.html?idxno=2194823">jejunews.com</a></td>
+</tr>
+<tr>
+<td>83</td>
+<td>미디어펜</td>
+<td>하얏트 리젠시 제주의 위탁경영 종료</td>
+<td><a class="url" href="https://www.mediapen.com/news/view/518234" rel="noopener noreferrer" target="_blank" title="https://www.mediapen.com/news/view/518234">mediapen.com</a></td>
+</tr>
+<tr>
+<td>84</td>
+<td>SPI</td>
+<td>파르나스 호텔 제주의 매각 철회</td>
+<td><a class="url" href="https://seoulpi.io/article/00435208084098723840" rel="noopener noreferrer" target="_blank" title="https://seoulpi.io/article/00435208084098723840">seoulpi.io</a></td>
+</tr>
+<tr>
+<td>85</td>
+<td>제주일보</td>
+<td>2018년 분양형 호텔 수, 소송, 복수 영업신고</td>
+<td><a class="url" href="http://www.jejunews.com/news/articleView.html?idxno=2143371" rel="noopener noreferrer" target="_blank" title="http://www.jejunews.com/news/articleView.html?idxno=2143371">jejunews.com</a></td>
+</tr>
+<tr>
+<td>86</td>
+<td>제주의소리</td>
+<td>2025년 분양형 숙박시설 집계</td>
+<td><a class="url" href="https://www.jejusori.net/news/articleView.html?idxno=440997" rel="noopener noreferrer" target="_blank" title="https://www.jejusori.net/news/articleView.html?idxno=440997">jejusori.net</a></td>
+</tr>
+<tr>
+<td>87</td>
+<td>머니투데이 2025-08-25</td>
+<td>분양형 호텔 분쟁 사례(골든튤립, 더 베스트, 코업시티), 전국 추산</td>
+<td><a class="url" href="https://www.mt.co.kr/estate/2025/08/25/2025082417474934625" rel="noopener noreferrer" target="_blank" title="https://www.mt.co.kr/estate/2025/08/25/2025082417474934625">mt.co.kr</a></td>
+</tr>
+<tr>
+<td>88</td>
+<td>머니투데이 2025-08-25</td>
+<td>성산마리나 호텔 분쟁</td>
+<td><a class="url" href="https://www.mt.co.kr/estate/2025/08/25/2025082414501743768" rel="noopener noreferrer" target="_blank" title="https://www.mt.co.kr/estate/2025/08/25/2025082414501743768">mt.co.kr</a></td>
+</tr>
+<tr>
+<td>89</td>
+<td>경향신문 2017-08-25</td>
+<td>하워드존슨 제주호텔</td>
+<td><a class="url" href="https://www.khan.co.kr/article/201708251142018" rel="noopener noreferrer" target="_blank" title="https://www.khan.co.kr/article/201708251142018">khan.co.kr</a></td>
+</tr>
+<tr>
+<td>90</td>
+<td>경향신문 2014-10-09</td>
+<td>데이즈호텔 확정수익 홍보</td>
+<td><a class="url" href="https://www.khan.co.kr/article/201410091225018" rel="noopener noreferrer" target="_blank" title="https://www.khan.co.kr/article/201410091225018">khan.co.kr</a></td>
+</tr>
+<tr>
+<td>91</td>
+<td>경북일보</td>
+<td>라마다 제주 함덕 분쟁</td>
+<td><a class="url" href="https://www.kyongbuk.co.kr/news/articleView.html?idxno=1036539" rel="noopener noreferrer" target="_blank" title="https://www.kyongbuk.co.kr/news/articleView.html?idxno=1036539">kyongbuk.co.kr</a></td>
+</tr>
+<tr>
+<td>92</td>
+<td>제주의소리</td>
+<td>롯데관광개발 2021·2022년 영업손실</td>
+<td><a class="url" href="https://www.jejusori.net/news/articleView.html?idxno=412041" rel="noopener noreferrer" target="_blank" title="https://www.jejusori.net/news/articleView.html?idxno=412041">jejusori.net</a></td>
+</tr>
+<tr>
+<td>93</td>
+<td>딜사이트 2026-03-19</td>
+<td>롯데관광개발 2025년 실적, 그랜드 하얏트 제주 객실 이용률</td>
+<td><a class="url" href="https://dealsite.co.kr/articles/158770/068030" rel="noopener noreferrer" target="_blank" title="https://dealsite.co.kr/articles/158770/068030">dealsite.co.kr</a></td>
+</tr>
+<tr>
+<td>94</td>
+<td>제주의소리</td>
+<td>옛 제주서울관광호텔의 매각 경위</td>
+<td><a class="url" href="http://www.jejusori.net/news/articleView.html?idxno=430580" rel="noopener noreferrer" target="_blank" title="http://www.jejusori.net/news/articleView.html?idxno=430580">jejusori.net</a></td>
+</tr>
+<tr>
+<td>95</td>
+<td>제주의소리</td>
+<td>맹그로브 제주시티의 요금·운영 방식·입지 선택 이유</td>
+<td><a class="url" href="https://www.jejusori.net/news/articleView.html?idxno=432302" rel="noopener noreferrer" target="_blank" title="https://www.jejusori.net/news/articleView.html?idxno=432302">jejusori.net</a></td>
+</tr>
+<tr>
+<td>96</td>
+<td>한국일보 2015-06-15</td>
+<td>2015년 분양형 호텔 규모와 한국은행 제주본부의 수익률 추정</td>
+<td><a class="url" href="https://www.hankookilbo.com/news/article/201506151681142410" rel="noopener noreferrer" target="_blank" title="https://www.hankookilbo.com/news/article/201506151681142410">hankookilbo.com</a></td>
+</tr>
+<tr>
+<td>97</td>
+<td>이투데이 2016-08-18</td>
+<td>분양형 호텔 가동률별 수익률</td>
+<td><a class="url" href="https://www.etoday.co.kr/news/view/1372854" rel="noopener noreferrer" target="_blank" title="https://www.etoday.co.kr/news/view/1372854">etoday.co.kr</a></td>
+</tr>
+<tr>
+<td>98</td>
+<td>제주의소리</td>
+<td>제주칼호텔 부지의 공공 활용 검토</td>
+<td><a class="url" href="https://www.jejusori.net/news/articleView.html?idxno=504298" rel="noopener noreferrer" target="_blank" title="https://www.jejusori.net/news/articleView.html?idxno=504298">jejusori.net</a></td>
+</tr>
+<tr>
+<td>99</td>
+<td>제주일보</td>
+<td>분양형 호텔 투자자의 구제 수단</td>
+<td><a class="url" href="http://www.jejunews.com/news/articleView.html?idxno=2139957" rel="noopener noreferrer" target="_blank" title="http://www.jejunews.com/news/articleView.html?idxno=2139957">jejunews.com</a></td>
+</tr>
+<tr>
+<td>100</td>
+<td>제주의소리</td>
+<td>쉐라톤 제주 리모델링 당초 계획</td>
+<td><a class="url" href="https://www.jejusori.net/news/articleView.html?idxno=430908" rel="noopener noreferrer" target="_blank" title="https://www.jejusori.net/news/articleView.html?idxno=430908">jejusori.net</a></td>
+</tr>
+<tr>
+<td>101</td>
+<td>숙박매거진</td>
+<td>호텔·콘도업 외국인력 시범사업</td>
+<td><a class="url" href="https://www.sukbakmagazine.com/news/articleView.html?idxno=70417" rel="noopener noreferrer" target="_blank" title="https://www.sukbakmagazine.com/news/articleView.html?idxno=70417">sukbakmagazine.com</a></td>
+</tr>
+<tr>
+<td>102</td>
+<td>파이낸셜뉴스 2026-11-02</td>
+<td>헬스케어타운 자산 매입 계약</td>
+<td><a class="url" href="https://www.fnnews.com/news/202611021639280689" rel="noopener noreferrer" target="_blank" title="https://www.fnnews.com/news/202611021639280689">fnnews.com</a></td>
+</tr>
+<tr>
+<td>103</td>
+<td>제주일보</td>
+<td>이호유원지 부지 경매</td>
+<td><a class="url" href="https://www.jejunews.com/news/articleView.html?idxno=2229492" rel="noopener noreferrer" target="_blank" title="https://www.jejunews.com/news/articleView.html?idxno=2229492">jejunews.com</a></td>
+</tr>
+<tr>
+<td>104</td>
+<td>제주의소리</td>
+<td>백통신원 리조트 투자지역 지정 해제</td>
+<td><a class="url" href="http://www.jejusori.net/news/articleView.html?idxno=305431" rel="noopener noreferrer" target="_blank" title="http://www.jejusori.net/news/articleView.html?idxno=305431">jejusori.net</a></td>
+</tr>
+<tr>
+<td>105</td>
+<td>하우스사라 공식 사이트</td>
+<td>위코스테이 지점·객실 수(2024년 12월 말)</td>
+<td><a class="url" href="https://www.housesarah.com/" rel="noopener noreferrer" target="_blank" title="https://www.housesarah.com/">housesarah.com</a></td>
+</tr>
+<tr>
+<td>106</td>
+<td>머니투데이 2025-06-24</td>
+<td>금융자문 협약, 객실·매출 규모, 전환 계획</td>
+<td><a class="url" href="https://www.mt.co.kr/stock/2025/06/24/2025062416215650617" rel="noopener noreferrer" target="_blank" title="https://www.mt.co.kr/stock/2025/06/24/2025062416215650617">mt.co.kr</a></td>
+</tr>
+<tr>
+<td>107</td>
+<td>하우스사라 NEWS</td>
+<td>인사동점·청량리점 개점</td>
+<td><a class="url" href="https://www.housesarah.com/blank" rel="noopener noreferrer" target="_blank" title="https://www.housesarah.com/blank">housesarah.com</a></td>
+</tr>
+<tr>
+<td>108</td>
+<td>전자신문 2021-08-19</td>
+<td>하우스사라를 생활형 숙박시설 위탁운영사로 소개한 2021년 보도</td>
+<td><a class="url" href="https://www.etnews.com/20210819000116" rel="noopener noreferrer" target="_blank" title="https://www.etnews.com/20210819000116">etnews.com</a></td>
+</tr>
+<tr>
+<td>109</td>
+<td>위코스테이 가족 가이드</td>
+<td>객실 구성과 설비</td>
+<td><a class="url" href="https://www.wecostay.com/en/blog/weco-stay-family-guide" rel="noopener noreferrer" target="_blank" title="https://www.wecostay.com/en/blog/weco-stay-family-guide">wecostay.com</a></td>
+</tr>
+<tr>
+<td>110</td>
+<td>위코스테이 공식 사이트</td>
+<td>체크인 방식, 중장기 상품</td>
+<td><a class="url" href="https://www.wecostay.com/en" rel="noopener noreferrer" target="_blank" title="https://www.wecostay.com/en">wecostay.com</a></td>
+</tr>
+<tr>
+<td>111</td>
+<td>벤처스퀘어</td>
+<td>객실 청소 위탁 협약</td>
+<td><a class="url" href="https://www.venturesquare.net/907142/" rel="noopener noreferrer" target="_blank" title="https://www.venturesquare.net/907142/">venturesquare.net</a></td>
+</tr>
+<tr>
+<td>112</td>
+<td>매일경제(네이트) 2026-06-19</td>
+<td>녹색금융 확보</td>
+<td><a class="url" href="https://news.nate.com/view/20260619n17235" rel="noopener noreferrer" target="_blank" title="https://news.nate.com/view/20260619n17235">news.nate.com</a></td>
+</tr>
+<tr>
+<td>113</td>
+<td>벤처스퀘어 2026-09-06</td>
+<td>하와·묵다여관 소개와 사업 구상</td>
+<td><a class="url" href="https://www.venturesquare.net/1111102" rel="noopener noreferrer" target="_blank" title="https://www.venturesquare.net/1111102">venturesquare.net</a></td>
+</tr>
+</tbody>
+</table></div>
+</article>
+<footer>이 문서의 수치는 본문에 적은 출처에 근거하며, 출처 목록은 부록 B에 모았습니다.</footer>
+</main>
+</div>
+<button class="menu-btn" id="menuBtn" type="button">목차</button>
+<script>
+(function(){
+  var body=document.body;
+  var b=document.getElementById('memoToggle');
+  function setLabel(){b.textContent=body.classList.contains('hide-memo')?'작성 메모 보이기':'작성 메모 숨기기';}
+  b.addEventListener('click',function(){body.classList.toggle('hide-memo');setLabel();});
+  setLabel();
+  var mb=document.getElementById('menuBtn');
+  mb.addEventListener('click',function(){body.classList.toggle('nav-open');});
+  var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+  links.forEach(function(a){a.addEventListener('click',function(){body.classList.remove('nav-open');});});
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var heads=[].slice.call(document.querySelectorAll('article [id]')).filter(function(h){return map[h.id];});
+  function spy(){
+    var y=window.scrollY+120,cur=heads[0];
+    for(var i=0;i<heads.length;i++){if(heads[i].getBoundingClientRect().top+window.scrollY<=y)cur=heads[i];}
+    links.forEach(function(a){a.classList.remove('active');});
+    [].slice.call(document.querySelectorAll('nav.toc li.open')).forEach(function(li){li.classList.remove('open');});
+    if(!cur)return;
+    var a=map[cur.id];a.classList.add('active');
+    var top=a.closest('nav.toc>ol>li');if(top){top.classList.add('open');var ta=top.querySelector(':scope>a');if(ta)ta.classList.add('active');}
+  }
+  var t;window.addEventListener('scroll',function(){if(t)return;t=setTimeout(function(){t=null;spy();},80);},{passive:true});
+  spy();
+})();
+</script>
+</body>
+</html>
