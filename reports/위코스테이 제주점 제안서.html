@@ -246,9 +246,9 @@ section.ask .label .n{background:#fff;color:#0a4651}
 .cmp td{padding:12px 12px}
 .cmp td:nth-child(1){font-weight:700}
 .cmp .e4 td:nth-child(1){width:26%} .cmp .e4 td:nth-child(3){width:20%} .cmp .e4 td:nth-child(4){width:22%}
-.cmp .p4 td:nth-child(1){width:14%} .cmp .p4 td:nth-child(3){width:30%;background:var(--tint);font-weight:700} .cmp .p4 td:nth-child(4){width:13%;color:var(--ink3)}
-.cmp .s6 td:nth-child(1){width:10%;color:var(--ink3)} .cmp .s6 td:nth-child(2),.cmp .s6 th:nth-child(2){background:var(--tint);font-weight:700;width:19%}
-.cmp .s6{min-width:760px}
+.cmp .w4 td:nth-child(1){width:12%} .cmp .w4 td:nth-child(2){width:33%} .cmp .w4 td:nth-child(3){width:22%;font-weight:700;color:var(--sea)}
+.cmp .w4 td:nth-child(4),.cmp .w4 th:nth-child(4){background:var(--tint)}
+.cmp .w4 td b{display:block} .cmp .w4 td span{display:block;margin-top:4px;font-size:13.5px;color:var(--ink2)}
 .dist{margin-top:14px;background:var(--tint);border-radius:16px;padding:20px 22px}
 .dist .track{display:grid;gap:2px;height:44px;border-radius:8px;overflow:hidden}
 .dist .track div{display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden}
@@ -320,10 +320,11 @@ footer{margin-top:56px;font-size:13.5px;color:var(--ink3);text-align:center}
   .ap tbody tr{padding:10px 0;border-bottom:1px solid var(--line)}
   .ap tbody td{border:0;padding:1px 0}
   .cmp .stats{grid-template-columns:1fr 1fr}
-  .cmp .e4,.cmp .e4 tbody,.cmp .e4 tr,.cmp .e4 td,.cmp .p4,.cmp .p4 tbody,.cmp .p4 tr,.cmp .p4 td{display:block;width:auto!important}
-  .cmp .e4 thead,.cmp .p4 thead{display:none}
-  .cmp .e4 tr,.cmp .p4 tr{padding:12px 0;border-bottom:1px solid var(--line)}
-  .cmp .e4 td,.cmp .p4 td{border:0;padding:2px 0;background:none!important}
+  .cmp .e4,.cmp .e4 tbody,.cmp .e4 tr,.cmp .e4 td,.cmp .w4,.cmp .w4 tbody,.cmp .w4 tr,.cmp .w4 td{display:block;width:auto!important}
+  .cmp .e4 thead,.cmp .w4 thead{display:none}
+  .cmp .e4 tr,.cmp .w4 tr{padding:12px 0;border-bottom:1px solid var(--line)}
+  .cmp .e4 td,.cmp .w4 td{border:0;padding:2px 0;background:none!important}
+  .cmp .w4 td:nth-child(3)::before{content:'→ '}
   .ref table,.ref tbody,.ref tr,.ref td{display:block;width:auto!important}
   .ref thead{display:none}
   .ref tbody tr{padding:12px 0;border-bottom:1px solid var(--line)}
@@ -352,7 +353,7 @@ footer{margin-top:56px;font-size:13.5px;color:var(--ink3);text-align:center}
   <a href="#c3">3 아이템</a>
   <a href="#c4">4 규모</a>
   <a href="#c5">5 비용</a>
-  <a href="#c6">6 현지 역할</a>
+  <a href="#c6">6 현지 기능</a>
   <a href="#ap">별첨</a>
   <a href="#cmp">비교</a>
   <a href="#ref">참고</a>
@@ -592,32 +593,31 @@ footer{margin-top:56px;font-size:13.5px;color:var(--ink3);text-align:center}
     <div class="card"><div class="t">운영</div><div class="s">카운터 없는 체크인, 청소 외부 위탁. 짐은 무인 보관함과 배송 사업자 인수</div></div>
     <div class="card"><div class="t">로컬 브랜드</div><div class="s">위탁 판매로 재고 없음.<br>공간 투자는 실적 확인 후</div></div>
   </div>
-  <div class="basis" style="margin-top:22px"><b>참고</b><span>호텔신라, 롯데호텔, 조선호텔이 2026년 국내외에 새로 연 호텔 6곳은 모두 위탁운영. 제주 진입 사례 28곳(참고 자료) 가운데 분쟁과 영업 중단은 확정수익 약정, 임차료 등 고정 지출이 정해진 곳에서 발생.</span></div>
+  <div class="basis" style="margin-top:22px"><b>참고</b><span>호텔신라, 롯데호텔, 조선호텔이 2026년 국내외에 새로 연 호텔 6곳은 모두 위탁운영. 제주 진입 사례 28곳(참고 자료) 가운데 영업이 끝났거나 분쟁이 난 곳은 9곳이며, 그중 4곳이 분양형 호텔.</span></div>
 
   <p class="src">수치 상세와 출처: <a href="#ap5">별첨 5-1 ~ 5-3</a></p>
 </section>
 
 <!-- 6 -->
 <section class="ch" id="c6">
-  <div class="label"><span class="n">6</span>현지 역할</div>
-  <h2 class="msg">제휴로 운영하는 사업이므로, 제주 현지에서 맡을 역할 네 가지가 필요</h2>
-  <p class="lead">배송·투어·렌터카 사업자, 로컬 브랜드, 지역 숙소, 건물 소유주와의 협의는 모두 제주 현지 업무. 역할마다 요구되는 점은 아래와 같음.</p>
+  <div class="label"><span class="n">6</span>현지 기능</div>
+  <h2 class="msg">다섯 아이템과 제휴 구조를 운영하려면, 제주에서 수행할 기능은 네 가지</h2>
+  <p class="lead">아이템과 비용 구조에서 나오는 제주 현지의 일을 기능 네 가지로 묶고, 기능마다 필요한 이유를 적음.</p>
 
   <div class="roles">
-    <div class="role"><div class="h"><span class="i">1</span>제휴 섭외와 관리</div><dl>
-      <dt>하는 일</dt><dd>배송·투어·렌터카 사업자, 로컬 브랜드, 지역 숙소, 건물 소유주와 조건 협의 및 계약</dd>
-      <dt>요건</dt><dd>제주 현지 사업자와의 관계. 지역 숙소와 브랜드를 고르는 기준</dd></dl></div>
-    <div class="role"><div class="h"><span class="i">2</span>상품 기획</div><dl>
-      <dt>하는 일</dt><dd>다섯 가지 아이템을 외국인 개별여행객의 동선에 맞춰 설계하고 조정</dd>
-      <dt>요건</dt><dd>숙박과 식음 운영 경험. 체류형 콘텐츠와 행사 기획 경험</dd></dl></div>
-    <div class="role"><div class="h"><span class="i">3</span>현장 운영</div><dl>
-      <dt>하는 일</dt><dd>제주점 운영, 제휴 서비스의 품질 관리, 결항 등 돌발 상황 대응</dd>
-      <dt>요건</dt><dd>제주 상주. 날씨와 항공 변수에 대한 현장 이해</dd></dl></div>
-    <div class="role"><div class="h"><span class="i">4</span>본사 연계</div><dl>
-      <dt>하는 일</dt><dd>서울 지점과 예약 안내, 짐 보관 연계. 성과 보고</dd>
-      <dt>요건</dt><dd>본사 직속, 전업. 서울 지점 운영 방식에 대한 이해</dd></dl></div>
+    <div class="role"><div class="h"><span class="i">1</span>제휴 계약</div><dl>
+      <dt>하는 일</dt><dd>짐 배송, 렌터카, 투어·택시, 로컬 브랜드, 지역 숙소, 건물 소유주와 조건을 정해 계약</dd>
+      <dt>이유</dt><dd>차량·배송·투어는 허가·등록 사업자가 운영. 자산과 인력을 보유하지 않는 비용 구조</dd></dl></div>
+    <div class="role"><div class="h"><span class="i">2</span>상품 구성</div><dl>
+      <dt>하는 일</dt><dd>항공 시간, 이동, 짐, 지역 숙소, 행사 일정을 여행 일정에 맞춰 하나로 묶음</dd>
+      <dt>이유</dt><dd>제주 방문 외국인의 91.9%가 개별여행. 70.2%인 중국인은 국내 운전 불가</dd></dl></div>
+    <div class="role"><div class="h"><span class="i">3</span>현장 대응</div><dl>
+      <dt>하는 일</dt><dd>결항 시 연장과 요금 면제, 조기 입실·연장 퇴실, 짐 인계, 청소 등 외부 위탁 관리</dd>
+      <dt>이유</dt><dd>2026년 12월 25일 504편 중 126편 결항. 카운터 없는 체크인으로 운영</dd></dl></div>
+    <div class="role"><div class="h"><span class="i">4</span>서울 연결</div><dl>
+      <dt>하는 일</dt><dd>서울 지점의 짐 보관과 로컬 제품 비치, 예약 시점과 투숙객 대상의 제주 일정 안내</dd>
+      <dt>이유</dt><dd>수요가 서울 지점 투숙객에서 시작. 서울 숙박을 유지해야 성과로 인정</dd></dl></div>
   </div>
-  <p class="rule"><b>원칙</b>제휴 대상의 선정 기준과 조건은 사전에 공개. 담당자와 이해관계가 있는 사업체에도 같은 조건 적용.</p>
 </section>
 
 <!-- 별첨 -->
@@ -695,8 +695,8 @@ footer{margin-top:56px;font-size:13.5px;color:var(--ink3);text-align:center}
 <!-- 비교 -->
 <section class="ch cmp" id="cmp">
   <div class="label"><span class="n">비</span>비교</div>
-  <h2 class="msg">기존 사업자와의 비교</h2>
-  <p class="lead">제주에 먼저 들어간 사업자 28곳의 공개 기록을 결과별로 나누고, 제주점(안)과 나란히 놓음. 사례별 상세와 출처는 참고 1 ~ 8.</p>
+  <h2 class="msg">기존 사업자와 위코스테이의 비교</h2>
+  <p class="lead">제주에 먼저 들어간 사업자 28곳의 공개 기록을 결과별로 나누고, 거기서 나온 조건을 위코스테이와 견줌. 사례별 상세와 출처는 참고 1 ~ 8.</p>
   <h3>28곳의 결과</h3>
   <div class="dist"><div class="track" role="img" aria-label="성과 확인 4곳, 재투자·구조 변경 4곳, 영업 종료·분쟁 9곳, 공개 수치 없음 11곳" style="grid-template-columns:4fr 4fr 9fr 11fr"><div class="d1" title="수치로 성과가 확인된 곳">4곳</div><div class="d2" title="쉐라톤 제주 재개관, 메종글래드 제주 양도, 그랜드 조선 제주 위탁 전환, 플레이스 캠프 양도">4곳</div><div class="d3" title="영업이 끝났거나 분쟁이 난 곳">9곳</div><div class="d4" title="운영 중이나 성과를 판단할 공개 수치가 없는 곳">11곳</div></div>
     <div class="legend"><span><i class="d1"></i><b>성과 확인 4곳</b> 수치로 성과가 확인된 곳</span><span><i class="d2"></i><b>재투자·구조 변경 4곳</b> 쉐라톤 제주 재개관, 메종글래드 제주 양도, 그랜드 조선 제주 위탁 전환, 플레이스 캠프 양도</span><span><i class="d3"></i><b>영업 종료·분쟁 9곳</b> 영업이 끝났거나 분쟁이 난 곳</span><span><i class="d4"></i><b>공개 수치 없음 11곳</b> 운영 중이나 성과를 판단할 공개 수치가 없는 곳</span></div></div>
@@ -722,28 +722,17 @@ footer{margin-top:56px;font-size:13.5px;color:var(--ink3);text-align:center}
       <tr><td>코업시티호텔 하버뷰</td><td>2022년 수분양자 직영으로 전환</td><td>운영사와의 갈등</td><td>분양형</td></tr>
     </tbody>
   </table></div>
-  <h3>갈린 지점 세 가지와 제주점(안)</h3>
-  <div class="tw"><table class="p4">
-    <thead><tr><th>갈린 지점</th><th>기존 사업자의 기록</th><th>제주점(안)</th><th>연결</th></tr></thead>
+  <h3>기록에서 나온 조건 네 가지와 위코스테이</h3>
+  <div class="tw"><table class="w4">
+    <thead><tr><th>항목</th><th>기존 사업자의 기록</th><th>나온 조건</th><th>위코스테이</th></tr></thead>
     <tbody>
-      <tr><td>채울 수요</td><td>성과를 밝힌 곳은 수요의 원천이 뚜렷. 드림타워는 외국인과 카지노, 호텔더본은 내국인, 맹그로브는 장기 체류 개인과 기업</td><td>서울 투숙객(외국인 70% 이상).<br>하루 4팀 연계</td><td>본문 2장, 4장</td></tr>
-      <tr><td>고정 부담</td><td>분양형은 확정수익 약정, 직접 소유는 자산 보유 비용. 그랜드 조선 제주는 임차에서 위탁으로 전환</td><td>건물은 위탁운영, 이동·짐·투어는 제휴.<br>고정 임차료 없음</td><td>본문 5장</td></tr>
-      <tr><td>책임의 위치</td><td>분양형은 소유, 브랜드, 운영이 분리. 제주칼호텔과 메종글래드 제주는 본사·그룹의 결정으로 향방 결정</td><td>제주 현지 역할 네 가지.<br>본사 직속</td><td>본문 6장</td></tr>
+      <tr><td>고객</td><td>성과를 공개한 4곳은 고객층이 특정됨. 드림타워 외국인 78.2%, 호텔더본 내국인 약 99%</td><td>채울 고객이 먼저 정해져 있어야 함</td><td><b>서울 약 1,000실, 외국인 70% 이상</b><span>방한 외국인의 약 10%가 제주 방문. 김포~제주 탑승객의 10%가 외국인</span></td></tr>
+      <tr><td>계약 방식</td><td>영업 종료·분쟁 9곳 중 4곳이 분양형 호텔. 대형 3사의 2026년 신규 호텔 6곳은 모두 위탁운영</td><td>고정 지급을 약속하지 않는 위탁운영</td><td><b>생활형 숙박시설 위탁운영사</b><span>2021년 보도 기준. 제주점도 건물을 위탁받아 운영하는 안</span></td></tr>
+      <tr><td>운영 주체</td><td>분쟁이 난 분양형 호텔은 소유, 브랜드, 운영이 분리. 드림타워는 분양 850실까지 한 운영사가 운영</td><td>한 건물의 운영은 한 곳이 맡아야 함</td><td><b>서울 7개 지점을 한 브랜드로 운영</b><span>카운터 없는 체크인, 청소 외부 위탁. 제주점도 운영 주체는 위코스테이 하나</span></td></tr>
+      <tr><td>서울 연계</td><td>다른 지역 지점의 고객을 제주로 연계한 실적은 28곳의 공개 기록에 없음</td><td>선례가 없어, 연계 규모는 직접 확인할 항목</td><td><b>서울 지점이 제주 안내의 접점</b><span>예약 시점과 투숙 중에 안내 가능. 제주 방문 비율은 예약 자료로 확인 가능</span></td></tr>
     </tbody>
   </table></div>
-  <p class="rule"><b>유의</b>사례를 나란히 놓고 본 관찰이며 인과의 증명은 아님. 수치를 공개한 곳은 대체로 성과가 좋은 곳. 위탁운영에서도 계약이 끝난 사례 있음(언맷피플).</p>
-  <h3>가까운 사업자와 제주점(안)</h3>
-  <div class="tw"><table class="s6">
-    <thead><tr><th>구분</th><th>제주점(안)</th><th>맹그로브 제주시티</th><th>어반스테이 제주공항</th><th>호텔더본 제주</th><th>드림타워</th></tr></thead>
-    <tbody>
-      <tr><td>입지</td><td>제주시 도심</td><td>제주시 탑동</td><td>제주시 연동</td><td>서귀포시</td><td>제주시 노형동</td></tr>
-      <tr><td>규모</td><td>100실(가정)</td><td>90실</td><td>—</td><td>139실</td><td>호텔 750실, 레지던스 850실</td></tr>
-      <tr><td>주 고객</td><td>서울 투숙 외국인 개별여행객</td><td>개인 여행자, 기업 고객 약 10%. 4박 이상 29%</td><td>—</td><td>내국인 약 99%</td><td>외국인 78.2%, 카지노 고객</td></tr>
-      <tr><td>소유·운영</td><td>위탁운영</td><td>매입 후 직영</td><td>레지던스 호텔 운영사</td><td>직영</td><td>레지던스 분양, 한 운영사가 전체 운영</td></tr>
-      <tr><td>가동</td><td>60%(가정)</td><td>평균 82%</td><td>—</td><td>평균 95% 수준</td><td>2025년 78.5%, 2026년 6월 90%</td></tr>
-      <tr><td>특징</td><td>짐, 이동, 로컬 브랜드, 지역 숙소, 행사 연계</td><td>업무 좌석 약 100석, 비대면 예약</td><td>—</td><td>—</td><td>카지노 보유</td></tr>
-    </tbody>
-  </table></div>
+  <p class="rule"><b>유의</b>사례를 나란히 놓고 본 관찰이며 인과의 증명은 아님. 성과 수치를 공개한 곳은 28곳 중 4곳.</p>
 </section>
 
 <!-- 참고 자료 -->
