@@ -7,327 +7,249 @@
 <style>
 :root{
   color-scheme:light;
-  --bg:#f4f6f6; --paper:#ffffff; --ink:#16222a; --ink2:#4d5b63; --ink3:#7b878d;
-  --line:#dde4e6; --tint:#eaf2f3; --tint2:#f6f9f9;
-  --sea:#0d5c69; --sea-strong:#0a4651; --bar:#00869c; --bar-muted:#b4c0c5;
-  --accent:#c2570f; --accent-tint:#fdf1e6;
+  --bg:#ffffff; --ink:#16222a; --ink2:#4d5b63; --ink3:#77848a;
+  --line:#e1e7e9; --tint:#f1f6f7; --sea:#0d5c69; --deep:#0a4651;
+  --bar:#00869c; --bar-muted:#b4c0c5; --accent:#c2570f; --accent-tint:#fdf1e6;
+  --on-deep:#ffffff; --on-deep2:#cfe6ea;
 }
 @media (prefers-color-scheme:dark){
   :root{
     color-scheme:dark;
-    --bg:#0f1517; --paper:#171f22; --ink:#e9eef0; --ink2:#b3bfc4; --ink3:#8a979c;
-    --line:#2b373b; --tint:#1d2a2e; --tint2:#1a2326;
-    --sea:#6fc3d0; --sea-strong:#0f4a55; --bar:#1aa3bd; --bar-muted:#55646a;
-    --accent:#f0a063; --accent-tint:#2c2118;
+    --bg:#11181a; --ink:#e9eef0; --ink2:#b3bfc4; --ink3:#8a979c;
+    --line:#2b373b; --tint:#1a2528; --sea:#6fc3d0; --deep:#0f4a55;
+    --bar:#1aa3bd; --bar-muted:#55646a; --accent:#f0a063; --accent-tint:#2c2118;
   }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-section[id]{scroll-margin-top:64px}
+[id]{scroll-margin-top:68px}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;
-  font-size:16.5px;line-height:1.72;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+  font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:920px;margin:0 auto;padding:0 20px 80px}
+p{margin:0 0 14px;text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px 96px}
 
 /* 상단 이동 */
-.topnav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);
-  border-bottom:1px solid var(--line)}
-.topnav .in{max-width:920px;margin:0 auto;padding:10px 20px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-.topnav a{flex:none;font-size:13.5px;text-decoration:none;color:var(--ink2);padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
-.topnav a:hover{color:var(--sea);border-color:var(--sea)}
+.topnav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topnav .in{max-width:880px;margin:0 auto;padding:10px 24px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.topnav a{flex:none;font-size:14px;text-decoration:none;color:var(--ink2);padding:5px 12px;border-radius:999px}
+.topnav a:hover{color:var(--sea);background:var(--tint)}
 
 /* 표지 */
-.cover{background:var(--sea-strong);color:#fff;border-radius:18px;padding:52px 48px 44px;margin-top:28px}
-.cover .eyebrow{font-size:14px;letter-spacing:.04em;color:#a9d5dc;font-weight:600}
-.cover h1{font-size:38px;line-height:1.32;margin:14px 0 18px;font-weight:800;letter-spacing:-.01em}
-.cover .lead{font-size:19px;line-height:1.7;color:#e3f1f3;max-width:38em;margin:0}
-.cover .meta{display:flex;flex-wrap:wrap;gap:8px 36px;margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.22);font-size:14.5px;color:#cfe6ea}
-.cover .meta b{color:#fff;font-weight:600;margin-left:8px}
+.cover{background:var(--deep);color:var(--on-deep);border-radius:20px;padding:64px 56px 48px;margin-top:32px}
+.cover .eyebrow{font-size:14.5px;font-weight:600;color:var(--on-deep2)}
+.cover h1{font-size:40px;line-height:1.3;margin:16px 0 20px;font-weight:800;letter-spacing:-.01em}
+.cover .lead{font-size:19px;line-height:1.7;color:var(--on-deep2);margin:0;max-width:34em}
+.cover .meta{display:flex;flex-wrap:wrap;gap:8px 40px;margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.22);font-size:14.5px;color:var(--on-deep2)}
+.cover .meta b{color:var(--on-deep);font-weight:600;margin-left:8px}
 
-/* 한 장 요약 */
-.brief{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:30px 34px;margin-top:18px}
-.brief h2{font-size:15px;color:var(--sea);margin:0 0 16px;font-weight:700;letter-spacing:.02em}
-.brief ol{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.brief li{display:grid;grid-template-columns:104px 1fr;gap:18px;padding:13px 0;border-top:1px solid var(--line);align-items:baseline}
-.brief li:first-child{border-top:0;padding-top:0}
-.brief .k{font-size:14px;font-weight:700;color:var(--ink2)}
-.brief .v{font-size:16.5px}
-.brief .v b{font-weight:700}
-.brief li.ask{background:var(--accent-tint);margin:10px -18px -10px;padding:16px 18px;border-radius:12px;border-top:0}
-.brief li.ask .k{color:var(--accent)}
+/* 요약 */
+.brief{margin-top:56px}
+.brief .key{font-size:25px;line-height:1.5;font-weight:800;margin:10px 0 28px;letter-spacing:-.01em;text-wrap:balance}
+.brief dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:0}
+.brief dt,.brief dd{margin:0;padding:15px 0;border-top:1px solid var(--line)}
+.brief dt{font-size:14.5px;font-weight:700;color:var(--sea);padding-top:17px}
+.brief dd{font-size:16.5px}
+.brief dd b{font-weight:700}
+.brief .ask{background:var(--accent-tint);border-top:0}
+.brief dt.ask{color:var(--accent);padding-left:18px;border-radius:12px 0 0 12px}
+.brief dd.ask{padding-right:18px;border-radius:0 12px 12px 0}
 
 /* 장 */
-section.ch{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:40px 44px 34px;margin-top:18px}
-.chhead{display:flex;gap:14px;align-items:center;margin-bottom:10px}
-.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--sea-strong);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}
-.topic{font-size:14.5px;font-weight:700;color:var(--sea);letter-spacing:.02em}
-h2.msg{font-size:28px;line-height:1.4;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}
-p{margin:0 0 14px}
-p.lead{font-size:17.5px;color:var(--ink2);max-width:40em}
-h3{font-size:17.5px;margin:28px 0 12px;font-weight:700}
-.src{font-size:12.5px;color:var(--ink3);margin:22px 0 0;line-height:1.6}
+section.ch{margin-top:88px;padding-top:40px;border-top:1px solid var(--line)}
+.label{display:flex;gap:10px;align-items:center;font-size:14.5px;font-weight:700;color:var(--sea)}
+.label .n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--deep);color:var(--on-deep);font-size:14px}
+h2.msg{font-size:30px;line-height:1.38;margin:14px 0 14px;font-weight:800;letter-spacing:-.015em}
+p.lead{font-size:18px;color:var(--ink2);max-width:36em;margin-bottom:8px}
+h3{font-size:19px;margin:52px 0 6px;font-weight:800}
+h3+p{color:var(--ink2);font-size:16px}
+.src{font-size:13px;color:var(--ink3);margin:28px 0 0}
 .src a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
-.note{font-size:14px;color:var(--ink3)}
+.note{font-size:14.5px;color:var(--ink3);margin-top:14px}
 
 /* 숫자 타일 */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 8px}
-.stat{background:var(--tint2);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
-.stat .n{font-size:30px;font-weight:800;color:var(--sea);line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.stat .n small{font-size:17px;font-weight:700;margin-left:1px}
-.stat .l{font-size:14.5px;font-weight:700;margin-top:8px;line-height:1.45}
-.stat .d{font-size:13px;color:var(--ink3);margin-top:4px;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.stats.three{grid-template-columns:repeat(3,1fr)}
+.stat{background:var(--tint);border-radius:16px;padding:22px 20px 20px}
+.stat .n{font-size:34px;font-weight:800;color:var(--sea);line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .n small{font-size:18px;font-weight:700;margin-left:2px}
+.stat .n.txt{font-size:24px;line-height:1.3;letter-spacing:-.01em}
+.stat .l{font-size:15.5px;font-weight:700;margin-top:12px;line-height:1.45}
+.stat .d{font-size:13.5px;color:var(--ink3);margin-top:4px;line-height:1.5}
 
 /* 흐름 */
-.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin:22px 0 6px}
-.flow .box{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--tint2)}
-.flow .box.on{background:var(--sea-strong);border-color:var(--sea-strong);color:#fff}
-.flow .box .t{font-size:13px;font-weight:700;color:var(--ink3)}
-.flow .box.on .t{color:#a9d5dc}
-.flow .box .h{font-size:18px;font-weight:800;margin:4px 0 6px;line-height:1.35}
-.flow .box .s{font-size:14px;line-height:1.55;color:var(--ink2)}
-.flow .box.on .s{color:#e3f1f3}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch;margin-top:22px}
+.flow .box{border-radius:16px;padding:22px 22px;background:var(--tint)}
+.flow .box.on{background:var(--deep);color:var(--on-deep)}
+.flow .t{font-size:13.5px;font-weight:700;color:var(--ink3)}
+.flow .on .t{color:var(--on-deep2)}
+.flow .h{font-size:20px;font-weight:800;margin:4px 0 8px;line-height:1.35}
+.flow .s{font-size:15px;line-height:1.6;color:var(--ink2)}
+.flow .on .s{color:var(--on-deep2)}
 .flow .arr{align-self:center;color:var(--ink3);font-size:22px}
 
 /* 막대 */
-.bars{margin:20px 0 6px;display:grid;gap:10px}
-.bar{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center}
-.bar .lab{font-size:14.5px;font-weight:600;line-height:1.35}
-.bar .lab small{display:block;font-weight:400;color:var(--ink3);font-size:12.5px}
-.bar .track{display:flex;align-items:center;gap:10px}
-.bar .fill{height:26px;border-radius:0 4px 4px 0;background:var(--bar)}
+.bars{margin-top:28px;display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:160px 1fr;gap:16px;align-items:center}
+.bar .lab{font-size:15.5px;font-weight:700;line-height:1.35}
+.bar .lab small{display:block;font-weight:400;color:var(--ink3);font-size:13px}
+.bar .track{display:flex;align-items:center;gap:12px}
+.bar .fill{height:30px;border-radius:0 5px 5px 0;background:var(--bar)}
 .bar .fill.muted{background:var(--bar-muted)}
-.bar .val{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.gap{margin:6px 0 0 164px;font-size:14.5px;color:var(--ink2)}
+.bar .val{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gap{margin:14px 0 0 176px;font-size:15.5px;color:var(--ink2)}
 .gap b{color:var(--accent)}
+.callout{margin-top:28px;background:var(--deep);color:var(--on-deep);border-radius:16px;padding:22px 26px;font-size:19px;font-weight:700;line-height:1.55;text-wrap:balance}
 
-/* 타임라인 */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:22px 0 4px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.steps>div{padding:14px 16px;border-left:1px solid var(--line);background:var(--tint2)}
-.steps>div:first-child{border-left:0}
-.steps .y{font-size:13px;font-weight:700;color:var(--sea)}
-.steps .h{font-size:15px;font-weight:700;margin:3px 0 3px;line-height:1.4}
-.steps .s{font-size:13.5px;color:var(--ink2);line-height:1.5}
-.steps .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin-top:8px;border:1px solid var(--line);color:var(--ink2);background:var(--paper)}
-.steps .tag.on{background:var(--sea-strong);border-color:var(--sea-strong);color:#fff}
+/* 여정 */
+.journey{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:22px}
+.jr{border-radius:16px;padding:18px 16px;background:var(--tint)}
+.jr .jn{font-size:13px;font-weight:700;color:var(--sea)}
+.jr .jh{font-size:18px;font-weight:800;margin:2px 0 8px}
+.jr .js{font-size:14.5px;line-height:1.55;color:var(--ink2)}
+.jr .tag{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--accent)}
 
-/* 원칙 카드 */
-.rules{display:grid;gap:14px;margin-top:22px}
-.rule{border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.rule .top{display:flex;gap:12px;align-items:center;padding:14px 20px;background:var(--tint)}
-.rule .top .i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sea-strong);color:#fff;font-size:13.5px;font-weight:700;display:grid;place-items:center}
-.rule .top .h{font-size:18.5px;font-weight:800}
-.rule .body{display:grid;grid-template-columns:1.25fr 1fr;gap:0}
-.rule .ev{padding:16px 20px}
-.rule .ap{padding:16px 20px;border-left:1px solid var(--line);background:var(--tint2)}
-.rule .cap{font-size:12.5px;font-weight:700;color:var(--ink3);margin-bottom:6px;letter-spacing:.02em}
-.rule ul{margin:0;padding-left:18px}
-.rule li{font-size:15px;line-height:1.6;margin-bottom:5px}
-.rule .ap p{font-size:15.5px;margin:0;font-weight:600;line-height:1.6}
-.mini{display:grid;gap:5px;margin:8px 0 10px}
-.mini .r{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center;font-size:13.5px}
-.mini .r .f{height:16px;border-radius:0 3px 3px 0;background:var(--bar)}
-.mini .r .t{display:flex;align-items:center;gap:8px;font-weight:700;font-variant-numeric:tabular-nums}
+/* 아이템 */
+.item{margin-top:64px}
+.item .head{display:flex;gap:16px;align-items:center}
+.item .i{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--deep);color:var(--on-deep);font-size:22px;font-weight:800}
+.item .h{font-size:24px;font-weight:800;line-height:1.35;letter-spacing:-.01em}
+.item .one{font-size:17px;color:var(--ink2);margin:14px 0 0;max-width:38em}
+.cards{display:grid;gap:12px;margin-top:20px}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c4{grid-template-columns:repeat(4,1fr)}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--tint);border-radius:16px;padding:20px 20px 20px}
+.card.on{background:var(--deep);color:var(--on-deep)}
+.card .k{font-size:13px;font-weight:700;color:var(--sea)}
+.card.on .k{color:var(--on-deep2)}
+.card .t{font-size:18px;font-weight:800;line-height:1.4;margin:3px 0 8px}
+.card .s{font-size:15px;line-height:1.6;color:var(--ink2)}
+.card.on .s{color:var(--on-deep2)}
+.cards.arrows{grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch}
+.cards.arrows .arr{align-self:center;color:var(--ink3);font-size:22px}
+.basis{margin-top:16px;font-size:14.5px;line-height:1.65;color:var(--ink2);display:grid;grid-template-columns:48px 1fr;gap:8px}
+.basis b{color:var(--ink3);font-size:13px;font-weight:700;padding-top:1px}
+.rule{margin-top:12px;font-size:15.5px;border-left:0;background:var(--accent-tint);border-radius:12px;padding:12px 18px}
+.rule b{color:var(--accent);margin-right:8px}
 
-/* 표 */
-.tw{overflow-x:auto;margin:16px 0 6px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
-thead th{font-size:13px;color:var(--ink3);font-weight:700;border-bottom:2px solid var(--line);white-space:nowrap}
-tbody th{font-weight:700;white-space:nowrap;width:1%}
-td.num-c,th.num-c{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.hl td,tr.hl th{background:var(--accent-tint)}
+/* 규모 */
+.eqn{display:grid;grid-template-columns:1fr auto 1fr auto .7fr;gap:12px;align-items:stretch;margin-top:28px}
+.eqn .c{border-radius:16px;padding:20px;background:var(--tint);text-align:center}
+.eqn .c.b{background:var(--accent);color:#fff}
+.eqn .c.d{background:var(--deep);color:var(--on-deep)}
+.eqn .c span{font-size:14px;font-weight:700;opacity:.85}
+.eqn .c strong{display:block;font-size:28px;font-weight:800;line-height:1.3;margin-top:2px}
+.eqn .op{align-self:center;font-size:24px;color:var(--ink3)}
+.calc{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:20px;font-size:15px}
+.calc .c{background:var(--tint);border-radius:12px;padding:10px 18px;text-align:center}
+.calc .c b{display:block;font-size:22px;color:var(--sea);font-variant-numeric:tabular-nums}
+.calc .c span{font-size:13px;color:var(--ink3)}
+.calc .c.d{background:var(--deep)}
+.calc .c.d b{color:var(--on-deep)}
+.calc .c.d span{color:var(--on-deep2)}
+.calc .op{font-size:20px;color:var(--ink3)}
+.tw{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:13px 14px;border-bottom:1px solid var(--line)}
+thead th{font-size:13.5px;color:var(--ink3);font-weight:700;border-bottom:2px solid var(--line)}
+.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:var(--accent-tint);font-weight:800}
+.mix{margin-top:22px}
+.mix .track{display:grid;grid-template-columns:20fr 80fr;height:44px;border-radius:8px;overflow:hidden;gap:2px}
+.mix .track div{display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:800;color:#fff;white-space:nowrap}
+.mix .a{background:var(--accent)}
+.mix .b{background:var(--bar)}
+.mix .legend{display:grid;grid-template-columns:20fr 80fr;gap:2px;margin-top:10px;font-size:15px;line-height:1.6;color:var(--ink2)}
+.mix .legend b{display:block;color:var(--ink);font-size:15.5px}
+.mix .legend div{padding-right:14px}
 
-/* 가정 상자 */
-.calc{border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:20px;background:var(--tint2)}
-.calc .cap{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:8px}
-.eq{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:15px;margin:6px 0 10px}
-.eq .c{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 14px;text-align:center}
-.eq .c b{display:block;font-size:20px;color:var(--sea);font-variant-numeric:tabular-nums}
-.eq .c span{font-size:12.5px;color:var(--ink3)}
-.eq .op{font-size:18px;color:var(--ink3)}
-
-/* 90일 */
-.plan{display:grid;grid-template-columns:132px repeat(12,1fr);gap:4px 3px;margin:22px 0 8px;align-items:center;font-size:13px}
-.plan .wk{text-align:center;color:var(--ink3);font-size:11.5px}
-.plan .nm{font-weight:700;font-size:14px;padding-right:8px}
-.plan .seg{height:30px;border-radius:6px;background:var(--bar);color:#fff;display:flex;align-items:center;padding:0 10px;font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden}
-.plan .seg.b{background:var(--sea-strong)}
-.plan .seg.c{background:var(--bar-muted);color:var(--ink)}
-.plan .gate{grid-column:2/-1;position:relative;height:0}
-.phase{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
-.ph{border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;background:var(--paper)}
-.ph .w{font-size:12.5px;font-weight:700;color:var(--sea)}
-.ph .h{font-size:17px;font-weight:800;margin:2px 0 10px;line-height:1.4}
-.ph dl{margin:0;display:grid;gap:8px}
-.ph dt{font-size:12px;font-weight:700;color:var(--ink3)}
-.ph dd{margin:1px 0 0;font-size:14.5px;line-height:1.55}
-.ph dd.pass{font-weight:700;color:var(--accent)}
-.report{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;border-radius:14px;background:var(--sea-strong);color:#fff;padding:20px 24px;margin-top:16px}
-.report .d{font-size:26px;font-weight:800;line-height:1.1;white-space:nowrap}
-.report .d small{display:block;font-size:13px;font-weight:600;color:#a9d5dc;margin-top:4px}
-.report ol{margin:0;padding-left:20px;font-size:15px;line-height:1.65}
-.report p{margin:8px 0 0;font-size:14.5px;color:#e3f1f3}
-
-/* 사람 */
-.person{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;margin-top:20px}
-.card{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:var(--tint2)}
-.card .cap{font-size:12.5px;font-weight:700;color:var(--ink3);margin-bottom:6px}
-.card .nm{font-size:22px;font-weight:800;line-height:1.3}
-.card .ro{font-size:14.5px;color:var(--ink2);margin-bottom:12px}
-.card ul{margin:0;padding-left:18px}
-.card li{font-size:15px;line-height:1.6;margin-bottom:6px}
-.promise{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
-.promise div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.55;background:var(--paper)}
-.promise b{display:block;font-size:15.5px;margin-bottom:2px}
+/* 책임자 */
+.person{display:grid;grid-template-columns:1fr 1.35fr;gap:14px;margin-top:28px}
+.person .who{background:var(--deep);color:var(--on-deep);border-radius:16px;padding:28px 26px}
+.person .who .cap{font-size:13px;font-weight:700;color:var(--on-deep2)}
+.person .who .nm{font-size:30px;font-weight:800;line-height:1.3;margin-top:4px}
+.person .who .ro{font-size:15px;color:var(--on-deep2);margin-bottom:16px}
+.person .who ul{margin:0;padding-left:18px;font-size:15.5px;line-height:1.65}
+.person .who li{margin-bottom:8px}
+.rows{display:grid;gap:0;align-content:start}
+.rows .cap{font-size:13px;font-weight:700;color:var(--ink3);margin:0 0 2px}
+.rows .cap+.row{border-top:0}
+.rows .row{display:grid;grid-template-columns:112px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.6}
+.rows .row b{font-weight:800}
+.rows .sp{height:22px}
 
 /* 요청 */
-section.ask{background:var(--sea-strong);border-color:var(--sea-strong);color:#fff}
-section.ask .topic{color:#a9d5dc}
-section.ask .num{background:#fff;color:var(--sea-strong)}
-section.ask p.lead{color:#e3f1f3}
-.asks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
-.asks .a{background:#fff;color:#16222a;border-radius:14px;padding:22px 24px}
-.asks .a .i{font-size:13px;font-weight:700;color:#c2570f}
-.asks .a .h{font-size:20px;font-weight:800;line-height:1.4;margin:4px 0 8px}
-.asks .a p{font-size:15px;margin:0;color:#4d5b63;line-height:1.6}
-.notask{margin-top:16px;font-size:15px;color:#e3f1f3}
-.next{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;font-size:14.5px}
-.next span{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 14px}
-.next i{font-style:normal;color:#a9d5dc;align-self:center}
-footer{margin-top:22px;font-size:13px;color:var(--ink3);text-align:center;line-height:1.7}
+section.ask{background:var(--deep);color:var(--on-deep);border:0;border-radius:20px;padding:48px 52px 44px}
+section.ask .label{color:var(--on-deep2)}
+section.ask .label .n{background:#fff;color:#0a4651}
+.asks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.asks .a{background:#fff;color:#16222a;border-radius:16px;padding:26px 28px}
+.asks .a .i{font-size:13.5px;font-weight:700;color:#c2570f}
+.asks .a .h{font-size:23px;font-weight:800;line-height:1.4;margin:4px 0 8px}
+.asks .a p{font-size:15.5px;margin:0;color:#4d5b63;line-height:1.6}
+.notask{margin:22px 0 0;font-size:16px;color:var(--on-deep2)}
+
+/* 별첨 */
+.ap table{font-size:14px;line-height:1.6}
+.ap h3{font-size:16.5px;margin-top:40px}
+.ap td:nth-child(1){white-space:nowrap;color:var(--ink3);font-variant-numeric:tabular-nums;width:44px}
+.ap td:nth-child(2){font-weight:700;width:25%}
+.ap td:nth-child(4){width:22%}
+.ap td{padding:11px 12px}
+.ap td a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+footer{margin-top:56px;font-size:13.5px;color:var(--ink3);text-align:center}
 
 @media (max-width:760px){
   body{font-size:16px}
-  .cover{padding:34px 24px 30px;border-radius:14px}
-  .cover h1{font-size:28px}
+  .wrap{padding:0 18px 72px}
+  .cover{padding:40px 26px 32px;border-radius:16px;margin-top:20px}
+  .cover h1{font-size:29px}
   .cover .lead{font-size:17px}
-  .brief{padding:22px 20px}
-  .brief li{grid-template-columns:1fr;gap:2px}
-  .brief li.ask{margin:10px -8px -6px;padding:14px 12px}
-  section.ch{padding:28px 22px 24px;border-radius:14px}
-  h2.msg{font-size:22.5px}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .flow{grid-template-columns:1fr}
-  .flow .arr{transform:rotate(90deg);justify-self:center}
+  .brief{margin-top:40px}
+  .brief .key{font-size:21px}
+  .brief dl{grid-template-columns:1fr}
+  .brief dt{padding-bottom:0}
+  .brief dd{border-top:0;padding-top:2px}
+  .brief dt.ask{border-radius:12px 12px 0 0;padding:14px 16px 0}
+  .brief dd.ask{border-radius:0 0 12px 12px;padding:2px 16px 14px}
+  section.ch{margin-top:64px;padding-top:32px}
+  h2.msg{font-size:24px}
+  .stats,.stats.three{grid-template-columns:1fr 1fr}
+  .flow,.cards.arrows,.eqn{grid-template-columns:1fr}
+  .flow .arr,.cards.arrows .arr,.eqn .op{transform:rotate(90deg);justify-self:center}
+  .eqn .op{transform:none}
   .bar{grid-template-columns:1fr;gap:4px}
   .gap{margin-left:0}
-  .steps{grid-template-columns:1fr 1fr}
-  .steps>div:nth-child(3){border-left:0}
-  .steps>div:nth-child(n+3){border-top:1px solid var(--line)}
-  .rule .body{grid-template-columns:1fr}
-  .rule .ap{border-left:0;border-top:1px solid var(--line)}
-  .plan{grid-template-columns:84px repeat(12,1fr);font-size:12px}
-  .plan .nm{font-size:12.5px}
-  .plan .seg{font-size:0;padding:0}
-  .phase,.person,.asks,.promise{grid-template-columns:1fr}
-  .report{grid-template-columns:1fr}
-}
-@media print{
-  @page{size:A4;margin:14mm}
-  body{background:#fff;font-size:11.5pt}
-  .topnav{display:none}
-  .wrap{max-width:none;padding:0}
-  .cover,.brief,section.ch{border-radius:10px;margin-top:10px}
-  section.ch{break-inside:avoid-page;padding:22px 26px}
-  .cover,section.ask,.flow .box.on,.report,.num,.rule .top .i,.bar .fill,.mini .r .f,.plan .seg,.steps .tag.on{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  h2.msg{font-size:18pt}
-  a{text-decoration:none}
-}
-
-/* 여정 */
-.journey{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0 10px}
-.jr{border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px;background:var(--tint2);position:relative}
-.jr.on{background:var(--sea-strong);border-color:var(--sea-strong);color:#fff}
-.jn{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sea-strong);color:#fff;font-size:12.5px;font-weight:700}
-.jr.on .jn{background:#fff;color:var(--sea-strong)}
-.jh{font-size:16.5px;font-weight:800;margin:8px 0 4px}
-.js{font-size:13.5px;line-height:1.55;color:var(--ink2)}
-.jr.on .js{color:#e3f1f3}
-.quote{font-size:18px;font-weight:700;color:var(--sea);text-align:center;margin:18px 0 20px;line-height:1.6}
-.why3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.why3>div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--paper)}
-.w3k{font-size:12.5px;font-weight:700;color:var(--accent)}
-.w3h{font-size:18px;font-weight:800;margin:3px 0 6px}
-.w3s{font-size:14px;color:var(--ink2);line-height:1.6}
-/* 아이템 */
-.items{display:grid;gap:16px;margin-top:22px}
-.item{border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.item .top{display:flex;gap:14px;align-items:center;padding:14px 20px;background:var(--tint)}
-.item .top .i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--sea-strong);color:#fff;font-size:16px;font-weight:800;display:grid;place-items:center}
-.item .grp{font-size:12.5px;font-weight:700;color:var(--accent);line-height:1.3}
-.item .top .h{font-size:20px;font-weight:800;line-height:1.35}
-.ibody{padding:16px 20px 18px}
-.ibody .one{font-size:16px;margin:0 0 12px}
-.ibody table{font-size:14.5px}
-.ibody tbody th small{font-weight:400;color:var(--ink3)}
-.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 12px}
-.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 12px}
-.tri>div,.quad>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--tint2)}
-.trk{font-size:12px;font-weight:700;color:var(--sea)}
-.trh,.qh{font-size:15.5px;font-weight:800;margin:2px 0 4px}
-.trs,.qs{font-size:13.5px;color:var(--ink2);line-height:1.55}
-.route{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:4px 0 12px;font-size:13.5px}
-.route span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--paper);font-weight:600}
-.route span.on{background:var(--sea-strong);border-color:var(--sea-strong);color:#fff}
-.route i{font-style:normal;color:var(--ink3)}
-.meta2{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);margin-top:14px}
-.meta2>div{padding:12px 16px 0 0;font-size:14px;line-height:1.6;color:var(--ink2)}
-.meta2>div+div{padding-left:16px;border-left:1px solid var(--line)}
-.meta2 .cap{display:block;font-size:12px;font-weight:700;color:var(--ink3);margin-bottom:2px}
-/* 지표 */
-.kpi{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 4px}
-.kpi>div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--tint2)}
-.kpi>div.on{background:var(--sea-strong);border-color:var(--sea-strong);color:#fff}
-.kk{font-size:12.5px;font-weight:700;color:var(--ink3)}
-.kpi .on .kk{color:#a9d5dc}
-.kh{font-size:20px;font-weight:800;margin:2px 0 4px}
-.ks{font-size:14px;color:var(--ink2);line-height:1.55}
-.kpi .on .ks{color:#e3f1f3}
-/* 비용 */
-.cost{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
-.cost>div{border:1px solid var(--line);border-radius:14px;padding:16px 16px;background:var(--tint2)}
-.ch5{font-size:16.5px;font-weight:800;color:var(--sea);margin-bottom:6px}
-.cs5{font-size:14px;line-height:1.6;color:var(--ink2)}
-@media (max-width:760px){
   .journey{grid-template-columns:1fr}
-  .why3,.tri,.kpi,.meta2{grid-template-columns:1fr}
-  .quad,.cost{grid-template-columns:1fr 1fr}
-  .meta2>div+div{padding-left:0;border-left:0}
-  .quote{font-size:16.5px}
-}
-@media (max-width:760px){
-  .ibody table,.ibody tbody,.ibody tr,.ibody td,.ibody tbody th{display:block;width:auto}
-  .ibody thead{display:none}
-  .ibody tbody tr{padding:10px 0;border-bottom:1px solid var(--line)}
-  .ibody tbody td,.ibody tbody th{border:0;padding:1px 0;background:none}
-  .ibody tbody th br{display:none}
-  .ibody tbody th small{margin-left:6px}
-}
-@media print{
-  .jr.on,.kpi>div.on,.item .top .i,.jn,.route span.on{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .item{break-inside:avoid-page}
-  section.ch{break-inside:auto}
-}
-
-/* 간결한 목록, 별첨 */
-ul.plain{margin:8px 0 16px;padding-left:20px;font-size:15.5px;line-height:1.75}
-ul.plain li{margin:2px 0}
-.ap table{font-size:13.5px;line-height:1.6}
-.ap h3{margin-top:26px}
-.ap td,.ap th{vertical-align:top}
-.ap td:nth-child(1){white-space:nowrap;color:var(--ink3);font-variant-numeric:tabular-nums;width:44px}
-.ap td:nth-child(2){font-weight:700;width:24%}
-.ap td:nth-child(4){width:22%}
-.ap td a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
-.src a{font-weight:600}
-@media (max-width:760px){
+  .cards.c3,.cards.c2,.person,.asks{grid-template-columns:1fr}
+  .cards.c4{grid-template-columns:1fr 1fr}
+  .item{margin-top:52px}
+  .item .h{font-size:21px}
+  .mix .track{font-size:13px}
+  .mix .track div{padding:0 8px;font-size:13px}
+  .mix .legend{grid-template-columns:1fr;gap:10px}
+  .rows .row{grid-template-columns:1fr;gap:0}
+  section.ask{padding:34px 24px 30px;border-radius:16px}
   .ap table,.ap tbody,.ap tr,.ap td{display:block;width:auto!important}
   .ap thead{display:none}
   .ap tbody tr{padding:10px 0;border-bottom:1px solid var(--line)}
   .ap tbody td{border:0;padding:1px 0}
 }
-@media print{.ap{break-before:page}}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{font-size:11pt}
+  .topnav{display:none}
+  .wrap{max-width:none;padding:0}
+  section.ch{margin-top:28px;padding-top:20px}
+  .item,.stat,.card,.flow,.eqn,.person{break-inside:avoid}
+  .ap{break-before:page}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2.msg{font-size:19pt}
+  a{text-decoration:none}
+}
 </style>
 </head>
 <body>
@@ -339,9 +261,8 @@ ul.plain li{margin:2px 0}
   <a href="#c3">3 아이템</a>
   <a href="#c4">4 규모</a>
   <a href="#c5">5 비용</a>
-  <a href="#c6">6 90일 검증</a>
-  <a href="#c7">7 책임자</a>
-  <a href="#c8">8 요청</a>
+  <a href="#c6">6 책임자</a>
+  <a href="#c7">7 요청</a>
   <a href="#ap">별첨</a>
 </div></nav>
 
@@ -349,8 +270,8 @@ ul.plain li{margin:2px 0}
 
 <header class="cover">
   <div class="eyebrow">위코스테이 제주점 제안서</div>
-  <h1>서울 투숙객의 제주 숙박을 잇는<br>위코스테이 제주점</h1>
-  <p class="lead">제주시 도심 100실 안팎 거점. 공항 도착부터 출발까지의 여정을 다섯 가지 아이템으로 구성. 수요는 개점 전 90일 검증으로 확인.</p>
+  <h1>서울 투숙객의 숙박을<br>제주까지 늘리는 위코스테이 제주점</h1>
+  <p class="lead">제주시 도심, 100실 안팎. 차 없이 여행하는 외국인 개별여행객의 제주 여정을 다섯 가지 아이템으로 상품화.</p>
   <div class="meta">
     <div>수신<b>위코스테이(㈜하우스사라) 대표님</b></div>
     <div>제안<b>김민영 (하와 대표, 제주 묵다여관 운영)</b></div>
@@ -359,56 +280,49 @@ ul.plain li{margin:2px 0}
 </header>
 
 <section class="brief" id="brief" aria-labelledby="briefh">
-  <h2 id="briefh">요약</h2>
-  <ol>
-    <li><span class="k">제안</span><span class="v"><b>위코스테이 제주점</b>. 제주시 도심, 100실 안팎.</span></li>
-    <li><span class="k">대상 고객</span><span class="v">서울 지점의 외국인 투숙객과 제주 방문 외국인 개별여행객. 2026년 제주 외국인 방문객 255만 명(+15.7%). 위코스테이 투숙객의 70% 이상이 외국인.</span></li>
-    <li><span class="k">상품</span><span class="v">공항 도착부터 출발까지의 여정. 제주는 객실 공급이 수요보다 많아 객실만으로는 차별화가 어려움.</span></li>
-    <li><span class="k">아이템</span><span class="v"><b>① 도착일·출발일 공백 시간 상품 ② 이동·짐 연결과 렌터카 연계 ③ 헤리티지 스테이·로컬 브랜드 ④ 지역 숙소 연계 ⑤ 문화 행사 연계</b></span></li>
-    <li><span class="k">비용</span><span class="v">건물은 위탁운영, 차량·짐 배송은 제휴. 고정비 최소화.</span></li>
-    <li><span class="k">검증</span><span class="v">90일, 3단계. 1단계(4주)는 예약 자료와 설문만 사용. 단계별 진행 여부는 대표님 결정.</span></li>
-    <li class="ask"><span class="k">요청</span><span class="v"><b>① 90일 검증 착수 승인</b> &nbsp; <b>② 책임자로 김민영 채용 검토</b><br>개점 결정은 90일 보고 이후.</span></li>
-  </ol>
+  <div class="label" id="briefh">요약</div>
+  <p class="key">제주점은 객실이 아니라 차 없이 여행하는 외국인의 제주 여정을 상품으로 삼아, 서울 투숙객의 숙박을 제주까지 늘리는 도심 거점.</p>
+  <dl>
+    <dt>기회</dt><dd>제주에서 늘어나는 수요는 외국인 개별여행객. 2026년 255만 명, 전년 대비 +15.7%. 위코스테이 투숙객도 70% 이상이 외국인.</dd>
+    <dt>상품</dt><dd>제주는 객실이 남는 시장. 제주 방문 외국인의 70.2%는 중국인이며 중국 면허로는 국내 운전 불가. 짐, 이동, 빈 시간을 해결하는 여정으로 차별화.</dd>
+    <dt>아이템</dt><dd><b>① 도착일·출발일의 빈 시간 ② 차 없는 이동 ③ 로컬 브랜드 ④ 지역 숙소 연계 ⑤ 행사 연계</b></dd>
+    <dt>규모</dt><dd>100실, 가동률 60% 가정 시 연 21,900 객실박. 서울 숙박을 유지한 채 하루 4팀이 제주로 이어지면 그중 20%.</dd>
+    <dt>비용</dt><dd>건물은 위탁운영, 이동·짐·투어는 제휴. 고정비 최소화.</dd>
+    <dt class="ask">요청</dt><dd class="ask"><b>① 제주점 추진 검토 &nbsp; ② 책임자로 김민영 채용 검토</b></dd>
+  </dl>
 </section>
 
 <!-- 1 -->
 <section class="ch" id="c1">
-  <div class="chhead"><span class="num">1</span><span class="topic">기회</span></div>
-  <h2 class="msg">제주의 증가 수요는 외국인 개별여행객이며, 위코스테이의 주 고객층과 일치</h2>
-  <p class="lead">내국인 방문은 감소, 외국인 방문은 2년 연속 15% 이상 증가. 외국인은 개별여행으로 방문해 평균 4일 이상 체류하고 주로 호텔에 숙박.</p>
+  <div class="label"><span class="n">1</span>기회</div>
+  <h2 class="msg">제주에서 늘어나는 수요는 외국인 개별여행객. 위코스테이의 고객도 70% 이상이 외국인</h2>
+  <p class="lead">2026년 내국인 방문은 3.1% 감소, 외국인 방문은 15.7% 증가. 외국인은 개별여행으로 방문해 평균 4.79일 체류하고 주로 호텔에 숙박.</p>
 
   <div class="stats">
-    <div class="stat"><div class="n">255<small>만 명</small></div><div class="l">2026년 제주 외국인 방문객</div><div class="d">12월 24일 누계. 전년 대비 +15.7%. 내국인은 -3.1%</div></div>
-    <div class="stat"><div class="n">91.9<small>%</small></div><div class="l">개별여행 비중</div><div class="d">2025년 제주 방문 외국인. 2024년 90.1%</div></div>
+    <div class="stat"><div class="n">255<small>만 명</small></div><div class="l">제주 외국인 방문객</div><div class="d">2026년 12월 24일 누계. 전년 대비 +15.7%</div></div>
+    <div class="stat"><div class="n">91.9<small>%</small></div><div class="l">개별여행 비중</div><div class="d">2025년 제주 방문 외국인</div></div>
     <div class="stat"><div class="n">4.79<small>일</small></div><div class="l">평균 체류</div><div class="d">2025년 제주 방문 외국인</div></div>
-    <div class="stat"><div class="n">81.3<small>%</small></div><div class="l">호텔 숙박 비율</div><div class="d">2023년 조사. 게스트하우스·호스텔 4.6%</div></div>
-  </div>
-  <p class="note">한국은행 제주본부 전망: 2026년 11월~2027년 3월 외국인 방문객 월평균 47.1% 증가.</p>
-
-  <h3>서울과 제주를 오가는 외국인 수요</h3>
-  <ul class="plain">
-    <li>방한 외국인의 제주 방문율: 2024년 9.9%, 2025년 3분기 10.5%</li>
-    <li>제주항공 김포~제주 노선 탑승객의 10%가 외국인 (2026년 5~6월)</li>
-    <li>위코스테이: 서울 약 1,000실 운영, 투숙객의 70% 이상이 외국인</li>
-    <li>현재 제주에는 이 고객이 선택할 위코스테이 지점이 없음</li>
-  </ul>
-
-  <div class="flow" role="img" aria-label="서울 위코스테이 투숙객이 김포 제주 노선으로 제주에 가서 묵는 흐름">
-    <div class="box"><div class="t">서울</div><div class="h">위코스테이 서울 지점</div><div class="s">약 1,000실<br>투숙객의 70% 이상이 외국인</div></div>
-    <div class="arr" aria-hidden="true">→</div>
-    <div class="box"><div class="t">이동</div><div class="h">김포~제주</div><div class="s">방한 외국인의 제주 방문율 9.9%<br>제주항공 탑승객의 10%가 외국인</div></div>
-    <div class="arr" aria-hidden="true">→</div>
-    <div class="box on"><div class="t">제주</div><div class="h">위코스테이 제주점</div><div class="s">서울과 같은 예약 방식과 객실<br>본 제안의 대상</div></div>
+    <div class="stat"><div class="n">81.3<small>%</small></div><div class="l">호텔 숙박 비율</div><div class="d">2023년 조사</div></div>
   </div>
 
-  <p class="src">수치 상세와 출처: <a href="#ap1">별첨 1-1 ~ 1-8</a></p>
+  <h3>서울에서 제주로 이동하는 외국인</h3>
+  <p>서울과 제주를 함께 여행하는 외국인이 있으나, 제주에는 이 고객이 선택할 위코스테이 지점이 없음.</p>
+  <div class="flow" role="img" aria-label="서울 위코스테이 투숙객이 김포 제주 노선으로 제주에 가는 흐름">
+    <div class="box"><div class="t">서울</div><div class="h">위코스테이 서울 지점</div><div class="s">약 1,000실 운영<br>투숙객의 70% 이상이 외국인</div></div>
+    <div class="arr" aria-hidden="true">→</div>
+    <div class="box"><div class="t">이동</div><div class="h">김포~제주 노선</div><div class="s">제주항공 탑승객의 10%가 외국인<br>방한 외국인의 제주 방문율 약&nbsp;10%</div></div>
+    <div class="arr" aria-hidden="true">→</div>
+    <div class="box on"><div class="t">제주</div><div class="h">위코스테이 제주점</div><div class="s">현재 지점 없음<br>본 제안의 대상</div></div>
+  </div>
+
+  <p class="src">수치 상세와 출처: <a href="#ap1">별첨 1-1 ~ 1-7</a></p>
 </section>
 
 <!-- 2 -->
 <section class="ch" id="c2">
-  <div class="chhead"><span class="num">2</span><span class="topic">제주점</span></div>
-  <h2 class="msg">제주는 객실 공급 과잉 시장. 제주점의 상품은 객실이 아닌 도착부터 출발까지의 여정</h2>
-  <p class="lead">객실만 판매하면 남는 객실과 가격으로 경쟁하게 됨. 제주점은 항공 시간에 맞춘 운영, 짐 연결, 로컬 콘텐츠로 차별화.</p>
+  <div class="label"><span class="n">2</span>제주점</div>
+  <h2 class="msg">객실은 남는 시장. 제주점의 상품은 차 없이 여행하는 외국인의 여정</h2>
+  <p class="lead">등록 객실이 하루 평균 수요의 두 배를 넘어, 객실만으로는 가격 경쟁이 됨.</p>
 
   <div class="bars" role="img" aria-label="제주 등록 객실 79,169실과 하루 평균 객실 수요 약 32,000실 비교">
     <div class="bar"><div class="lab">등록 객실<small>2025년 9월 말</small></div><div class="track"><div class="fill muted" style="width:78%" title="등록 객실 79,169실"></div><span class="val">79,169실</span></div></div>
@@ -416,299 +330,209 @@ ul.plain li{margin:2px 0}
   </div>
   <p class="gap">한국은행 제주본부 추정 초과공급: <b>약 4.7만 실</b></p>
 
-  <h3>여정 5단계와 제주점의 역할</h3>
-  <div class="journey" role="img" aria-label="항공 예약, 제주 도착, 제주점, 제주 여행, 제주 출발의 다섯 단계 여정">
-    <div class="jr"><span class="jn">1</span><div class="jh">항공 예약</div><div class="js">서울 예약 시 제주 숙박 동시 선택, 항공편 확인</div></div>
-    <div class="jr"><span class="jn">2</span><div class="jh">제주 도착</div><div class="js">공항에서 짐 인계 후 바로 여행</div></div>
-    <div class="jr on"><span class="jn">3</span><div class="jh">제주점</div><div class="js">짐 보관, 숙박, 로컬 브랜드 객실</div></div>
-    <div class="jr"><span class="jn">4</span><div class="jh">제주 여행</div><div class="js">지역 숙소, 로컬 체험, 공연. 짐은 별도 배송</div></div>
-    <div class="jr"><span class="jn">5</span><div class="jh">제주 출발</div><div class="js">퇴실·렌터카 반납 후 체류, 공항 드롭</div></div>
+  <h3>제주의 외국인은 차 없이 여행</h3>
+  <p>렌터카를 쓰지 못하는 고객에게는 짐, 이동, 항공 시간과 숙박 사이의 빈 시간이 문제.</p>
+  <div class="stats three">
+    <div class="stat"><div class="n">70.2<small>%</small></div><div class="l">제주 방문 외국인 중 중국인</div><div class="d">2025년. 대만 10.4%</div></div>
+    <div class="stat"><div class="n txt">운전 불가</div><div class="l">중국 면허의 국내 효력</div><div class="d">중국 본토는 도로교통 국제협약 미가입</div></div>
+    <div class="stat"><div class="n">70~80<small>%대</small></div><div class="l">내국인의 렌터카 이용률</div><div class="d">외국인은 택시·버스 이용이 30% 초과</div></div>
+  </div>
+  <div class="callout">제주점은 도심에서 짐, 이동, 빈 시간을 해결하는 거점. 객실에 이 기능을 더해 선택 이유를 만듦.</div>
+
+  <h3>여정과 다섯 가지 아이템</h3>
+  <div class="journey" role="img" aria-label="예약, 서울 출발, 제주 도착, 제주 체류, 제주 출발의 다섯 단계 여정과 각 단계의 아이템">
+    <div class="jr"><div class="jn">1</div><div class="jh">예약</div><div class="js">서울 예약 시점과 투숙 전 안내에서 제주점 제안</div><span class="tag">아이템 3</span></div>
+    <div class="jr"><div class="jn">2</div><div class="jh">서울 출발</div><div class="js">큰 짐은 서울 지점에 보관</div><span class="tag">아이템 1</span></div>
+    <div class="jr"><div class="jn">3</div><div class="jh">제주 도착</div><div class="js">공항에서 짐 인계 후 바로 여행</div><span class="tag">아이템 1 · 2</span></div>
+    <div class="jr"><div class="jn">4</div><div class="jh">제주 체류</div><div class="js">투어, 지역 숙소, 행사</div><span class="tag">아이템 2 · 4 · 5</span></div>
+    <div class="jr"><div class="jn">5</div><div class="jh">제주 출발</div><div class="js">퇴실 후 체류, 공항 이동</div><span class="tag">아이템 1</span></div>
   </div>
 
-  <div class="why3">
-    <div><div class="w3k">운영</div><div class="w3h">항공 시간 연동</div><div class="w3s">아이템 1 도착일·출발일 공백 시간 상품<br>아이템 2 이동·짐 연결과 렌터카 연계</div></div>
-    <div><div class="w3k">콘텐츠</div><div class="w3h">제주 헤리티지</div><div class="w3s">아이템 3 헤리티지 스테이·로컬 브랜드</div></div>
-    <div><div class="w3k">확장</div><div class="w3h">지역 연계</div><div class="w3s">아이템 4 지역 숙소 연계<br>아이템 5 문화 행사 연계</div></div>
-  </div>
-
-  <p class="src">수치 상세와 출처: <a href="#ap2">별첨 2-1 ~ 2-3</a></p>
+  <p class="src">수치 상세와 출처: <a href="#ap2">별첨 2-1 ~ 2-6</a></p>
 </section>
 
 <!-- 3 -->
 <section class="ch" id="c3">
-  <div class="chhead"><span class="num">3</span><span class="topic">아이템</span></div>
+  <div class="label"><span class="n">3</span>아이템</div>
   <h2 class="msg">여정을 구성하는 다섯 가지 아이템</h2>
-  <p class="lead">아이템별 내용, 근거, 90일 내 확인 사항.</p>
+  <p class="lead">아이템 1·2는 운영, 3은 콘텐츠, 4·5는 지역 연계.</p>
 
-  <div class="items">
+  <article class="item">
+    <div class="head"><span class="i">1</span><div class="h">도착일·출발일의 빈 시간</div></div>
+    <p class="one">항공 시간과 체크인(15시)·체크아웃(11시) 사이의 빈 시간, 그리고 짐을 해결.</p>
+    <div class="cards c4">
+      <div class="card"><div class="k">서울 출발 전</div><div class="t">큰 짐은 서울에 보관</div><div class="s">제주는 가볍게 이동. 짐을 찾으러 서울 지점으로 돌아오므로 서울 마지막 숙박 유지</div></div>
+      <div class="card"><div class="k">도착일</div><div class="t">짐 맡기고 바로 여행</div><div class="s">공항 또는 제주점에서 인계. 무인 보관함과 배송 사업자 인수로 운영</div></div>
+      <div class="card"><div class="k">출발일</div><div class="t">퇴실 후 머무는 곳</div><div class="s">짐 보관, 라운지, 공항 이동. 저녁 항공편 고객 대상</div></div>
+      <div class="card"><div class="k">결항 시</div><div class="t">요금 규정 사전 고지</div><div class="s">같은 요금으로 연장. 도착하지 못한 첫날은 요금 면제</div></div>
+    </div>
+    <p class="rule"><b>서울 연계 고객 혜택</b>조기 입실과 연장 퇴실을 빈 객실 범위에서 제공.</p>
+    <div class="basis"><b>근거</b><span>제주공항 운항 시간 06~23시. 2026년 12월 25일 강풍으로 운항 예정 504편 중 126편 결항.</span></div>
+  </article>
 
-    <article class="item">
-      <div class="top"><span class="i">1</span><div><div class="grp">운영</div><div class="h">도착일·출발일 공백 시간 상품</div></div></div>
-      <div class="ibody">
-        <p class="one">항공 시간과 체크인(15시)·체크아웃(11시) 사이의 공백 시간을 상품화. 도착일의 기본 수요는 짐 인계, 출발일의 기본 수요는 퇴실 후 머물 장소와 공항 이동으로 가정.</p>
-        <div class="tw"><table>
-          <thead><tr><th>상황</th><th>기본 제공</th><th>선택 상품</th></tr></thead>
-          <tbody>
-            <tr><th>도착일<br><small>입실 전 도착</small></th><td>공항 또는 제주점에서 짐 인계 후 바로 여행. 입실은 15시 이후</td><td>조기 입실. 오전 도착 고객 대상, 전날 빈 객실이 있을 때 제공</td></tr>
-            <tr><th>도착일<br><small>저녁 도착 17~23시</small></th><td>사전 결제, 셀프 체크인, 야간 비상 연락, 항공 지연 대응</td><td></td></tr>
-            <tr><th>출발일<br><small>저녁 출발 17~23시</small></th><td>11시 퇴실 후 짐 보관 또는 공항 배송. 공항 드롭</td><td>라운지, 반일 객실, 17시 연장. 제주점 인근 도심 반일 코스 안내</td></tr>
-          </tbody>
-        </table></div>
-        <div class="meta2">
-          <div><span class="cap">근거</span>제주공항 운항 시간 06~23시. 카운터 없는 체크인은 위코스테이가 서울에서 운영 중인 방식.</div>
-          <div><span class="cap">90일 내 확인</span>도착일 짐 인계와 조기 입실 각각의 이용률, 출발일 퇴실 후 체류 수요, 시간대별 도착·출발 편수</div>
-        </div>
-      </div>
-    </article>
+  <article class="item">
+    <div class="head"><span class="i">2</span><div class="h">차 없는 이동</div></div>
+    <p class="one">렌터카 없이 공항, 제주점, 관광지를 오가는 수단을 제휴로 제공. 차량, 배송, 투어는 허가·등록 사업자가 운영.</p>
+    <div class="cards c3">
+      <div class="card"><div class="k">짐</div><div class="t">당일 짐 배송</div><div class="s">공항, 제주점, 지역 숙소 구간. 기존 배송 사업자의 상품을 예약에 연결</div></div>
+      <div class="card"><div class="k">이동</div><div class="t">일일 투어와 대절 택시</div><div class="s">제주점에서 출발하고 도착. 등록 사업자와 제휴해 예약 연결</div></div>
+      <div class="card"><div class="k">렌터카 이용 고객</div><div class="t">렌터카 업체 연계</div><div class="s">반납 전날과 이른 항공편 전날의 1박을 업체가 소개. 반납 후 짐 보관과 공항 이동 지원</div></div>
+    </div>
+    <div class="basis"><b>근거</b><span>제주 방문 외국인의 70.2%가 중국인, 중국 면허로는 국내 운전 불가. 내국인의 렌터카 이용률은 70~80%대. 제주에 당일 짐 배송 사업자가 영업 중.</span></div>
+  </article>
 
-    <article class="item">
-      <div class="top"><span class="i">2</span><div><div class="grp">운영</div><div class="h">이동·짐 연결과 렌터카 연계</div></div></div>
-      <div class="ibody">
-        <p class="one">이동 수단에 따라 필요한 서비스가 다름. 외국인은 택시·버스 이용이 늘고 있고, 내국인은 렌터카가 7~8할. 차량과 배송은 허가받은 전문 사업자와 제휴.</p>
-        <div class="tri">
-          <div><div class="trk">택시·버스 이용 고객</div><div class="trh">짐 배송과 이동 지원</div><div class="trs">도착일 공항에서 짐 인계, 제주점으로 배송. 셀프 이동 안내(무료) 또는 사전 예약 차량(실비와 운영 대가)</div></div>
-          <div><div class="trk">렌터카 이용 고객</div><div class="trh">출발일 반납 후 지원</div><div class="trs">도착일은 짐을 차량에 싣고 이동해 배송 수요가 낮음. 출발일 반납 후 짐 보관, 체류 장소, 공항 이동이 필요</div></div>
-          <div><div class="trk">확장안</div><div class="trh">렌터카 업체 연계</div><div class="trs">반납지에서 짐 인수 후 제주점 또는 공항으로 배송. 렌터카 업체, 짐 배송 사업자, 제주점의 3자 구조</div></div>
-        </div>
-        <div class="route" role="img" aria-label="짐이 공항에서 제주점, 지역 숙소를 거쳐 다시 공항으로 가는 경로">
-          <span>공항 인계</span><i>→</i><span class="on">제주점 보관</span><i>→</i><span>지역 숙소 인수</span><i>→</i><span>출발 전 공항 수령</span>
-        </div>
-        <div class="meta2">
-          <div><span class="cap">근거</span>외국인의 택시·버스 등 대중교통 이용률은 30%를 넘음(2024년 조사). 내국인의 렌터카 이용률은 70~80%대. 제주에 당일 짐 배송 사업자가 영업 중.</div>
-          <div><span class="cap">90일 내 확인</span>투숙객의 제주 내 이동 수단 비중. 렌터카 업체의 연계 의사와 조건. 운송·짐 배송 사업자의 구간, 요금, 분실·지연 보상 기준</div>
-        </div>
-      </div>
-    </article>
+  <article class="item">
+    <div class="head"><span class="i">3</span><div class="h">로컬 브랜드</div></div>
+    <p class="one">제주 브랜드를 서울 객실에서 먼저 소개하고, 제주점에서는 재고 부담이 없는 방식으로 운영.</p>
+    <div class="cards arrows">
+      <div class="card on"><div class="k">먼저</div><div class="t">서울 객실에 비치</div><div class="s">제주 차, 감귤 제품과 제주점 예약 안내. 서울 고객이 제주점을 알게 되는 경로</div></div>
+      <div class="arr" aria-hidden="true">→</div>
+      <div class="card"><div class="k">제주점</div><div class="t">소모품, 조식, 위탁 판매</div><div class="s">로컬 제품을 객실과 조식에 사용. 판매는 위탁 방식으로 재고 없음</div></div>
+      <div class="arr" aria-hidden="true">→</div>
+      <div class="card"><div class="k">이후</div><div class="t">공간 연출</div><div class="s">돌, 해녀, 미식, 창작자 주제. 시설 투자가 필요해 실적 확인 후 결정</div></div>
+    </div>
+    <div class="basis"><b>근거</b><span>제주 외국인 카드 소비: 2026년 1~9월 5,201억 원, 전년 대비 +38.7%.</span></div>
+  </article>
 
-    <article class="item">
-      <div class="top"><span class="i">3</span><div><div class="grp">콘텐츠</div><div class="h">헤리티지 스테이와 로컬 브랜드</div></div></div>
-      <div class="ibody">
-        <p class="one">운영 품질은 서울 지점과 동일. 객실과 공용 공간에 제주 로컬 브랜드 적용. 로컬 판매 매출은 객실 매출과 별도 계정.</p>
-        <div class="quad">
-          <div><div class="qh">돌과 건축</div><div class="qs">현무암, 돌담, 원도심 건축을 공간에 반영</div></div>
-          <div><div class="qh">바다와 해녀</div><div class="qs">해녀 문화를 체험 프로그램으로 연결</div></div>
-          <div><div class="qh">제주 미식</div><div class="qs">로컬 차, 감귤, 식재료로 조식·음료 구성</div></div>
-          <div><div class="qh">로컬 창작자</div><div class="qs">공예, 향, 생활용품을 객실 비치 및 판매</div></div>
-        </div>
-        <div class="route" role="img" aria-label="객실에서 사용, 시식, 체험, 구매, 귀국 후 재구매로 이어지는 순환">
-          <span>객실 사용</span><i>→</i><span>시식</span><i>→</i><span>체험</span><i>→</i><span>현장 구매</span><i>→</i><span>귀국 후 재구매</span>
-        </div>
-        <div class="meta2">
-          <div><span class="cap">근거</span>제주 외국인 카드 소비: 2026년 1~9월 5,201억 원, 전년 대비 +38.7%.</div>
-          <div><span class="cap">90일 내 확인</span>참여 브랜드의 의사, 공급 조건, 판매 정산 방식</div>
-        </div>
-      </div>
-    </article>
+  <article class="item">
+    <div class="head"><span class="i">4</span><div class="h">지역 숙소 연계</div></div>
+    <p class="one">도착일과 출발일은 제주점, 중간 일정은 지역 숙소. 차 없는 고객이 대상이므로 이동과 짐을 함께 연결.</p>
+    <div class="cards arrows">
+      <div class="card on"><div class="k">도착일</div><div class="t">제주점</div><div class="s">짐 인계, 숙박, 여행 안내</div></div>
+      <div class="arr" aria-hidden="true">→</div>
+      <div class="card"><div class="k">중간 일정</div><div class="t">지역 숙소와 공간</div><div class="s">카페·체험 당일 방문부터 시작해 1박으로 확대</div></div>
+      <div class="arr" aria-hidden="true">→</div>
+      <div class="card on"><div class="k">출발일</div><div class="t">제주점</div><div class="s">퇴실 후 체류, 공항 이동</div></div>
+    </div>
+    <div class="cards c3">
+      <div class="card"><div class="t">이동과 짐 포함</div><div class="s">아이템 2의 투어와 짐 배송을 함께 예약 연결</div></div>
+      <div class="card"><div class="t">양방향 소개</div><div class="s">지역 숙소 손님의 첫날과 마지막 날 1박을 제주점으로 소개받음</div></div>
+      <div class="card"><div class="t">선정 기준</div><div class="s">후기 평점 등 공개 기준으로 선정. 묵다여관도 같은 조건으로 참여</div></div>
+    </div>
+    <div class="basis"><b>근거</b><span>제주 농어촌민박 6,456곳. 외국인 숙박은 호텔 81.3%, 게스트하우스·호스텔 4.6%.</span></div>
+  </article>
 
-    <article class="item">
-      <div class="top"><span class="i">4</span><div><div class="grp">확장</div><div class="h">지역 숙소 연계</div></div></div>
-      <div class="ibody">
-        <p class="one">도착일·출발일은 도심 제주점, 중간 일정은 지역 소규모 숙소에서 숙박하는 묶음 상품.</p>
-        <div class="tri">
-          <div><div class="trk">제주점</div><div class="trh">도심 거점</div><div class="trs">입실·퇴실, 짐, 이동, 여행 안내</div></div>
-          <div><div class="trk">지역 숙소</div><div class="trh">중간 일정 숙박</div><div class="trs">숙소별 개성과 현지 환대. 첫 연계 숙소는 묵다여관</div></div>
-          <div><div class="trk">제주점 제공 사항</div><div class="trh">운영 부담 경감</div><div class="trs">짐 연결, 체크인 전후 대기 공간, 다국어 안내. 예약 이전은 요구하지 않음</div></div>
-        </div>
-        <div class="meta2">
-          <div><span class="cap">근거</span>제주 농어촌민박 6,456곳. 외국인의 81.3%는 호텔 숙박, 게스트하우스·호스텔은 4.6%.</div>
-          <div><span class="cap">90일 내 확인</span>지역 숙소 몇 곳과 묶음 상품 시범 판매. 에어비앤비·슈퍼호스트 협업은 이후 협의</div>
-        </div>
-      </div>
-    </article>
+  <article class="item">
+    <div class="head"><span class="i">5</span><div class="h">행사 연계</div></div>
+    <p class="one">일정이 확정된 행사에 숙박, 이동, 짐을 묶어 제공. 미확정 행사는 매출 계획에 넣지 않음.</p>
+    <div class="cards c3">
+      <div class="card"><div class="k">개점 시</div><div class="t">서울 공연 관람객</div><div class="s">서울 공연 일정에 맞춰 서울 지점 투숙객에게 제주 일정 추가 안내</div></div>
+      <div class="card"><div class="k">개점 시</div><div class="t">제주의 기존 행사</div><div class="s">축제, 스포츠 대회, 계절 행사. 비수기 행사 우선</div></div>
+      <div class="card"><div class="k">2028년 이후</div><div class="t">제주음악당</div><div class="s">콘서트홀 1,200석, 소공연장 300석. 2028년 하반기 개관 목표</div></div>
+    </div>
+    <div class="basis"><b>근거</b><span>제주음악당 공사 중. 2026년 9월 말 공정률 47.76%.</span></div>
+  </article>
 
-    <article class="item">
-      <div class="top"><span class="i">5</span><div><div class="grp">확장</div><div class="h">문화 행사 연계</div></div></div>
-      <div class="ibody">
-        <p class="one">공연·행사가 확정되면 일정에 맞춰 숙박, 이동, 짐, 로컬 식음을 묶은 상품 구성. 기본 매출에 포함하지 않는 추가 수요.</p>
-        <div class="tri">
-          <div><div class="trk">관람객</div><div class="trh">공연 여행</div><div class="trs">전날 입실, 공연 전후 픽드롭, 짐 보관</div></div>
-          <div><div class="trk">출연진·제작진</div><div class="trh">다실·다박</div><div class="trs">장비·짐 운송, 조기 입실, 연장 퇴실</div></div>
-          <div><div class="trk">문화 여행객</div><div class="trh">문화 주간</div><div class="trs">공연에 로컬 팝업, 공방, 전시를 묶은 2~3박</div></div>
-        </div>
-        <div class="route" role="img" aria-label="공식 일정 확인, 객실 수요 예측, 상품 구성, 실적 확인의 순서">
-          <span>공식 일정 확인</span><i>→</i><span>객실 수요 예측</span><i>→</i><span>상품 구성</span><i>→</i><span>실적 확인</span>
-        </div>
-        <div class="meta2">
-          <div><span class="cap">근거</span>제주음악당(1,200석, 300석) 공사 중, 2028년 하반기 개관 목표. 탑동 도시재생혁신지구 2026년 12월 국가시범지구 선정.</div>
-          <div><span class="cap">원칙</span>미확정 행사는 매출 0원으로 계산. 개관이 지연되어도 기본 손익에 영향 없도록 설계</div>
-        </div>
-      </div>
-    </article>
-
-  </div>
-
-  <p class="src">수치 상세와 출처: <a href="#ap3">별첨 3-1 ~ 3-7</a></p>
+  <p class="src">수치 상세와 출처: <a href="#ap3">별첨 3-1 ~ 3-6</a></p>
 </section>
 
 <!-- 4 -->
 <section class="ch" id="c4">
-  <div class="chhead"><span class="num">4</span><span class="topic">규모</span></div>
+  <div class="label"><span class="n">4</span>규모</div>
   <h2 class="msg">서울 숙박을 유지한 채 하루 4팀이 제주로 이어지면 제주점 판매 객실의 20%</h2>
-  <p class="lead">제주점의 목표는 서울 지점 수요의 이전이 아니라 팀당 숙박일수 증가. 지표를 둘로 구분.</p>
+  <p class="lead">목표는 서울 수요의 이전이 아니라 팀당 숙박일수 증가.</p>
 
-  <div class="kpi">
-    <div><div class="kk">유지 지표</div><div class="kh">서울 객실박</div><div class="ks">제주를 추가한 고객의 서울 숙박일수가 줄지 않을 것</div></div>
-    <div class="on"><div class="kk">성장 지표</div><div class="kh">제주 순증 객실박</div><div class="ks">서울 숙박을 줄여 제주로 옮긴 숙박은 제외</div></div>
+  <div class="eqn" role="img" aria-label="서울 3박 유지에 제주 3박을 더해 팀당 6박">
+    <div class="c"><span>서울 위코스테이</span><strong>3박 유지</strong></div>
+    <div class="op">+</div>
+    <div class="c b"><span>제주 위코스테이</span><strong>3박 추가</strong></div>
+    <div class="op">=</div>
+    <div class="c d"><span>팀당</span><strong>6박</strong></div>
   </div>
+  <p class="note">예시. 서울 숙박을 줄여 제주로 옮긴 숙박은 성과에서 제외.</p>
 
+  <h3>규모 계산</h3>
   <div class="calc">
-    <div class="cap">규모 가정</div>
-    <div class="eq">
-      <div class="c"><b>100실</b><span>객실 수</span></div><span class="op">×</span>
-      <div class="c"><b>60%</b><span>연간 가동률</span></div><span class="op">×</span>
-      <div class="c"><b>10만 원</b><span>객실단가</span></div><span class="op">=</span>
-      <div class="c"><b>21.9억 원</b><span>연간 객실 매출 · 21,900 객실박</span></div>
-    </div>
-    <p class="note" style="margin:0 0 14px">참고: 2024년 제주 숙박업소 전체 추정 가동률 58.3%, 평균 객실단가 103,175원. 시간 상품, 이동, 로컬 판매 매출은 계산에서 제외.</p>
+    <div class="c"><b>100실</b><span>객실 수</span></div><span class="op">×</span>
+    <div class="c"><b>60%</b><span>연간 가동률</span></div><span class="op">×</span>
+    <div class="c"><b>365일</b><span>&nbsp;</span></div><span class="op">=</span>
+    <div class="c d"><b>21,900 객실박</b><span>객실단가 10만 원이면 21.9억 원</span></div>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>서울 연계 고객의 비중</th><th class="r">연간 객실박</th><th class="r">필요 팀 수 (3박 기준)</th><th class="r">하루 평균</th></tr></thead>
+    <tbody>
+      <tr><td>판매 객실의 10%</td><td class="r">2,190</td><td class="r">730팀</td><td class="r">2팀</td></tr>
+      <tr class="hl"><td>판매 객실의 20%</td><td class="r">4,380</td><td class="r">1,460팀</td><td class="r">4팀</td></tr>
+      <tr><td>판매 객실의 30%</td><td class="r">6,570</td><td class="r">2,190팀</td><td class="r">6팀</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">가정에 따른 계산. 서울 투숙객 가운데 제주를 방문하는 팀 수는 위코스테이 예약 자료로 확인 가능. 참고: 2024년 제주 숙박업소 전체 추정 가동률 58.3%, 평균 객실단가 103,175원.</p>
 
-    <div class="tw"><table>
-      <thead><tr><th>서울 연계 고객의 비중</th><th class="num-c">연간 객실박</th><th class="num-c">필요 팀 수 (3박 기준)</th><th class="num-c">하루 평균</th></tr></thead>
-      <tbody>
-        <tr><td>판매 객실의 10%</td><td class="num-c">2,190</td><td class="num-c">730팀</td><td class="num-c">2팀</td></tr>
-        <tr class="hl"><td><b>판매 객실의 20%</b></td><td class="num-c"><b>4,380</b></td><td class="num-c"><b>1,460팀</b></td><td class="num-c"><b>4팀</b></td></tr>
-        <tr><td>판매 객실의 30%</td><td class="num-c">6,570</td><td class="num-c">2,190팀</td><td class="num-c">6팀</td></tr>
-        <tr><td>판매 객실의 50%</td><td class="num-c">10,950</td><td class="num-c">3,650팀</td><td class="num-c">10팀</td></tr>
-      </tbody>
-    </table></div>
-    <p style="margin:12px 0 0;font-size:15.5px">하루 4팀의 실현 가능성은 90일 검증 1·2단계에서 실제 수치로 확인. 나머지 객실은 제주 방문 외국인 개별여행객(1장) 대상으로 판매.</p>
+  <h3>고객 구성(안)</h3>
+  <div class="mix" role="img" aria-label="판매 객실의 20%는 서울 연계 고객, 80%는 제주 직항 외국인 개별여행객과 제휴 소개 고객">
+    <div class="track"><div class="a">20%</div><div class="b">80%</div></div>
+    <div class="legend">
+      <div><b>서울 연계 고객</b>서울 예약 시점과 투숙 전 안내에서 제안</div>
+      <div><b>제주 직항 외국인 개별여행객, 제휴 소개 고객</b>직항 취항지 20곳 중 16곳이 중화권. 온라인 여행사로 판매. 지역 숙소와 렌터카 업체가 첫날과 마지막 날 1박을 소개</div>
+    </div>
   </div>
 
-  <p class="src">계산식과 출처: <a href="#ap4">별첨 4-1 ~ 4-3</a></p>
+  <p class="src">계산식과 출처: <a href="#ap4">별첨 4-1 ~ 4-4</a></p>
 </section>
 
 <!-- 5 -->
 <section class="ch" id="c5">
-  <div class="chhead"><span class="num">5</span><span class="topic">비용</span></div>
+  <div class="label"><span class="n">5</span>비용</div>
   <h2 class="msg">고정비는 위탁과 제휴로 최소화</h2>
-  <p class="lead">자산과 인력을 보유하지 않고 위탁·제휴를 사용.</p>
+  <p class="lead">자산과 인력을 보유하지 않고, 이용한 만큼 정산하는 구조.</p>
 
-  <div class="cost">
-    <div><div class="ch5">건물</div><div class="cs5">위탁운영. 고정 임차료 없음. 참고: 호텔신라·롯데·조선이 2026년 국내외에 새로 연 호텔 6곳 모두 위탁운영.</div></div>
-    <div><div class="ch5">차량·짐</div><div class="cs5">차량·배송 인력 미보유. 전문 사업자와 제휴하고 이용 건수만큼 정산.</div></div>
-    <div><div class="ch5">운영</div><div class="cs5">카운터 없는 체크인, 청소 외부 위탁, 에너지 관리 시스템. 서울 지점과 동일.</div></div>
-    <div><div class="ch5">불확실 항목</div><div class="cs5">미확정 행사는 매출에 미반영. 개점 결정은 90일 검증 이후.</div></div>
+  <div class="cards c4">
+    <div class="card"><div class="t">건물</div><div class="s">위탁운영.<br>고정 임차료 없음</div></div>
+    <div class="card"><div class="t">이동, 짐, 투어</div><div class="s">전문 사업자와 제휴. 이용 건수만큼 정산</div></div>
+    <div class="card"><div class="t">운영</div><div class="s">카운터 없는 체크인, 청소 외부 위탁. 짐은 무인 보관함과 배송 사업자 인수</div></div>
+    <div class="card"><div class="t">로컬 브랜드</div><div class="s">위탁 판매로 재고 없음.<br>공간 투자는 실적 확인 후</div></div>
   </div>
-  <p class="note" style="margin-top:14px">제주 진입 사례 29곳 가운데 분쟁과 영업 중단은 확정수익 약정, 임차료 등 고정 지출이 정해진 곳에서 발생.</p>
+  <div class="basis" style="margin-top:22px"><b>참고</b><span>호텔신라, 롯데호텔, 조선호텔이 2026년 국내외에 새로 연 호텔 6곳은 모두 위탁운영. 제주 진입 사례 29곳 가운데 분쟁과 영업 중단은 확정수익 약정, 임차료 등 고정 지출이 정해진 곳에서 발생.</span></div>
 
   <p class="src">수치 상세와 출처: <a href="#ap5">별첨 5-1 ~ 5-3</a></p>
 </section>
 
 <!-- 6 -->
 <section class="ch" id="c6">
-  <div class="chhead"><span class="num">6</span><span class="topic">90일 검증</span></div>
-  <h2 class="msg">개점 결정 전 90일간 수요와 원가를 수치로 확인</h2>
-  <p class="lead">자산 계약과 투자 없이 3단계로 진행. 단계별 기준에 미달하면 중단.</p>
-
-  <div class="plan" role="img" aria-label="12주 일정. 1단계 수요 확인 1주부터 4주, 2단계 판매 실험 5주부터 12주, 3단계 제휴와 자산 조사 5주부터 12주">
-    <div></div>
-    <div class="wk">1주</div><div class="wk">2</div><div class="wk">3</div><div class="wk">4</div><div class="wk">5</div><div class="wk">6</div><div class="wk">7</div><div class="wk">8</div><div class="wk">9</div><div class="wk">10</div><div class="wk">11</div><div class="wk">12주</div>
-    <div class="nm">1단계</div><div class="seg b" style="grid-column:2/6">수요 확인</div><div style="grid-column:6/-1"></div>
-    <div class="nm">2단계</div><div style="grid-column:2/6"></div><div class="seg" style="grid-column:6/-1">아이템 판매 실험</div>
-    <div class="nm">3단계</div><div style="grid-column:2/6"></div><div class="seg c" style="grid-column:6/-1">제휴·자산 조사</div>
-  </div>
-
-  <div class="phase">
-    <div class="ph">
-      <div class="w">1단계 · 1~4주</div><div class="h">서울 고객 중 제주 방문 팀 수</div>
-      <dl>
-        <div><dt>내용</dt><dd>예약 자료(국적, 일행 규모, 숙박일수, 예약 경로) 분석. 투숙객 1문항 설문(이번 여행의 제주 일정 유무)</dd></div>
-        <div><dt>필요 사항</dt><dd>예약 자료 열람, 투숙객 안내 메시지에 설문 추가</dd></div>
-        <div><dt>비용</dt><dd>없음</dd></div>
-        <div><dt>통과 기준(안)</dt><dd class="pass">제주 일정이 있는 외국인 팀 하루 평균 12팀 이상</dd></div>
-      </dl>
-    </div>
-    <div class="ph">
-      <div class="w">2단계 · 5~12주</div><div class="h">제주 객실·아이템 구매율</div>
-      <dl>
-        <div><dt>내용</dt><dd>제주 일정이 있는 서울 예약 고객에게 제주 객실과 짐 인계, 출발일 체류 상품, 지역 숙소 묶음을 함께 판매</dd></div>
-        <div><dt>필요 사항</dt><dd>제주시 도심 기존 숙소의 객실 소수(판매분만 정산). 지역 숙소는 묵다여관</dd></div>
-        <div><dt>비용</dt><dd>고정비 없음</dd></div>
-        <div><dt>통과 기준(안)</dt><dd class="pass">안내받은 팀의 3분의 1 이상 예약. 서울 숙박일수 감소 없음</dd></div>
-      </dl>
-    </div>
-    <div class="ph">
-      <div class="w">3단계 · 5~12주 병행</div><div class="h">아이템 원가와 자산 조건</div>
-      <dl>
-        <div><dt>내용</dt><dd>짐 배송·차량·렌터카 업체 제휴 조건, 로컬 브랜드 공급 조건, 시간대별 항공편 조사. 도심 후보 자산 3곳 이상의 위탁 조건 확보</dd></div>
-        <div><dt>필요 사항</dt><dd>위코스테이가 수용 가능한 계약 조건 범위</dd></div>
-        <div><dt>비용</dt><dd>출장·조사 실비</dd></div>
-        <div><dt>결과물</dt><dd class="pass">아이템별 원가, 후보 자산별 손익 추정</dd></div>
-      </dl>
-    </div>
-  </div>
-
-  <div class="report">
-    <div class="d">90일 차<small>보고</small></div>
-    <div>
-      <ol>
-        <li>서울에서 제주로 이동하는 위코스테이 고객의 실제 수</li>
-        <li>제주 객실·아이템 구매율</li>
-        <li>아이템별 원가와 후보 자산별 손익 추정</li>
-      </ol>
-      <p>보고 후 결정 사항: 개점 준비, 규모 조정, 중단 중 하나. 통과 기준 수치는 착수 전 확정.</p>
-    </div>
-  </div>
-
-  <p class="src">통과 기준의 산출 근거: <a href="#ap6">별첨 6-1 ~ 6-3</a></p>
-</section>
-
-<!-- 7 -->
-<section class="ch" id="c7">
-  <div class="chhead"><span class="num">7</span><span class="topic">책임자</span></div>
-  <h2 class="msg">아이템 실행에는 제주 상주 책임자가 필요. 책임자(안): 김민영</h2>
-  <p class="lead">운송·짐 배송 사업자, 로컬 브랜드, 지역 숙소, 건물 소유주와의 협의는 제주 현지에서 진행. 책임자 1인이 총괄하고 대표님께 직접 보고.</p>
+  <div class="label"><span class="n">6</span>책임자</div>
+  <h2 class="msg">제휴 중심 사업이므로 제주 현지 책임자가 필요. 책임자(안): 김민영</h2>
+  <p class="lead">배송·투어·렌터카 사업자, 로컬 브랜드, 지역 숙소, 건물 소유주와의 협의는 모두 제주 현지 업무.</p>
 
   <div class="person">
-    <div class="card">
+    <div class="who">
       <div class="cap">제안자</div>
       <div class="nm">김민영</div>
       <div class="ro">하와(HAWA) 대표</div>
       <ul>
-        <li>제주 판포포구에서 숙소 묵다여관, 카페·바 하와 운영</li>
-        <li>숙박·식음에 사우나, 로컬 리테일, 추리 콘텐츠 '루아'를 결합한 체류형 관광 준비 중</li>
-        <li>본 제안의 아이템과 90일 검증 계획 작성</li>
+        <li>제주 판포포구에서 숙소 묵다여관과 카페·바 하와 운영</li>
+        <li>사우나, 로컬 리테일, 추리 콘텐츠 '루아' 준비 중</li>
+        <li>본 제안의 아이템 작성</li>
       </ul>
     </div>
-    <div class="card">
-      <div class="cap">담당 업무</div>
-      <div class="tw" style="margin:4px 0 0"><table>
-        <tbody>
-          <tr><th>1단계</th><td>예약 자료 분석, 설문, 4주 차 보고</td></tr>
-          <tr><th>2단계</th><td>제주 객실 확보, 아이템 판매 실험 운영</td></tr>
-          <tr><th>3단계</th><td>제휴 사업자·로컬 브랜드 섭외, 소유주 면담, 원가·손익 추정</td></tr>
-          <tr><th>개점 결정 시</th><td>제주점 책임자로 개점 준비와 운영</td></tr>
-        </tbody>
-      </table></div>
+    <div class="rows">
+      <div class="cap">역할</div>
+      <div class="row"><b>제휴 섭외</b><span>배송·투어·렌터카 사업자, 로컬 브랜드, 지역 숙소</span></div>
+      <div class="row"><b>운영 총괄</b><span>아이템 설계와 제주점 운영</span></div>
+      <div class="row"><b>보고</b><span>대표님께 직접 보고</span></div>
+      <div class="sp"></div>
+      <div class="cap">조건</div>
+      <div class="row"><b>전업 근무</b><span>입사 후 본 업무 전담. 묵다여관과 하와는 위탁 운영</span></div>
+      <div class="row"><b>이해관계</b><span>묵다여관과 하와는 다른 참여자와 같은 조건으로 참여. 조건은 사전에 공개</span></div>
     </div>
   </div>
 
-  <div class="promise">
-    <div><b>전업 근무</b>위코스테이 입사 후 본 업무 전담. 묵다여관과 하와는 위탁 운영.</div>
-    <div><b>단계별 보고</b>단계마다 보고. 진행 여부는 대표님 결정.</div>
-    <div><b>묵다여관 활용</b>2단계의 지역 숙소 연계를 묵다여관에서 먼저 시행.</div>
-    <div><b>지역 섭외</b>지역 숙소와 로컬 브랜드의 참여 섭외 담당.</div>
-  </div>
-
-  <p class="src">이력 출처: <a href="#ap7">별첨 7-1</a></p>
+  <p class="src">이력 출처: <a href="#ap6">별첨 6-1</a></p>
 </section>
 
-<!-- 8 -->
-<section class="ch ask" id="c8">
-  <div class="chhead"><span class="num">8</span><span class="topic">요청</span></div>
+<!-- 7 -->
+<section class="ch ask" id="c7">
+  <div class="label"><span class="n">7</span>요청</div>
   <h2 class="msg">요청 사항 2건</h2>
   <div class="asks">
-    <div class="a"><div class="i">요청 1</div><div class="h">90일 검증 착수 승인</div><p>예약 자료 열람과 투숙객 설문 발송 허용. 첫 보고는 착수 4주 후.</p></div>
-    <div class="a"><div class="i">요청 2</div><div class="h">김민영 채용 검토</div><p>제주점 준비 책임자. 조건은 면담에서 협의.</p></div>
+    <div class="a"><div class="i">요청 1</div><div class="h">제주점 추진 검토</div><p>본 제안의 방향과 다섯 가지 아이템에 대한 검토.</p></div>
+    <div class="a"><div class="i">요청 2</div><div class="h">김민영 채용 검토</div><p>제주점 책임자. 조건은 면담에서 협의.</p></div>
   </div>
-  <p class="notask">개점 결정, 자산 계약, 투자는 이번 요청에 포함되지 않음. 90일 보고 이후 결정 사항.</p>
-  <div class="next" aria-label="다음 순서">
-    <span>면담</span><i>→</i><span>통과 기준 확정</span><i>→</i><span>1단계 착수</span><i>→</i><span>4주 차 보고</span><i>→</i><span>90일 보고</span>
-  </div>
+  <p class="notask">세부 조건과 추진 일정은 면담에서 협의.</p>
 </section>
 
 <!-- 별첨 -->
 <section class="ch ap" id="ap">
-  <div class="chhead"><span class="num">별</span><span class="topic">별첨</span></div>
+  <div class="label"><span class="n">별</span>별첨</div>
   <h2 class="msg">본문 수치의 상세와 근거</h2>
   <p class="lead">본문에 기입한 수치의 기준 시점, 정의, 계산식, 출처. 번호는 본문 장 번호를 따름.</p>
 
@@ -720,10 +544,9 @@ ul.plain li{margin:2px 0}
       <tr><td>1-2</td><td>내국인 -3.1%</td><td>2026년 12월 22일 누계 1,092만 7,823명. 전년 같은 기간 대비. 1-1과 집계일이 이틀 다름</td><td><a href="https://www.jejusori.net/news/articleView.html?idxno=509565">제주의소리 2026-12-23</a></td></tr>
       <tr><td>1-3</td><td>개별여행 91.9%, 평균 체류 4.79일</td><td>제주도·제주관광공사의 제주 방문 관광객 실태조사, 2025년 외국인 기준. 2024년 개별여행 비중은 90.1%</td><td><a href="https://www.segye.com/newsView/20260402521522">세계일보 2026-04-02</a>, <a href="https://www.segye.com/newsView/20250401511536">세계일보 2025-04-01</a></td></tr>
       <tr><td>1-4</td><td>호텔 숙박 81.3%</td><td>같은 실태조사의 2023년 결과, 외국인의 숙박 유형. 콘도·리조트 5.5%, 게스트하우스·호스텔 4.6%. 숙박 유형은 2023년 조사가 확인된 최근 값</td><td><a href="https://www.sukbakmagazine.com/news/articleView.html?idxno=60166">숙박매거진 2024-03-28</a></td></tr>
-      <tr><td>1-5</td><td>외국인 방문객 전망 +47.1%</td><td>한국은행 제주본부 전망. 2026년 11월~2027년 3월 월평균, 전년 같은 기간 대비. 외국인 +7만 3,000명(+47.1%), 내국인 -11만 3,000명(-11.5%), 전체 -3만 8,000명(-3.4%)</td><td><a href="https://www.headlinejeju.co.kr/news/articleView.html?idxno=601993">헤드라인제주 2026-11-11</a></td></tr>
-      <tr><td>1-6</td><td>방한 외국인의 제주 방문율 9.9%, 10.5%</td><td>한국문화관광연구원 외래관광조사. 2024년 연간 9.9%. 2025년 1분기 8.9%, 2분기 9.0%, 3분기 10.5%</td><td><a href="https://www.hankyung.com/article/2025122165467">한국경제 2025-12-21</a></td></tr>
-      <tr><td>1-7</td><td>김포~제주 탑승객의 10%가 외국인</td><td>제주항공 1개사 기준, 2026년 5월 12일~6월 말. 같은 기간 인천~제주 노선은 약 30.6%</td><td><a href="https://www.hankyung.com/article/202606293398g">한국경제 2026-06-29</a></td></tr>
-      <tr><td>1-8</td><td>위코스테이 약 1,000실, 외국인 70% 이상</td><td>객실 수는 2025년 6월 회사 보도자료 기준. 외국인 비중은 회사 측 설명(2026년 보도)</td><td><a href="https://www.mt.co.kr/stock/2025/06/24/2025062416215650617">머니투데이 2025-06-24</a>, <a href="https://www.sukbakmagazine.com/news/articleView.html?idxno=70000">숙박매거진 2026-11-17</a></td></tr>
+      <tr><td>1-5</td><td>방한 외국인의 제주 방문율 약 10%</td><td>한국문화관광연구원 외래관광조사. 2024년 연간 9.9%. 2025년 1분기 8.9%, 2분기 9.0%, 3분기 10.5%. 서울 경유 여부는 구분되지 않음</td><td><a href="https://www.hankyung.com/article/2025122165467">한국경제 2025-12-21</a></td></tr>
+      <tr><td>1-6</td><td>김포~제주 탑승객의 10%가 외국인</td><td>제주항공 1개사 기준, 2026년 5월 12일~6월 말. 같은 기간 인천~제주 노선은 약 30.6%</td><td><a href="https://www.hankyung.com/article/202606293398g">한국경제 2026-06-29</a></td></tr>
+      <tr><td>1-7</td><td>위코스테이 약 1,000실, 외국인 70% 이상</td><td>객실 수는 2025년 6월 회사 보도자료 기준. 외국인 비중은 회사 측 설명(2026년 보도)</td><td><a href="https://www.mt.co.kr/stock/2025/06/24/2025062416215650617">머니투데이 2025-06-24</a>, <a href="https://www.sukbakmagazine.com/news/articleView.html?idxno=70000">숙박매거진 2026-11-17</a></td></tr>
     </tbody>
   </table></div>
 
@@ -734,6 +557,9 @@ ul.plain li{margin:2px 0}
       <tr><td>2-1</td><td>등록 객실 79,169실</td><td>한국은행 제주본부 집계, 2025년 9월 말 기준. 숙박업체 7,802곳</td><td><a href="https://www.seoul.co.kr/news/economy/2026/01/27/20260127500096">서울신문 2026-01-27</a></td></tr>
       <tr><td>2-2</td><td>하루 평균 수요 약 3.2만 실</td><td>한국은행 제주본부 추정. 2022년 3.8만 실에서 2025년 3.2만 실로 감소</td><td><a href="https://www.mediajeju.com/news/articleView.html?idxno=362549">미디어제주 2026-01-22</a></td></tr>
       <tr><td>2-3</td><td>초과공급 약 4.7만 실</td><td>한국은행 제주본부 추정. 2020년 4.8만 실, 2022년 4만 실, 2025년 4.7만 실</td><td><a href="https://www.headlinejeju.co.kr/news/articleView.html?idxno=585541">헤드라인제주 2026-01-22</a></td></tr>
+      <tr><td>2-4</td><td>제주 방문 외국인 중 중국인 70.2%</td><td>2025년 국적별 방문객. 중국 158만 8,107명(70.2%), 대만 23만 3,590명(10.4%)</td><td><a href="https://biz.heraldcorp.com/article/10667544">헤럴드경제 2026-02-02</a></td></tr>
+      <tr><td>2-5</td><td>중국 면허로는 국내 운전 불가</td><td>외국인의 국내 운전 근거는 국제운전면허증 또는 국가 간 면허 상호인정. 중국 본토는 제네바·비엔나 도로교통협약 가입국이 아님. 2026년 7월 제주도는 중국인 관광객 렌터카 제한 완화가 검토되거나 결정된 정책이 아니라고 밝힘</td><td><a href="https://www.fnnews.com/news/202607041314396764">파이낸셜뉴스 2026-07-04</a></td></tr>
+      <tr><td>2-6</td><td>내국인 렌터카 70~80%대. 외국인 택시·버스 30% 초과</td><td>제주 방문 관광객 실태조사 기준. 내국인은 2018년 이후 렌터카 이용률 70~80%대 유지. 외국인은 2024년 조사에서 택시·버스 등 대중교통 이용률이 30%를 넘음</td><td><a href="https://www.hankyung.com/article/202504241967g">한국경제 2025-04-24</a>, <a href="https://www.segye.com/newsView/20250401511536">세계일보 2025-04-01</a></td></tr>
     </tbody>
   </table></div>
 
@@ -741,13 +567,12 @@ ul.plain li{margin:2px 0}
   <div class="tw"><table>
     <thead><tr><th>번호</th><th>본문 수치</th><th>상세</th><th>출처</th></tr></thead>
     <tbody>
-      <tr><td>3-1</td><td>제주공항 운항 시간 06~23시</td><td>야간 운항 제한 시간 외의 운항 허용 시간. 본문 표의 시간대 구분(17~23시 등)은 제안자의 구분(안)</td><td><a href="https://www.segye.com/newsView/20260714517971">세계일보 2026-07-14</a></td></tr>
-      <tr><td>3-2</td><td>외국인 택시·버스 이용률 30% 초과. 내국인 렌터카 70~80%대</td><td>제주 방문 관광객 실태조사 기준. 외국인은 2024년 조사에서 택시·버스 등 대중교통 이용률이 30%를 넘음. 내국인은 2018년 이후 렌터카 이용률 70~80%대 유지</td><td><a href="https://www.segye.com/newsView/20250401511536">세계일보 2025-04-01</a>, <a href="https://www.hankyung.com/article/202504241967g">한국경제 2025-04-24</a></td></tr>
-      <tr><td>3-3</td><td>당일 짐 배송 사업자 영업 중</td><td>공항↔숙소, 숙소↔숙소 구간 당일 배송. 요금은 크기별 11,000~26,000원(사업자 안내 기준). 렌터카 업체와 숙소를 잇는 짐 배송 연계 사례는 조사에서 확인되지 않음</td><td><a href="https://gabangplease.net/">가방을부탁해</a></td></tr>
+      <tr><td>3-1</td><td>제주공항 운항 시간 06~23시</td><td>야간 운항 제한 시간 외의 운항 허용 시간</td><td><a href="https://www.segye.com/newsView/20260714517971">세계일보 2026-07-14</a></td></tr>
+      <tr><td>3-2</td><td>2026년 12월 25일 126편 결항</td><td>급변풍과 강풍으로 오후 9시 기준 126편 결항(도착 67편, 출발 59편), 94편 지연. 당일 운항 예정 504편</td><td><a href="https://www.khan.co.kr/article/202612251725001">경향신문 2026-12-25</a></td></tr>
+      <tr><td>3-3</td><td>당일 짐 배송 사업자 영업 중</td><td>공항↔숙소, 숙소↔숙소 구간 당일 배송. 요금은 크기별 11,000~26,000원(사업자 안내 기준)</td><td><a href="https://gabangplease.net/">가방을부탁해</a></td></tr>
       <tr><td>3-4</td><td>외국인 카드 소비 5,201억 원, +38.7%</td><td>제주관광공사 카드 소비 분석, 2026년 1~9월. 전체 카드 소비 중 외국인 비중은 18.9%에서 25.4%로 상승</td><td><a href="https://www.fnnews.com/news/202612071021016386">파이낸셜뉴스 2026-12-07</a></td></tr>
       <tr><td>3-5</td><td>농어촌민박 6,456곳</td><td>2026년 기준 6,456곳, 15,729실. 2019년 3,879곳, 11,823실에서 업체 수 66.4% 증가</td><td><a href="https://www.jejusori.net/news/articleView.html?idxno=508839">제주의소리 2026-12-01</a></td></tr>
       <tr><td>3-6</td><td>제주음악당 1,200석, 300석</td><td>콘서트홀 1,200석(보도에 따라 1,208석), 소공연장 300석. 2026년 9월 말 공정률 47.76%. 2027년 10월 준공 목표, 2028년 하반기 개관 목표</td><td><a href="https://www.mediajeju.com/news/articleView.html?idxno=367060">미디어제주 2026-10-27</a>, <a href="https://www.jejusori.net/news/articleView.html?idxno=507745">제주의소리 2026-10-26</a></td></tr>
-      <tr><td>3-7</td><td>탑동 도시재생혁신지구 국가시범지구 선정</td><td>2026년 12월 7일 선정 발표. 총사업비 약 2,515억 원. 지구 지정과 착공은 이후 절차</td><td><a href="https://www.fnnews.com/news/202612071604155102">파이낸셜뉴스 2026-12-07</a></td></tr>
     </tbody>
   </table></div>
 
@@ -755,9 +580,10 @@ ul.plain li{margin:2px 0}
   <div class="tw"><table>
     <thead><tr><th>번호</th><th>본문 수치</th><th>상세</th><th>출처</th></tr></thead>
     <tbody>
-      <tr><td>4-1</td><td>연간 객실 매출 21.9억 원, 21,900 객실박</td><td>가정에 따른 계산. 100실 × 365일 × 가동률 60% = 21,900 객실박. 21,900 × 객실단가 10만 원 = 21.9억 원. 시간 상품, 이동, 로컬 판매 매출 제외. 위탁운영 시 위코스테이의 수입은 계약 조건에 따라 이 금액의 일부</td><td>제안자 가정</td></tr>
+      <tr><td>4-1</td><td>연 21,900 객실박, 21.9억 원</td><td>가정에 따른 계산. 100실 × 365일 × 가동률 60% = 21,900 객실박. 21,900 × 객실단가 10만 원 = 21.9억 원. 이동, 로컬 판매 등 부가 매출 제외. 위탁운영 시 위코스테이의 수입은 계약 조건에 따라 이 금액의 일부</td><td>제안자 가정</td></tr>
       <tr><td>4-2</td><td>참고: 가동률 58.3%, 객실단가 103,175원</td><td>2024년 연간, 제주 숙박업소 전체(농어촌민박 포함 6,917개 업소, 59,535실)의 추정치</td><td><a href="https://lobin.co/insight/report/2024-jeju/">로빈 2025-04-15</a></td></tr>
-      <tr><td>4-3</td><td>하루 4팀 = 판매 객실의 20%</td><td>팀당 1실, 3박 가정. 21,900 객실박 × 20% = 4,380 객실박. 4,380 ÷ 3박 = 1,460팀. 1,460 ÷ 365일 = 하루 4.0팀. 같은 식으로 10%는 2.0팀, 30%는 6.0팀, 50%는 10.0팀</td><td>제안자 계산</td></tr>
+      <tr><td>4-3</td><td>하루 4팀 = 판매 객실의 20%</td><td>팀당 1실, 3박 가정. 21,900 객실박 × 20% = 4,380 객실박. 4,380 ÷ 3박 = 1,460팀. 1,460 ÷ 365일 = 하루 4.0팀. 같은 식으로 10%는 2.0팀, 30%는 6.0팀</td><td>제안자 계산</td></tr>
+      <tr><td>4-4</td><td>직항 취항지 20곳 중 16곳이 중화권</td><td>2026년 2월 기준 제주공항 국제선 직항 취항지</td><td><a href="https://www.mt.co.kr/industry/2026/02/12/2026021114204047351">머니투데이 2026-02-12</a></td></tr>
     </tbody>
   </table></div>
 
@@ -767,25 +593,15 @@ ul.plain li{margin:2px 0}
     <tbody>
       <tr><td>5-1</td><td>신규 호텔 6곳 모두 위탁운영</td><td>호텔신라, 롯데호텔, 조선호텔 3사가 2026년 국내외에 새로 연 6곳. 이 가운데 3곳은 해외. 운영 수수료는 통상 매출의 5~7%(CBRE코리아 인용)</td><td><a href="https://www.hankyung.com/article/2026122386911">한국경제 2026-12-24</a></td></tr>
       <tr><td>5-2</td><td>제주 진입 사례 29곳</td><td>공개 기록으로 조사한 사업자 수. 운영사 11곳, 호텔 체인·대형 브랜드 11곳, 분양형 호텔 7곳</td><td>조사 자료 「제주 숙박시장과 위코스테이 분석」</td></tr>
-      <tr><td>5-3</td><td>위코스테이 운영 방식</td><td>카운터 없는 체크인(공식 사이트 안내). 객실 청소 외부 위탁(2023년 12월 협약, 3개 지점 400여 객실 대상). 에너지 관리 시스템(2026년 녹색금융 우수기업 수상 보도)</td><td><a href="https://www.wecostay.com/en">위코스테이 공식 사이트</a>, <a href="https://www.venturesquare.net/907142/">벤처스퀘어 2023-12-19</a>, <a href="https://www.sukbakmagazine.com/news/articleView.html?idxno=70000">숙박매거진 2026-11-17</a></td></tr>
+      <tr><td>5-3</td><td>위코스테이 운영 방식</td><td>카운터 없는 체크인(공식 사이트 안내). 객실 청소 외부 위탁(2023년 12월 협약, 3개 지점 400여 객실 대상)</td><td><a href="https://www.wecostay.com/en">위코스테이 공식 사이트</a>, <a href="https://www.venturesquare.net/907142/">벤처스퀘어 2023-12-19</a></td></tr>
     </tbody>
   </table></div>
 
-  <h3 id="ap6">6 90일 검증</h3>
-  <div class="tw"><table>
-    <thead><tr><th>번호</th><th>본문 수치</th><th>상세</th><th>출처</th></tr></thead>
-    <tbody>
-      <tr><td>6-1</td><td>1단계 기준: 하루 12팀</td><td>목표(하루 4팀, 4-3)를 2단계 기준(구매율 3분의 1)으로 나눈 값. 4 ÷ 1/3 = 12. 착수 전 확정 대상</td><td>제안자 설정(안)</td></tr>
-      <tr><td>6-2</td><td>2단계 기준: 구매율 3분의 1</td><td>참고할 실적 수치가 없어 임의로 설정한 값. 1단계 결과에 따라 조정</td><td>제안자 설정(안)</td></tr>
-      <tr><td>6-3</td><td>기간 90일(12주)</td><td>1단계 4주, 2·3단계 8주 병행</td><td>제안자 일정(안)</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3 id="ap7">7 책임자</h3>
+  <h3 id="ap6">6 책임자</h3>
   <div class="tw"><table>
     <thead><tr><th>번호</th><th>본문 내용</th><th>상세</th><th>출처</th></tr></thead>
     <tbody>
-      <tr><td>7-1</td><td>김민영 이력</td><td>하와(HAWA) 대표. 제주 판포포구에서 하와와 묵다여관 운영. 사우나, 로컬 리테일, 추리 콘텐츠 '루아' 준비</td><td><a href="https://www.venturesquare.net/1111102">벤처스퀘어 2026-09-06</a></td></tr>
+      <tr><td>6-1</td><td>김민영 이력</td><td>하와(HAWA) 대표. 제주 판포포구에서 하와와 묵다여관 운영. 사우나, 로컬 리테일, 추리 콘텐츠 '루아' 준비</td><td><a href="https://www.venturesquare.net/1111102">벤처스퀘어 2026-09-06</a></td></tr>
     </tbody>
   </table></div>
 </section>
