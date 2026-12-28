@@ -241,6 +241,21 @@ section.ask .label .n{background:#fff;color:#0a4651}
 .ap td:nth-child(4){width:22%}
 .ap td{padding:11px 12px}
 .ap td a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+/* 비교 */
+.cmp table{font-size:14.5px;line-height:1.6}
+.cmp td{padding:12px 12px}
+.cmp td:nth-child(1){font-weight:700}
+.cmp .e4 td:nth-child(1){width:26%} .cmp .e4 td:nth-child(3){width:20%} .cmp .e4 td:nth-child(4){width:22%}
+.cmp .p4 td:nth-child(1){width:14%} .cmp .p4 td:nth-child(3){width:30%;background:var(--tint);font-weight:700} .cmp .p4 td:nth-child(4){width:13%;color:var(--ink3)}
+.cmp .s6 td:nth-child(1){width:10%;color:var(--ink3)} .cmp .s6 td:nth-child(2),.cmp .s6 th:nth-child(2){background:var(--tint);font-weight:700;width:19%}
+.cmp .s6{min-width:760px}
+.dist{margin-top:14px;background:var(--tint);border-radius:16px;padding:20px 22px}
+.dist .track{display:grid;gap:2px;height:44px;border-radius:8px;overflow:hidden}
+.dist .track div{display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden}
+.dist .d1{background:var(--bar);color:#fff} .dist .d2{background:var(--bar-muted)} .dist .d3{background:#5f6b70;color:#fff} .dist .d4{background:var(--line)}
+.dist .legend{display:grid;gap:6px;margin-top:14px;font-size:14.5px;color:var(--ink2);line-height:1.55}
+.dist .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.dist .legend b{color:var(--ink);margin-right:6px}
 /* 참고 자료 */
 .ref table{font-size:13.5px;line-height:1.6}
 .ref h3{font-size:16.5px;margin-top:40px}
@@ -304,6 +319,11 @@ footer{margin-top:56px;font-size:13.5px;color:var(--ink3);text-align:center}
   .ap thead{display:none}
   .ap tbody tr{padding:10px 0;border-bottom:1px solid var(--line)}
   .ap tbody td{border:0;padding:1px 0}
+  .cmp .stats{grid-template-columns:1fr 1fr}
+  .cmp .e4,.cmp .e4 tbody,.cmp .e4 tr,.cmp .e4 td,.cmp .p4,.cmp .p4 tbody,.cmp .p4 tr,.cmp .p4 td{display:block;width:auto!important}
+  .cmp .e4 thead,.cmp .p4 thead{display:none}
+  .cmp .e4 tr,.cmp .p4 tr{padding:12px 0;border-bottom:1px solid var(--line)}
+  .cmp .e4 td,.cmp .p4 td{border:0;padding:2px 0;background:none!important}
   .ref table,.ref tbody,.ref tr,.ref td{display:block;width:auto!important}
   .ref thead{display:none}
   .ref tbody tr{padding:12px 0;border-bottom:1px solid var(--line)}
@@ -316,7 +336,7 @@ footer{margin-top:56px;font-size:13.5px;color:var(--ink3);text-align:center}
   .wrap{max-width:none;padding:0}
   section.ch{margin-top:28px;padding-top:20px}
   .item,.stat,.card,.flow,.eqn,.person{break-inside:avoid}
-  .ap,.ref{break-before:page}
+  .ap,.ref,.cmp{break-before:page}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   h2.msg{font-size:19pt}
   a{text-decoration:none}
@@ -334,6 +354,7 @@ footer{margin-top:56px;font-size:13.5px;color:var(--ink3);text-align:center}
   <a href="#c5">5 비용</a>
   <a href="#c6">6 현지 역할</a>
   <a href="#ap">별첨</a>
+  <a href="#cmp">비교</a>
   <a href="#ref">참고</a>
 </div></nav>
 
@@ -669,6 +690,60 @@ footer{margin-top:56px;font-size:13.5px;color:var(--ink3);text-align:center}
     </tbody>
   </table></div>
 
+</section>
+
+<!-- 비교 -->
+<section class="ch cmp" id="cmp">
+  <div class="label"><span class="n">비</span>비교</div>
+  <h2 class="msg">기존 사업자와의 비교</h2>
+  <p class="lead">제주에 먼저 들어간 사업자 28곳의 공개 기록을 결과별로 나누고, 제주점(안)과 나란히 놓음. 사례별 상세와 출처는 참고 1 ~ 8.</p>
+  <h3>28곳의 결과</h3>
+  <div class="dist"><div class="track" role="img" aria-label="성과 확인 4곳, 재투자·구조 변경 4곳, 영업 종료·분쟁 9곳, 공개 수치 없음 11곳" style="grid-template-columns:4fr 4fr 9fr 11fr"><div class="d1" title="수치로 성과가 확인된 곳">4곳</div><div class="d2" title="쉐라톤 제주 재개관, 메종글래드 제주 양도, 그랜드 조선 제주 위탁 전환, 플레이스 캠프 양도">4곳</div><div class="d3" title="영업이 끝났거나 분쟁이 난 곳">9곳</div><div class="d4" title="운영 중이나 성과를 판단할 공개 수치가 없는 곳">11곳</div></div>
+    <div class="legend"><span><i class="d1"></i><b>성과 확인 4곳</b> 수치로 성과가 확인된 곳</span><span><i class="d2"></i><b>재투자·구조 변경 4곳</b> 쉐라톤 제주 재개관, 메종글래드 제주 양도, 그랜드 조선 제주 위탁 전환, 플레이스 캠프 양도</span><span><i class="d3"></i><b>영업 종료·분쟁 9곳</b> 영업이 끝났거나 분쟁이 난 곳</span><span><i class="d4"></i><b>공개 수치 없음 11곳</b> 운영 중이나 성과를 판단할 공개 수치가 없는 곳</span></div></div>
+  <h3>성과가 수치로 확인된 곳</h3>
+  <div class="stats">
+    <div class="stat"><div class="n">82%</div><div class="l">맹그로브 제주시티</div><div class="d">평균 객실점유율(회사 발표). 탑동 90실. 개인 여행자와 기업 고객. 매입 후 직영</div></div>
+    <div class="stat"><div class="n">95%</div><div class="l">호텔더본 제주</div><div class="d">2023~2025년 평균 투숙률 수준(회사 공시). 서귀포 139실. 내국인 약 99%. 직영</div></div>
+    <div class="stat"><div class="n">90%</div><div class="l">드림타워</div><div class="d">2026년 6월 객실 이용률. 2023년 58%에서 상승. 외국인 78.2%, 카지노 보유</div></div>
+    <div class="stat"><div class="n">78%</div><div class="l">베스트웨스턴호텔</div><div class="d">2023년 평균 객실점유율. 2020년 61%에서 회복. 신제주</div></div>
+  </div>
+  <h3>영업이 끝났거나 분쟁이 난 곳</h3>
+  <div class="tw"><table class="e4">
+    <thead><tr><th>사례</th><th>경과</th><th>출처가 밝힌 사유</th><th>소유·운영 구조</th></tr></thead>
+    <tbody>
+      <tr><td>모두투어 스타즈호텔 제주로베로</td><td>2022년 12월 영업 종료</td><td>호텔 사업의 재무 악화</td><td>부동산 직접 소유, 자회사 운영</td></tr>
+      <tr><td>제주칼호텔</td><td>2022년 4월 영업 종료. 매각 무산</td><td>적자 누적, 코로나19</td><td>대기업 소유·직영</td></tr>
+      <tr><td>언맷피플 코사이어티 빌리지</td><td>2023년 위탁 계약 종료</td><td>—</td><td>위탁운영</td></tr>
+      <tr><td>연동의 노후 관광호텔 7곳</td><td>폐업 뒤 아파트로 전환</td><td>경영난, 건물 노후</td><td>—</td></tr>
+      <tr><td>옛 하얏트 리젠시 제주</td><td>브랜드 계약 종료, 매각. 2020년 영업 종료</td><td>리뉴얼</td><td>위탁경영·브랜드 계약</td></tr>
+      <tr><td>성산마리나 호텔</td><td>운영사 세 차례 교체. 미정산 20억 원대</td><td>수익 배분 분쟁</td><td>분양 뒤 위탁운영</td></tr>
+      <tr><td>골든튤립 제주 성산</td><td>공과금 체납. 2025년 1월 영업 중단</td><td>—</td><td>분양형</td></tr>
+      <tr><td>더 베스트 제주 성산</td><td>한때 영업 중단. 수분양자 추가 부담 약 20억 원</td><td>운영사와 분양자의 갈등</td><td>분양형</td></tr>
+      <tr><td>코업시티호텔 하버뷰</td><td>2022년 수분양자 직영으로 전환</td><td>운영사와의 갈등</td><td>분양형</td></tr>
+    </tbody>
+  </table></div>
+  <h3>갈린 지점 세 가지와 제주점(안)</h3>
+  <div class="tw"><table class="p4">
+    <thead><tr><th>갈린 지점</th><th>기존 사업자의 기록</th><th>제주점(안)</th><th>연결</th></tr></thead>
+    <tbody>
+      <tr><td>채울 수요</td><td>성과를 밝힌 곳은 수요의 원천이 뚜렷. 드림타워는 외국인과 카지노, 호텔더본은 내국인, 맹그로브는 장기 체류 개인과 기업</td><td>서울 투숙객(외국인 70% 이상).<br>하루 4팀 연계</td><td>본문 2장, 4장</td></tr>
+      <tr><td>고정 부담</td><td>분양형은 확정수익 약정, 직접 소유는 자산 보유 비용. 그랜드 조선 제주는 임차에서 위탁으로 전환</td><td>건물은 위탁운영, 이동·짐·투어는 제휴.<br>고정 임차료 없음</td><td>본문 5장</td></tr>
+      <tr><td>책임의 위치</td><td>분양형은 소유, 브랜드, 운영이 분리. 제주칼호텔과 메종글래드 제주는 본사·그룹의 결정으로 향방 결정</td><td>제주 현지 역할 네 가지.<br>본사 직속</td><td>본문 6장</td></tr>
+    </tbody>
+  </table></div>
+  <p class="rule"><b>유의</b>사례를 나란히 놓고 본 관찰이며 인과의 증명은 아님. 수치를 공개한 곳은 대체로 성과가 좋은 곳. 위탁운영에서도 계약이 끝난 사례 있음(언맷피플).</p>
+  <h3>가까운 사업자와 제주점(안)</h3>
+  <div class="tw"><table class="s6">
+    <thead><tr><th>구분</th><th>제주점(안)</th><th>맹그로브 제주시티</th><th>어반스테이 제주공항</th><th>호텔더본 제주</th><th>드림타워</th></tr></thead>
+    <tbody>
+      <tr><td>입지</td><td>제주시 도심</td><td>제주시 탑동</td><td>제주시 연동</td><td>서귀포시</td><td>제주시 노형동</td></tr>
+      <tr><td>규모</td><td>100실(가정)</td><td>90실</td><td>—</td><td>139실</td><td>호텔 750실, 레지던스 850실</td></tr>
+      <tr><td>주 고객</td><td>서울 투숙 외국인 개별여행객</td><td>개인 여행자, 기업 고객 약 10%. 4박 이상 29%</td><td>—</td><td>내국인 약 99%</td><td>외국인 78.2%, 카지노 고객</td></tr>
+      <tr><td>소유·운영</td><td>위탁운영</td><td>매입 후 직영</td><td>레지던스 호텔 운영사</td><td>직영</td><td>레지던스 분양, 한 운영사가 전체 운영</td></tr>
+      <tr><td>가동</td><td>60%(가정)</td><td>평균 82%</td><td>—</td><td>평균 95% 수준</td><td>2025년 78.5%, 2026년 6월 90%</td></tr>
+      <tr><td>특징</td><td>짐, 이동, 로컬 브랜드, 지역 숙소, 행사 연계</td><td>업무 좌석 약 100석, 비대면 예약</td><td>—</td><td>—</td><td>카지노 보유</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <!-- 참고 자료 -->
